@@ -1,0 +1,15 @@
+{
+  "name": "mydesk-runtime-hyperframes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated HyperFrames render runtime untuk smoke composition 9:16 720x1280 30 fps 5 detik.",
+  "scripts": {
+    "render:smoke": "node render-smoke.mjs",
+    "check": "hyperframes check ."
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.49"
+  }
+}

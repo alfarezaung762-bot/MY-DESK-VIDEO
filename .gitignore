@@ -28,6 +28,8 @@ renders/
 *.mp3
 *.m4a
 *.flac
+# Satu-satunya audio yang boleh di-commit: aset smoke runtime (dibuat lokal, bebas royalti)
+!runtimes/*/assets/*.wav
 
 # Skill lab quarantine
 skills/lab/inbox/

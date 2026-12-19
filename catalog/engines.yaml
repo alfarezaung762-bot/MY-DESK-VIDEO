@@ -6,6 +6,7 @@ engines:
     name: HyperFrames
     role: primary
     runtimeDir: runtimes/hyperframes
+    entryFile: index.html
     status: prototype
     license: Apache-2.0
     summary: Engine utama berbasis HTML + animasi seekable; dirender dengan Chrome headless dan FFmpeg.
