@@ -1,0 +1,25 @@
+formatVersion: 1
+id: flat-explainer
+name: Flat Explainer
+aliases: [flat, explainer, motion-graphics]
+category: style-pack
+status: prototype
+version: 0.1.0
+license: all-rights-reserved
+summary: Motion graphics datar dengan bentuk geometris tegas, tipografi besar, dan gerak snappy. Cocok untuk explainer, tips, dan promo singkat.
+engines: [hyperframes, remotion]
+ratios: ["9:16", "16:9"]
+defaultRatio: "9:16"
+languages: [id-ID, en-US]
+requiresPaidService: false
+defaultEnabled: true
+tokens:
+  background: "#0B1324"
+  surface: "#17233B"
+  accent: "#FFB703"
+  accentSecondary: "#4CC9F0"
+  ink: "#F8FAFC"
+  muted: "#9FB0C7"
+  fontFamily: "Segoe UI, system-ui, sans-serif"
+  cornerRadius: 24
+  motion: snappy

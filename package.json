@@ -1,0 +1,17 @@
+{
+  "name": "my-desk-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first video workspace: Motion Desk UI, local worker, and isolated render runtimes.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17"
+  }
+}

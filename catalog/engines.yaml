@@ -1,0 +1,25 @@
+formatVersion: 1
+# Daftar engine yang dikenal katalog. Status "prototype" berarti manifest ada;
+# kesiapan runtime aktual diperiksa oleh catalog-resolver (package.json + sumber komposisi).
+engines:
+  - id: hyperframes
+    name: HyperFrames
+    role: primary
+    runtimeDir: runtimes/hyperframes
+    status: prototype
+    license: Apache-2.0
+    summary: Engine utama berbasis HTML + animasi seekable; dirender dengan Chrome headless dan FFmpeg.
+  - id: remotion
+    name: Remotion
+    role: secondary
+    runtimeDir: runtimes/remotion
+    status: prototype
+    license: Remotion License (gratis untuk individu / usaha sampai 3 karyawan)
+    summary: Engine kedua berbasis React; dirender dengan Chrome headless dan FFmpeg.
+  - id: threejs-playwright-ffmpeg
+    name: Three.js + Playwright + FFmpeg
+    role: experimental
+    runtimeDir: runtimes/threejs-playwright-ffmpeg
+    status: planned
+    license: TBD (mengikuti dependency masing-masing)
+    summary: Runtime 3D umum berbasis Three.js; belum diimplementasikan.

@@ -1,0 +1,25 @@
+formatVersion: 1
+id: cinematic-ai-footage
+name: Cinematic AI Footage (opsional)
+aliases: [cinematic, sinematik, realistic, product-film]
+category: style-pack
+status: candidate
+version: 0.1.0
+license: all-rights-reserved
+summary: Gaya sinematik/realistis/product dengan footage AI opsional. Tidak aktif secara default; butuh layanan berbayar dan persetujuan per proyek.
+engines: [hyperframes, remotion]
+ratios: ["9:16", "16:9"]
+defaultRatio: "9:16"
+languages: [id-ID, en-US]
+requiresPaidService: true
+defaultEnabled: false
+tokens:
+  background: "#07090C"
+  surface: "#151A20"
+  accent: "#E0B15C"
+  accentSecondary: "#5C7C8A"
+  ink: "#F5F1E8"
+  muted: "#8D949C"
+  fontFamily: "Segoe UI, system-ui, sans-serif"
+  cornerRadius: 8
+  motion: cinematic

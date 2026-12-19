@@ -1,0 +1,31 @@
+formatVersion: 1
+# Matriks kompatibilitas style x engine. Hanya kombinasi enabled: true yang
+# boleh dipilih untuk render. Status mengikuti tahap audit: candidate/audited/
+# prototype/verified/planned.
+combinations:
+  - styleId: flat-explainer
+    engine: hyperframes
+    status: prototype
+    enabled: true
+  - styleId: flat-explainer
+    engine: remotion
+    status: prototype
+    enabled: true
+  - styleId: stickman-comedy
+    engine: hyperframes
+    status: prototype
+    enabled: true
+  - styleId: stickman-comedy
+    engine: remotion
+    status: prototype
+    enabled: true
+  - styleId: cinematic-ai-footage
+    engine: hyperframes
+    status: planned
+    enabled: false
+    reason: AI footage opsional dan berbayar; adapter belum dibuat dan default off.
+  - styleId: cinematic-ai-footage
+    engine: remotion
+    status: planned
+    enabled: false
+    reason: AI footage opsional dan berbayar; adapter belum dibuat dan default off.

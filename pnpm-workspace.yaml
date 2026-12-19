@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# runtimes/* are intentionally NOT part of this workspace.
+# Each runtime keeps its own package.json and lockfile.

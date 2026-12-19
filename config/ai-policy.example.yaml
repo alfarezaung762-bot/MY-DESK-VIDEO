@@ -1,0 +1,22 @@
+# Rencana kebijakan AI — contoh, bukan file yang dibaca runtime.
+# Selaras dengan PLANNING_FRAMEWORK_MOTION_GRAPHICS.md bagian 10.4 dan 17.5.
+# Jangan pernah menaruh token/secret di file ini.
+version: 1
+mode: offline-first
+llm_runtime: none # AI development: Gemini Pro + Antigravity manual
+external_ai:
+  require_preview: true
+  allowed_data: [public]
+  internal: after_preview
+  private_media: per_project_opt_in
+  personal: local_only
+  secrets: never
+  paid_services:
+    higgsfield:
+      enabled: false
+      purpose: ai_footage
+      budget_usd_per_project: 0
+mcp:
+  enabled: false
+  scope: development_only
+  servers: [] # allowlist; pin versions/commits before enabling
