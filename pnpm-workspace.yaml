@@ -2,5 +2,7 @@ packages:
   - "apps/*"
   - "packages/*"
 
-# runtimes/* are intentionally NOT part of this workspace.
-# Each runtime keeps its own package.json and lockfile.
+# pnpm 12 requires explicit approval for dependency install scripts.
+# esbuild (used by tsx/vitest) needs its postinstall to link the platform binary.
+allowBuilds:
+  esbuild: true

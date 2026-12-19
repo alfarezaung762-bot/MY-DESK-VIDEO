@@ -2,6 +2,7 @@
   "name": "my-desk-video",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Local-first video workspace: Motion Desk UI, local worker, and isolated render runtimes.",
   "license": "UNLICENSED",
   "packageManager": "pnpm@12.30.1",
@@ -9,9 +10,28 @@
     "node": ">=24.18.0 <25"
   },
   "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:worker": "pnpm --filter @mydesk/local-worker dev",
+    "dev:ui": "pnpm --filter @mydesk/motion-desk dev",
+    "build": "turbo run build",
+    "start:worker": "pnpm --filter @mydesk/local-worker start",
+    "start:ui": "pnpm --filter @mydesk/motion-desk start",
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "doctor": "node scripts/doctor.mjs"
   },
   "devDependencies": {
-    "turbo": "2.11.17"
+    "@mydesk/catalog-resolver": "workspace:*",
+    "@mydesk/contracts": "workspace:*",
+    "@mydesk/media-qa": "workspace:*",
+    "@mydesk/project-core": "workspace:*",
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16",
+    "turbo": "2.11.17",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   }
 }
