@@ -1,0 +1,17 @@
+{
+  "name": "mydesk-runtime-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Remotion render runtime untuk smoke composition 9:16 720x1280 30 fps 5 detik.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:smoke": "node render-smoke.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  }
+}
