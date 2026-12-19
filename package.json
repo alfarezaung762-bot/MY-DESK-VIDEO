@@ -19,6 +19,7 @@
     "typecheck": "turbo run typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
     "doctor": "node scripts/doctor.mjs"
   },
   "devDependencies": {

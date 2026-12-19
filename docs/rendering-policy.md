@@ -20,6 +20,7 @@ Ringkasan aturan yang dipakai prototipe; detail ada di dokumen perencanaan.
 - Versi dependency dipin tepat di `package.json` dan lockfile.
 - `runtimes/*` terisolasi dari workspace pnpm dan dipanggil worker sebagai proses terpisah.
 - Render berjalan sebagai job asynchronous; UI tidak menunggu proses di dalam satu request.
+- Smoke composition 9:16 ada di `runtimes/hyperframes/index.html` dan `runtimes/remotion/src/Smoke.tsx`; hasil benchmark dan QA ada di [`docs/smoke-report.md`](smoke-report.md).
 
 ## Output & QA
 

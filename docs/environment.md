@@ -44,11 +44,12 @@ RAM 12 GB cukup untuk smoke render 720p, tetapi render 1080p60 dengan 3D berat h
 - [x] Node, pnpm, npm, Git, browser tercatat.
 - [x] Struktur workspace, katalog, dan style pack prototipe dibuat.
 - [x] Kebijakan AI dicatat di [`docs/ai-policy.md`](ai-policy.md).
-- [ ] Smoke HyperFrames (lihat laporan smoke).
-- [ ] Smoke Remotion (lihat laporan smoke).
+- [x] Smoke HyperFrames berjalan dan lolos QA (720×1280, 30 fps, 5 dtk, H.264/AAC).
+- [x] Smoke Remotion berjalan dan lolos QA (720×1280, 30 fps, 5,013 dtk, H.264/AAC).
+- [x] Perbandingan smoke dicatat di [`docs/smoke-report.md`](smoke-report.md).
 
 ## Catatan Windows
 
-- Jalankan `pnpm doctor` untuk memeriksa ulang tool dan runtime.
+- Jalankan `pnpm run doctor` untuk memeriksa ulang tool dan runtime.
 - Jika `ffmpeg` tidak dikenali di terminal lama, buka terminal baru atau tambahkan `%LOCALAPPDATA%\Microsoft\WinGet\Links` ke `PATH` sesi tersebut.
 - `runtimes/*` memiliki `package.json` dan lockfile sendiri serta tidak termasuk workspace pnpm.
