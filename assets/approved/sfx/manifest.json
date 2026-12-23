@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "library": "my-desk-approved-sfx",
+  "notes": "Local reusable sound-effects library. Verify the source/license note before reuse; audio files are not public domain and must not be sold standalone.",
+  "items": [
+    {
+      "id": "ambience_road_wind_traffic",
+      "file": "ambience_road_wind_traffic.mp3",
+      "type": "ambience",
+      "description": "Soft outdoor wind with distant road traffic",
+      "durationSeconds": 26.544,
+      "sourceTitle": "Wind and Traffic Ambience",
+      "creator": "freesound_community",
+      "sourceUrl": "https://pixabay.com/sound-effects/city-wind-and-traffic-ambience-31441/",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sha256": "5E3AD1A8E0C0125BC531926924300A45D0EE4DC1D81592B2FC7921F49573202C"
+    },
+    {
+      "id": "car_pass_by_whoosh",
+      "file": "car_pass_by_whoosh.mp3",
+      "type": "vehicle_pass",
+      "description": "Short passing car whoosh",
+      "durationSeconds": 2.04,
+      "sourceTitle": "Car Drive By Whoosh",
+      "creator": "DRAGON-STUDIO",
+      "sourceUrl": "https://pixabay.com/sound-effects/city-car-drive-by-whoosh-450445/",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sha256": "07FFF9E34702C454F833FD1F042C9A7C6CE20C95BB9B49AD4E74E3446C4F99EE"
+    },
+    {
+      "id": "camera_shutter",
+      "file": "camera_shutter.mp3",
+      "type": "camera_shutter",
+      "description": "Camera shutter / photo click",
+      "durationSeconds": 2.795094,
+      "sourceTitle": "Camera Shutter",
+      "creator": "DRAGON-STUDIO",
+      "sourceUrl": "https://pixabay.com/sound-effects/film-special-effects-camera-shutter-390292/",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sha256": "AD521F2053C6BB5E74E6F8E6874E56B987AD6F9D4555CE255BAD5D3C593463D5"
+    },
+    {
+      "id": "footsteps_gravel",
+      "file": "footsteps_gravel.mp3",
+      "type": "footsteps",
+      "description": "Short gravel footsteps",
+      "durationSeconds": 4.153469,
+      "sourceTitle": "Footsteps on Gravel - 2",
+      "creator": "DRAGON-STUDIO",
+      "sourceUrl": "https://pixabay.com/sound-effects/film-special-effects-footsteps-on-gravel-2-397986/",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sha256": "421D9C46214984BDBE02C4B246F698092F0046F3502B3B2912439FA2525F91B0"
+    }
+  ]
+}

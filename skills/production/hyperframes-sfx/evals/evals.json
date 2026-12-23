@@ -1,0 +1,20 @@
+{
+  "skill_name": "hyperframes-sfx",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tambahkan efek shutter kamera pada shot orang berfoto di Beat 03 project tol-webgl. Pertahankan narasi dan jangan timpa MP4 final.",
+      "expected_output": "SFX yang sesuai dipilih dari library approved bila ada; cue ditulis pada waktu global yang sinkron dengan visual, aset dan sumber dicatat, preview/check dijalankan, dan render memakai nama revisi baru."
+    },
+    {
+      "id": 2,
+      "prompt": "Beri ambience jalan/angin pelan sepanjang video 80 detik, tapi VO harus tetap jelas. Buat juga supaya agent lain dapat memakai sound-nya lagi.",
+      "expected_output": "Ambience diletakkan pada track/lane yang jelas dengan fade/overlap yang diperiksa, volume konservatif dan diuji bersama VO; asset disimpan dengan filename deskriptif, manifest dan sumber lisensi terdokumentasi."
+    },
+    {
+      "id": 3,
+      "prompt": "Di shot orang berjalan dekat gerbang, tambahkan langkah kaki. Kalau audio library sudah punya bunyi serupa, jangan download duplikat.",
+      "expected_output": "Agent memeriksa approved SFX library dulu, memilih cue yang cocok dan menempatkan pada visual langkah yang terlihat; tidak membuat duplikat jika asset layak ada, dan menyimpan final sebagai revisi baru."
+    }
+  ]
+}

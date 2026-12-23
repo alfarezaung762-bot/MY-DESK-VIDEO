@@ -1,4 +1,41 @@
-# Kandidat skill/style yang tercatat. Bukan source aktif dan belum di-clone.
-# Clone mentah (bila disetujui) masuk skills/lab/inbox/ yang gitignored.
+# Kandidat & repo skill animasi viral yang terpasang di skills/lab/inbox/ (gitignored)
+# dan tersinkronisasi ke .agents/skills/ agar otomatis ditemukan Antigravity / OpenCode.
+# Jalankan scripts/update-skills.ps1 untuk upgrade (git pull + re-sync) kapan saja.
 formatVersion: 1
-candidates: []
+candidates:
+  - name: hyperframes
+    repo: https://github.com/heygen-com/hyperframes.git
+    localInbox: skills/lab/inbox/hyperframes
+    sparsePaths: [skills]
+    purpose: Core HTML-to-video engine skills (hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, slideshow)
+    status: installed
+  - name: emilkowalski-skills
+    repo: https://github.com/emilkowalski/skills.git
+    localInbox: skills/lab/inbox/emilkowalski-skills
+    sparsePaths: []
+    purpose: High-craft UI/UX motion engineering skills (apple-design, choreograph, animate, improve-animations, mobile-native, review-animations, etc.)
+    status: installed
+  - name: gsap-skills
+    repo: https://github.com/greensock/gsap-skills.git
+    localInbox: skills/lab/inbox/gsap-skills
+    sparsePaths: []
+    purpose: Official GreenSock GSAP skills (gsap-core, gsap-timeline, gsap-performance, gsap-plugins, gsap-utils, gsap-scrolltrigger)
+    status: installed
+  - name: motion-design-skill
+    repo: https://github.com/LottieFiles/motion-design-skill.git
+    localInbox: skills/lab/inbox/motion-design-skill
+    sparsePaths: []
+    purpose: Universal motion design director principles (Disney 12 principles, timing/easing tables, choreography, emotion-to-motion)
+    status: installed
+  - name: claude-animation-skills
+    repo: https://github.com/artemnovitckii/claude-animation-skills.git
+    localInbox: skills/lab/inbox/claude-animation-skills
+    sparsePaths: [skills, kit]
+    purpose: 16 viral reel styles in code (anthropic, vox, kurzgesagt, zach-3d-films, breakdown, low-poly, graph, dan-koe, etc.)
+    status: installed
+  - name: motion-graphics-skills
+    repo: https://github.com/charlie947/motion-graphics-skills.git
+    localInbox: skills/lab/inbox/motion-graphics-skills
+    sparsePaths: [skills, prompts]
+    purpose: Launch-grade motion graphics skills (launch-video, apple-launch-film, title-sequence-3d, motion-effects, reel-export, brand-intake, etc.)
+    status: installed

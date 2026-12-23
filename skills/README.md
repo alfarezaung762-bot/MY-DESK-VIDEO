@@ -5,7 +5,8 @@ Folder ini memisahkan tanggung jawab artefak (lihat `PLANNING_FRAMEWORK_MOTION_G
 | Folder | Isi | Status |
 |---|---|---|
 | `router/motion-router/` | Entry point agent untuk memilih paket | Belum dibuat |
-| `production/` | Workflow produksi yang benar-benar agent skill | Belum ada yang disetujui |
+| `production/` | Source/docs workflow produksi agent | `hyperframes-sfx/` (first draft; eval prompts at `hyperframes-sfx/evals/evals.json`) |
+| `.agents/skills/` | Skill yang otomatis dapat ditemukan oleh Antigravity/OpenCode | `hyperframes-sfx/SKILL.md`
 | `style-packs/` | Visual bible + token + kompatibilitas engine | 3 prototipe/kandidat first-party |
 | `character-systems/` | Rig, pose, ekspresi, konsistensi karakter | Belum ada |
 | `engine-guides/` | Instruksi agent per backend | Belum ada |
