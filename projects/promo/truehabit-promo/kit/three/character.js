@@ -2,8 +2,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "../../vendor/RoundedBoxGeometry.js";
 import { clamp, lerp, smooth, std, V, alignLimb, part, ball, tube } from "./util.js";
-import { createSdfMesh, cone } from "./sdf.js";
-import { openShapes } from "./hands.js";
+import { createHand } from "./rigged-hand.js";
+import { createArm } from "./arm.js";
 
 /** tilt = kemiringan punggung dari tegak (rad); hips = posisi pinggul di dunia [x, y]. */
 export function createCharacter(scene, { tilt = 0.42, hips = [0.07, 0.37] } = {}) {
@@ -394,28 +394,52 @@ export function createArms(scene, { torsoPivot, headGroup, skinMat, shirtMat }) 
   const _up = V(0, 1, 0);
   // Right arm: shoulder from the torso rig, elbow resting on the blanket, wrist at the phone.
   const RIGHT_SHOULDER_LOCAL = V(0.012, 0.622, 0.272);
-  const elbowBase = V(0.40, 0.70, 0.52);
-  const shoulderWorld = V(0, 0, 0), elbowPos = elbowBase.clone(), wristWorld = V(0, 0, 0);
+  const elbowBase = V(0.51, 0.67, 0.50);
+  const shoulderWorld = V(0, 0, 0), elbowPos = elbowBase.clone();
   const _armA = V(0, 0, 0), _armDir = V(0, 0, 0);
   const sleeveCapR = ball(scene, 0.118, shirtMat);
   const sleeveR = part(scene, new THREE.CylinderGeometry(0.112, 0.118, 1, 24), shirtMat);
-  // lengan atas + siku + lengan bawah = satu permukaan (tanpa sambungan); ujungnya menyatu dengan mesh tangan
-  const skinArmR = createSdfMesh(armMat, { min: [-0.4, 0.45, 0.02], max: [1.2, 1.35, 0.78], cell: 0.014 });
-  scene.add(skinArmR.mesh);
+  let armR = null; // dibuat saat tangan pemegang HP diketahui
 
   // Left (far) arm: rests in the lap, comes up to the forehead when she realises the tasks piled up.
   const LEFT_SHOULDER_LOCAL = V(0.012, 0.622, -0.272);
   const shoulderL = V(0, 0, 0), elbowL = V(0, 0, 0), wristL = V(0, 0, 0), _foreheadW = V(0, 0, 0);
   const sleeveCapL = ball(scene, 0.118, shirtMat);
   const sleeveL = part(scene, new THREE.CylinderGeometry(0.112, 0.118, 1, 24), shirtMat);
-  const skinArmL = createSdfMesh(armMat, { min: [-0.4, 0.3, -0.55], max: [1.0, 2.2, 0.6], cell: 0.015 });
-  scene.add(skinArmL.mesh);
-  const handL = new THREE.Group();
-  handL.scale.setScalar(0.8);
+  const leftHand = createHand(armMat, { mirror: true });
+  const handL = leftHand.group;
   scene.add(handL);
-  const leftHand = createSdfMesh(armMat, { min: [-0.12, -0.14, -0.08], max: [0.14, 0.27, 0.11], cell: 0.0065 });
-  leftHand.build(openShapes());
-  handL.add(leftHand.mesh);
+
+  // Pose memegang dahi, dihitung sekali dalam ruang kepala. Kepala + rambut + poni dianggap elipsoid SHELL;
+  // telapak menempel di luarnya dan tiap jari melengkung mengikuti permukaannya.
+  const SHELL = V(0.465, 0.5, 0.45);
+  const HEAD_SCALE = headGroup.getWorldScale(V(1, 1, 1)).x; // meter tangan -> ruang kepala
+  const unit = leftHand.group.scale.y / HEAD_SCALE;
+  const PHI = 0.48; // titik tempel telapak, dari depan wajah ke arah ubun-ubun (rad)
+  const touch = V(SHELL.x * Math.cos(PHI), SHELL.y * Math.sin(PHI), 0.03);
+  const outward = V(Math.cos(PHI) / SHELL.x, Math.sin(PHI) / SHELL.y, 0).normalize();
+  const upward = V(-outward.y, outward.x, 0); // arah jari: menyusur dahi ke atas
+  const holdWrist = touch.clone().addScaledVector(outward, 0.013 * unit).addScaledVector(upward, -0.075 * unit);
+  const holdBasis = new THREE.Matrix4().makeBasis(upward.clone().cross(outward.clone().negate()), upward, outward.clone().negate());
+  const holdQuat = new THREE.Quaternion().setFromRotationMatrix(holdBasis);
+  const toHead = new THREE.Matrix4().compose(holdWrist, holdQuat, V(-unit, unit, unit));
+  const fromHead = toHead.clone().invert();
+  const level = (p, pad) => V(p.x / (SHELL.x + pad), p.y / (SHELL.y + pad), p.z / (SHELL.z + pad)).length();
+  const SKIN = 0.0085 * unit; // setengah tebal jari
+  const inside = (p) => {
+    const k = level(p.applyMatrix4(toHead), SKIN);
+    return k >= 1 ? 0 : ((1 - k) * SHELL.x) / unit;
+  };
+  const FINGERS = ["index", "middle", "ring", "pinky", "thumb"];
+  const relaxed = FINGERS.map((name, i) => (name === "thumb" ? [0, 0, 0, 0.15, 0.2] : [0.2 + i * 0.05, 0, 0.3 + i * 0.05, 0.2]));
+  const holding = FINGERS.map((name, i) => {
+    // sasaran: ujung jari lurus diproyeksikan ke permukaan kepala
+    const tip = leftHand.tipAt(name, name === "thumb" ? [0, 0, 0, 0.1, 0.1] : [0.25, 0, 0.3, 0.15]).applyMatrix4(toHead);
+    tip.multiplyScalar(1 / level(tip, SKIN));
+    const rest = name === "thumb" ? [0, 0, 0, 0.1, 0.15] : [0.2, 0, 0.35, 0.2];
+    return leftHand.reach(name, tip.applyMatrix4(fromHead), rest, { block: inside, stiff: 0.12 });
+  });
+  const armL = createArm(scene, armMat, leftHand, [0.066, 0.082, 0.08, 0.092]);
 
   function sleeve(cap, tubeMesh, shoulder, elbow) {
     _armDir.subVectors(elbow, shoulder).normalize();
@@ -426,42 +450,45 @@ export function createArms(scene, { torsoPivot, headGroup, skinMat, shirtMat }) 
     return _armA.copy(shoulder).addScaledVector(_armDir, 0.17);
   }
 
-  let shapedR = "", shapedL = "";
-  const keyOf = (...v) => v.map((p) => p.x.toFixed(3) + p.y.toFixed(3) + p.z.toFixed(3)).join();
-  function buildArm(mesh, start, elbow, wrist, endGap, radii) {
-    const [r0, r1, r2, r3] = radii;
-    const end = wrist.clone().addScaledVector(elbow.clone().sub(wrist).normalize(), endGap);
-    const mid = elbow.clone().lerp(end, 0.3);
-    mesh.build([cone(start, elbow, r0, r1, 0.02), cone(elbow, mid, r1, r2, 0.02), cone(mid, end, r2, r3, 0.02)]);
+  // tangan kiri di pangkuan: jari ke depan, telapak ke bawah
+  const REST_QUAT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0)));
+  const FOREARM = 0.5, MAX_WRIST = 0.2; // panjang lengan bawah (dunia) dan tekukan pergelangan terbesar (rad)
+  /** Geser siku supaya lengan bawah segaris dengan tangan, paling jauh menyimpang MAX_WRIST. */
+  function alignElbow(hand, elbow, limit = MAX_WRIST) {
+    const wrist = V(0, 0, 0).applyMatrix4(hand.group.matrixWorld);
+    const along = V(0, -1, 0).transformDirection(hand.group.matrixWorld);
+    const want = elbow.clone().sub(wrist).normalize();
+    const angle = along.angleTo(want);
+    if (angle > limit) {
+      const axis = along.clone().cross(want).normalize();
+      want.copy(along).applyAxisAngle(axis, limit);
+    }
+    elbow.copy(wrist).addScaledVector(want, FOREARM);
   }
 
   function sync(raise, phone) {
     scene.updateMatrixWorld(true); // body rig + phone rig current for this frame
+    alignElbow(phone.hand, elbowPos);
+    elbowPos.y = Math.max(elbowPos.y, 0.67); // siku bertumpu di atas selimut, tidak tenggelam
     shoulderWorld.copy(RIGHT_SHOULDER_LOCAL).applyMatrix4(torsoPivot.matrixWorld);
-    wristWorld.copy(phone.wristLocal).applyMatrix4(phone.phoneRig.matrixWorld);
     const startR = sleeve(sleeveCapR, sleeveR, shoulderWorld, elbowPos).clone();
-    const kR = keyOf(startR, elbowPos, wristWorld);
-    if (kR !== shapedR) {
-      shapedR = kR;
-      buildArm(skinArmR, startR, elbowPos, wristWorld, 0.08, [0.095, 0.083, 0.078, 0.058]);
-    }
-    phone.shapeHand(elbowPos);
+    armR ??= createArm(scene, armMat, phone.hand, [0.066, 0.084, 0.082, 0.095]);
+    armR.update(elbowPos, startR);
 
     shoulderL.copy(LEFT_SHOULDER_LOCAL).applyMatrix4(torsoPivot.matrixWorld);
-    _foreheadW.set(0.49, 0.10, 0.00).applyMatrix4(headGroup.matrixWorld); // wrist just in front of the forehead
-    elbowL.set(-0.02, 0.74, -0.22).lerp(V(0.38, 1.24, -0.16), raise);
-    wristL.set(0.30, 0.47, -0.10).lerp(_foreheadW, raise); // saat istirahat tersembunyi di bawah selimut
-    const startL = sleeve(sleeveCapL, sleeveL, shoulderL, elbowL).clone();
-    const kL = keyOf(startL, elbowL, wristL);
-    if (kL !== shapedL) {
-      shapedL = kL;
-      buildArm(skinArmL, startL, elbowL, wristL, 0.012, [0.092, 0.078, 0.066, 0.043]);
-    }
+    _foreheadW.copy(holdWrist).applyMatrix4(headGroup.matrixWorld);
+    wristL.set(0.30, 0.47, -0.10).lerp(_foreheadW, raise);
+    wristL.x += Math.sin(raise * Math.PI) * 0.05;
+    wristL.z -= Math.sin(raise * Math.PI) * 0.12; // naik di sisi jauh, tidak menabrak HP maupun wajah
     handL.position.copy(wristL);
-    // fingers follow the forearm at rest, then bend back over the forehead when the hand is up
-    _armDir.subVectors(wristL, elbowL).normalize()
-      .lerp(V(-0.70, 0.68, -0.20).transformDirection(headGroup.matrixWorld), raise).normalize();
-    handL.quaternion.setFromUnitVectors(_up, _armDir);
+    const rise = headGroup.getWorldQuaternion(new THREE.Quaternion()).multiply(holdQuat);
+    handL.quaternion.copy(REST_QUAT).slerp(rise, smooth(raise));
+    handL.updateMatrixWorld(true);
+    FINGERS.forEach((name, i) => leftHand.bend(name, relaxed[i].map((v, k) => lerp(v, holding[i][k], raise))));
+    elbowL.set(-0.02, 0.74, -0.22).lerp(V(wristL.x - 0.16, wristL.y - 0.5, -0.12), raise);
+    if (raise > 0) alignElbow(leftHand, elbowL, lerp(1.0, 0.3, raise));
+    const startL = sleeve(sleeveCapL, sleeveL, shoulderL, elbowL).clone();
+    armL.update(elbowL, startL);
   }
 
   return { elbowBase, elbowPos, sync };

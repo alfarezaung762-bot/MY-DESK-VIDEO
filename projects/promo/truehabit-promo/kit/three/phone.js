@@ -4,19 +4,16 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "../../vendor/RoundedBoxGeometry.js";
 import { seg, smooth, std, V } from "./util.js";
 import { makeFeedCanvas } from "./textures.js";
-import { createSdfMesh } from "./sdf.js";
-import { gripWrist, gripShapes, thumbJoint } from "./hands.js";
+import { createHand } from "./rigged-hand.js";
 
 /**
  * swipes: daftar [mulai_detik, lama_detik] untuk tiap geseran ke atas.
  */
-export function createHandPhone(scene, { skinMat, swipes, scale = 0.48 }) {
+export function createHandPhone(scene, { skinMat, swipes, scale = 0.38, handScale = 2.9 }) {
   const SWIPES = swipes;
   // The phone is held like a real phone: palm and four fingers BEHIND it (fingertips wrap the far edge),
   // only the thumb touches the screen. Thumb, touch dot and feed all read the same SWIPES table.
   const PHONE_SCALE = scale;
-  const K = scale / 0.72; // tangan mengikuti ukuran HP
-  const RK = Math.min(1, K * 1.1); // tebal jari tidak ikut mengecil penuh
   const SCREEN_Z = 0.052 * PHONE_SCALE;
   const feed = makeFeedCanvas();
   const phoneRig = new THREE.Group();
@@ -40,25 +37,44 @@ export function createHandPhone(scene, { skinMat, swipes, scale = 0.48 }) {
   phoneGroup.add(phoneScreen);
 
   const swipeDot = new THREE.Mesh(
-    new THREE.CircleGeometry(0.052 * K, 24),
+    new THREE.CircleGeometry(0.075 * PHONE_SCALE, 24),
     new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false })
   );
   phoneRig.add(swipeDot);
 
-  const wristLocal = gripWrist(K);
-  const hand = createSdfMesh(skinMat, {
-    min: [-0.39, -0.78, -0.22].map((v) => v * K - 0.02),
-    max: [0.5, -0.12, 0.2].map((v) => v * K + 0.02),
-    cell: 0.0095 * RK,
+  // Tangan kanan di belakang HP: pergelangan di bawah, telapak menempel di punggung HP, jari membungkus tepi kiri.
+  const W = 0.42 * PHONE_SCALE, H = 0.78 * PHONE_SCALE, BACK_Z = -0.0475 * PHONE_SCALE;
+  const hand = createHand(skinMat, { scale: handScale });
+  const wristLocal = V(W * 0.9, -H * 1.1, BACK_Z - 0.024 * handScale);
+  hand.group.position.copy(wristLocal);
+  hand.group.rotation.set(0.02, 0, 0.2);
+  phoneRig.add(hand.group);
+  hand.group.updateMatrix();
+  const toHand = hand.group.matrix.clone().invert();
+  const turn = hand.group.quaternion.clone().invert();
+  const inHand = (x, y, z) => V(x, y, z).applyMatrix4(toHand);
+  const R = 0.0075 * handScale; // setengah tebal ujung jari
+  // tinggi tiap ujung jari di tepi kiri HP (-1 bawah, 1 atas)
+  hand.bend("index", [-0.05, 0.05, 0.22, 0.12]); // telunjuk menyangga punggung HP
+  // jari tidak boleh menembus badan HP
+  const block = (p) => {
+    const q = p.applyMatrix4(hand.group.matrix);
+    const inX = Math.min(W + R * 0.7 - Math.abs(q.x), H - Math.abs(q.y));
+    return inX <= 0 ? 0 : Math.max(0, Math.min(inX, q.z - BACK_Z + R * 0.8)) / handScale;
+  };
+  const curls = [];
+  for (const x of [-0.3, 0, 0.3]) for (const z of [-0.2, 0.2]) for (const m of [0.3, 0.9]) curls.push([x, z, m, 0.4]);
+  [["middle", 0.28], ["ring", 0.05], ["pinky", -0.18]].forEach(([finger, y]) => {
+    hand.reach(finger, inHand(-W - R * 0.75, y * H, BACK_Z + R * 1.1), [-0.05, 0.1, 0.6, 0.45], { block, starts: curls });
   });
-  phoneRig.add(hand.mesh);
-  const nail = new THREE.Mesh(new THREE.SphereGeometry(0.023 * RK, 20, 14), std(0xf6d3c0, { roughness: 0.28 }));
-  nail.scale.set(0.92, 1.4, 0.36);
-  phoneRig.add(nail);
 
-  const TIP_Z = SCREEN_Z + 0.0345 * RK;
-  const LIFT = 0.028 * K;
-  const tipLow = V(0.105 * K, -0.33 * K, TIP_Z), tipHigh = V(0.1 * K, -0.205 * K, TIP_Z);
+  const TIP_Z = SCREEN_Z + R * 0.9;
+  const LIFT = 0.02;
+  const tipLow = V(W * 0.3, -H * 0.2, TIP_Z), tipHigh = V(W * 0.32, -H * 0.02, TIP_Z);
+  const thumbUp = V(0.35, 0.1, 1).normalize().applyQuaternion(turn); // kuku menghadap penonton
+  const starts = [];
+  for (const x of [-0.4, 0, 0.5]) for (const y of [-1, -0.4, 0.4]) for (const z of [-0.2, 0.3, 0.7]) starts.push([x, y, z, 0.2, 0.2]);
+  const THUMB_REST = hand.reach("thumb", tipLow.clone().lerp(tipHigh, 0.5).applyMatrix4(toHand), [0, 0, 0, 0.2, 0.25], { backDir: thumbUp, starts });
   const _tip = new THREE.Vector3();
   function swipeState(t) {
     let scroll = 0, contact = 0, travel = 0, lift = LIFT;
@@ -94,27 +110,12 @@ export function createHandPhone(scene, { skinMat, swipes, scale = 0.48 }) {
     feed.update(sw.scroll, clockMinutes);
     _tip.lerpVectors(tipLow, tipHigh, sw.travel);
     _tip.z += sw.lift;
+    hand.reach("thumb", _tip.clone().applyMatrix4(toHand), THUMB_REST, { backDir: thumbUp });
     swipeDot.position.set(_tip.x, _tip.y, SCREEN_Z + 0.003);
     swipeDot.material.opacity = sw.contact * 0.7;
     swipeDot.visible = sw.contact > 0.02;
     return sw;
   }
 
-  let shaped = "";
-  /** Bentuk ulang tangan. Panggil setelah posisi HP dan siku untuk frame ini ditetapkan. */
-  function shapeHand(elbowWorld) {
-    phoneRig.updateMatrixWorld(true);
-    const armDir = phoneRig.worldToLocal(elbowWorld.clone()).sub(wristLocal).normalize();
-    const key = [_tip.x, _tip.y, _tip.z, armDir.x, armDir.y, armDir.z].map((v) => v.toFixed(3)).join();
-    if (key === shaped) return;
-    shaped = key;
-    hand.build(gripShapes(_tip, armDir, K, RK));
-    const along = _tip.clone().sub(thumbJoint(_tip, K)).normalize();
-    const out = V(0.25, 0.3, 1);
-    out.addScaledVector(along, -out.dot(along)).normalize();
-    nail.position.copy(_tip).addScaledVector(along, -0.006 * RK).addScaledVector(out, 0.031 * RK);
-    nail.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(along.clone().cross(out), along, out));
-  }
-
-  return { phoneRig, wristLocal, update, shapeHand };
+  return { phoneRig, wristLocal, hand, update };
 }

@@ -6,7 +6,7 @@ Dibuat oleh `node kit/studio.mjs index`. Jangan diedit tangan; ubah `project.jso
 
 | ID | Judul | Status | Durasi | Versi | Render terakhir | Catatan |
 |---|---|---|---|---|---|---|
-| [truehabit-promo](promo/truehabit-promo/) | TrueHabit - Promo 60 detik | review | 61 dtk | v5 | [truehabit-promo-v5-1080p60.mp4](../explore/truehabit-promo-v5-1080p60.mp4) | Detik 0-8 diperbaiki 23 Des 2026. Memakai kit/. |
+| [truehabit-promo](promo/truehabit-promo/) | TrueHabit - Promo 60 detik | review | 61 dtk | v8 | [truehabit-promo-v8-1080p60.mp4](../explore/truehabit-promo-v8-1080p60.mp4) | Detik 0-8: tangan bertulang, pose duduk, HP proporsional. Memakai kit/. |
 
 ## tutorial
 

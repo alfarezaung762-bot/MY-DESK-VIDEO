@@ -61,8 +61,8 @@ export function createHook3D(canvas) {
     // 6. Phone: held up at eye level, dips into her lap once she sits up.
     const drop = kf(t, [[5.15, 0], [5.75, 1]]);
     const pull = absorbed * 0.05;
-    phone.phoneRig.position.set(0.56 - pull + drop * 0.07, 1.39 - drop * 0.17 + breathe * 0.6 + sw.travel * sw.contact * 0.006, 0.28);
-    phone.phoneRig.rotation.set(-0.14 - drop * 0.22, -0.42, -0.07 - drop * 0.07);
+    phone.phoneRig.position.set(0.47 - pull + drop * 0.17, 1.45 - drop * 0.33 + breathe * 0.6 + sw.travel * sw.contact * 0.006, 0.28);
+    phone.phoneRig.rotation.set(-0.14 - drop * 0.22, -0.42, -0.15 - drop * 0.04);
     arms.elbowPos.set(arms.elbowBase.x + drop * 0.04, arms.elbowBase.y + breathe * 0.7 - drop * 0.02, arms.elbowBase.z);
     arms.sync(raise, phone);
 
