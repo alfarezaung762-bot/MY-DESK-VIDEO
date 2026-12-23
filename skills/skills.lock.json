@@ -1,0 +1,55 @@
+{
+  "keterangan": "Versi skill pihak ketiga yang dipakai. Diubah lewat scripts/update-skills.ps1 -Latest, ditinjau, lalu dipasang.",
+  "repos": [
+    {
+      "name": "hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "2d96e28ff3a39d8369ae182e387bc4883cb0f5d5",
+      "sparse": ["skills"],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "emilkowalski-skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "sparse": [],
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills.git",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "sparse": [],
+      "license": "MIT"
+    },
+    {
+      "name": "motion-design-skill",
+      "url": "https://github.com/LottieFiles/motion-design-skill.git",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "sparse": [],
+      "license": "MIT"
+    },
+    {
+      "name": "claude-animation-skills",
+      "url": "https://github.com/artemnovitckii/claude-animation-skills.git",
+      "commit": "e225238a715e5533c0c8f1579eb159a2b849760a",
+      "sparse": ["skills", "kit"],
+      "license": "MIT"
+    },
+    {
+      "name": "motion-graphics-skills",
+      "url": "https://github.com/charlie947/motion-graphics-skills.git",
+      "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+      "sparse": ["skills", "prompts"],
+      "license": "MIT"
+    },
+    {
+      "name": "remotion-skills",
+      "url": "https://github.com/remotion-dev/skills.git",
+      "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "sparse": ["skills"],
+      "only": ["remotion-best-practices"],
+      "license": "Tanpa file lisensi di repo; Remotion gratis untuk individu dan tim sampai 3 orang (remotion.dev/license)"
+    }
+  ]
+}

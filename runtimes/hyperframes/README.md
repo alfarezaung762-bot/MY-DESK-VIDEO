@@ -8,7 +8,7 @@ Runtime terisolasi untuk engine utama (`hyperframes`) di Motion Desk. Folder ini
 |---|---|
 | `index.html` | Smoke composition offline: 720×1280 (9:16), 30 fps, 5 detik, GSAP lokal dari `node_modules/gsap` |
 | `render-smoke.mjs` | Entrypoint `npm run render:smoke -- --output "<file.mp4>"` yang memanggil CLI HyperFrames |
-| `package.json` / `package-lock.json` | Pin `hyperframes@0.10.49` dan `gsap@3.15.0` |
+| `package.json` / `package-lock.json` | Pin `hyperframes@0.10.63` dan `gsap@3.15.0` |
 
 ## Pasang & jalankan
 

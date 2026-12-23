@@ -1,0 +1,638 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <title>Larangan di Jalan Tol — Motion Desk</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-warn" viewBox="0 0 64 64">
+          <path d="M32 8 L59 54 H5 Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M32 24 V39" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+          <circle cx="32" cy="48" r="3.4" fill="currentColor" />
+        </symbol>
+        <symbol id="i-hazard" viewBox="0 0 64 64">
+          <path d="M32 16 L48 44 H16 Z" fill="currentColor" />
+          <path d="M18 20 C9 27 9 39 16 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path d="M46 20 C55 27 55 39 48 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path d="M8 53 H56" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-vest" viewBox="0 0 64 64">
+          <path d="M23 7 H41 L57 19 L49 34 L44 29 V58 H20 V29 L15 34 L7 19 Z" fill="currentColor" />
+          <rect x="20" y="34" width="24" height="6" fill="#0f1b33" />
+          <rect x="20" y="46" width="24" height="6" fill="#0f1b33" />
+          <path d="M32 7 V29" stroke="#0f1b33" stroke-width="4" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 64 64">
+          <rect x="21" y="7" width="26" height="50" rx="6" fill="none" stroke="currentColor" stroke-width="5" />
+          <path d="M28 48 H40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M15 18 C10 23 10 32 13 37" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M53 18 C58 23 58 32 55 37" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="34" cy="14" r="2.2" fill="currentColor" />
+        </symbol>
+        <symbol id="i-speedo" viewBox="0 0 64 64">
+          <path d="M9 46 A24 24 0 1 1 55 46" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+          <path d="M20 20 L24 24 M44 20 L40 24 M32 12 V17" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55" />
+          <path d="M32 46 L48 26" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="32" cy="46" r="6" fill="currentColor" />
+          <circle cx="32" cy="46" r="2.2" fill="#0f1b33" />
+        </symbol>
+        <symbol id="i-bottle" viewBox="0 0 64 64">
+          <rect x="26" y="4" width="12" height="7" rx="2" fill="currentColor" />
+          <path d="M26 11 H38 V19 L46 27 V57 C46 59 44 60 42 60 H22 C20 60 18 59 18 57 V27 L26 19 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+          <path d="M26 38 H38" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+          <rect x="43" y="34" width="18" height="9" rx="4.5" transform="rotate(32 43 34)" fill="currentColor" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 64 64">
+          <path d="M52 54 V34 C52 21 43 14 31 14 H17" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+          <path d="M26 4 L14 14 L26 24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-uturn" viewBox="0 0 64 64">
+          <path d="M48 56 V30 C48 18 39 12 31 12 C23 12 14 18 14 30 V46" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M3 37 L14 49 L25 37" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-arrows" viewBox="0 0 64 64">
+          <path d="M56 20 H10 M20 9 L8 20 L20 31" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M8 45 H54 M44 34 L56 45 L44 56" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-cup" viewBox="0 0 64 64">
+          <path d="M13 23 H43 V42 C43 50 37 56 28 56 C19 56 13 50 13 42 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+          <path d="M43 28 H48 C55 28 58 33 58 37 C58 42 54 46 43 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path d="M21 8 C19 12 23 14 21 18 M30 8 C28 12 32 14 30 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-camera" viewBox="0 0 64 64">
+          <rect x="7" y="19" width="50" height="35" rx="8" fill="none" stroke="currentColor" stroke-width="5" />
+          <path d="M22 19 L26 11 H38 L42 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+          <circle cx="32" cy="37" r="10" fill="none" stroke="currentColor" stroke-width="5" />
+          <circle cx="47" cy="27" r="2.6" fill="currentColor" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 64 64">
+          <path d="M16 21 H48 L44 56 C44 58 42 59 40 59 H24 C22 59 20 58 20 56 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+          <path d="M10 20 H54 M24 20 V12 C24 10 26 9 28 9 H36 C38 9 40 10 40 12 V20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path d="M27 31 V49 M37 31 V49" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M48 8 L54 14 M54 8 L48 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".7" />
+        </symbol>
+        <symbol id="i-passenger" viewBox="0 0 64 64">
+          <circle cx="24" cy="19" r="8.5" fill="currentColor" />
+          <path d="M8 56 C8 41 15 33 24 33 C33 33 40 41 40 56 Z" fill="currentColor" />
+          <path d="M52 26 V8 M45 15 L52 8 L59 15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M52 38 V56 M45 49 L52 56 L59 49" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-parking" viewBox="0 0 64 64">
+          <rect x="5" y="5" width="54" height="54" rx="14" fill="none" stroke="currentColor" stroke-width="5" />
+          <path d="M23 47 V17 H34 C41 17 45 21 45 27 C45 33 41 37 34 37 H23" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-fuel" viewBox="0 0 64 64">
+          <rect x="11" y="12" width="28" height="46" rx="5" fill="none" stroke="currentColor" stroke-width="5" />
+          <rect x="17" y="19" width="16" height="11" rx="2" fill="currentColor" />
+          <path d="M39 23 H46 C50 23 53 26 53 30 V48 C53 52 56 54 59 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path d="M17 45 H33" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".65" />
+        </symbol>
+        <symbol id="i-sign" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" />
+          <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35" />
+          <text x="32" y="41" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="currentColor">80</text>
+        </symbol>
+        <symbol id="i-officer" viewBox="0 0 64 64">
+          <path d="M15 35 C15 23 22 14 32 14 C42 14 49 23 49 35 Z" fill="currentColor" />
+          <path d="M8 38 H56 C56 47 46 53 32 53 C18 53 8 47 8 38 Z" fill="currentColor" />
+          <circle cx="32" cy="34" r="5.5" fill="#0f1b33" />
+          <path d="M28 11 H36" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-walk" viewBox="0 0 64 64">
+          <circle cx="37" cy="10" r="6.5" fill="currentColor" />
+          <path d="M35 22 L31 39 M31 39 L22 58 M31 39 L40 48 L37 58 M33 27 L21 33 M35 25 L45 31 L50 25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-bike" viewBox="0 0 64 64">
+          <circle cx="16" cy="44" r="11" fill="none" stroke="currentColor" stroke-width="4.5" />
+          <circle cx="48" cy="44" r="11" fill="none" stroke="currentColor" stroke-width="4.5" />
+          <path d="M16 44 L27 25 H42 L48 44 M27 25 L35 44 H16 M27 25 L22 17 H15 M42 25 L47 17 H54" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-truck" viewBox="0 0 64 64">
+          <rect x="5" y="22" width="34" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="5" />
+          <path d="M39 29 H50 L59 38 V46 H39 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+          <circle cx="17" cy="49" r="6.5" fill="#0f1b33" stroke="currentColor" stroke-width="4.5" />
+          <circle cx="48" cy="49" r="6.5" fill="#0f1b33" stroke="currentColor" stroke-width="4.5" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 64 64">
+          <path d="M32 5 L55 13 V31 C55 46 45 56 32 60 C19 56 9 46 9 31 V13 Z" fill="currentColor" />
+          <path d="M21 32 L29 40 L44 23" fill="none" stroke="#0a2a20" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="80.14"
+      data-fps="60"
+      data-width="720"
+      data-height="1280"
+    >
+      <!-- Background (track 0) -->
+      <div id="bg" class="clip" data-start="0" data-duration="80.14" data-track-index="0">
+        <div class="bg-base"></div>
+        <div class="bg-route"></div>
+        <div class="bg-route two"></div>
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="orb orb-c"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-vignette"></div>
+      </div>
+
+
+      <!-- Beat 01 (0.000 - 4.100) -->
+      <div id="b1" class="clip beat b1" data-start="0" data-duration="4.1" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>01</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Pengantar</div>
+          <h1 class="headline">Jalan tol dibuat untuk <span class="hl-amber">mempercepat</span> perjalanan.</h1>
+          <div class="visual panel road-card">
+            <div class="road-head">
+              <span class="road-pill">JALAN TOL</span>
+              <span class="road-sub">Akses cepat, jarak jauh</span>
+            </div>
+            <svg class="road-svg" viewBox="0 0 608 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#13213d" />
+                  <stop offset="1" stop-color="#0c162b" />
+                </linearGradient>
+                <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2b3d60" />
+                  <stop offset="1" stop-color="#1a2844" />
+                </linearGradient>
+              </defs>
+              <rect width="608" height="330" fill="url(#skyGrad)" />
+              <circle cx="486" cy="54" r="46" fill="#ffb703" opacity=".07" />
+              <circle cx="486" cy="54" r="28" fill="#ffb703" opacity=".24" />
+              <rect x="40" y="34" width="64" height="10" rx="5" fill="rgba(76,201,240,.22)" />
+              <rect x="120" y="48" width="38" height="8" rx="4" fill="rgba(248,250,252,.12)" />
+              <path d="M0 70 H608" stroke="rgba(248,250,252,.1)" stroke-width="2" />
+              <polygon points="270,70 338,70 596,330 12,330" fill="url(#roadGrad)" />
+              <polygon points="262,70 270,70 12,330 -30,330" fill="#ffb703" opacity=".3" />
+              <polygon points="338,70 346,70 638,330 596,330" fill="#ffb703" opacity=".3" />
+              <path d="M270 70 L12 330 M338 70 L596 330" stroke="#f8fafc" stroke-opacity=".32" stroke-width="3" />
+              <g fill="#f8fafc" opacity=".86">
+                <polygon class="road-dash" points="301.5,80 306.5,80 310,96 298,96" />
+                <polygon class="road-dash" points="298,112 310,112 318,138 290,138" />
+                <polygon class="road-dash" points="294,160 314,160 328,204 280,204" />
+                <polygon class="road-dash" points="289,232 319,232 340,294 268,294" />
+                <polygon class="road-dash" points="284,310 324,310 344,334 264,334" />
+              </g>
+              <g class="speed-streaks" fill="none" stroke="#4cc9f0" stroke-width="6" stroke-linecap="round">
+                <line x1="58" y1="222" x2="156" y2="222" />
+                <line x1="94" y1="242" x2="168" y2="242" />
+                <line x1="46" y1="258" x2="126" y2="258" />
+              </g>
+              <g transform="translate(222 186) scale(1.02)">
+                <g class="car-sprite">
+                  <ellipse cx="84" cy="80" rx="82" ry="11" fill="rgba(0,0,0,.35)" />
+                  <path d="M18 52 L30 34 C34 28 40 26 48 26 H100 C108 26 114 28 118 34 L132 52 C144 54 152 58 152 66 V72 H4 V64 C4 58 10 54 18 52 Z" fill="#ffb703" />
+                  <path d="M42 34 C44 31 48 30 53 30 H74 V48 H30 Z" fill="#0b1324" />
+                  <path d="M82 30 H100 C106 30 110 32 113 36 L122 48 H82 Z" fill="#0b1324" />
+                  <rect x="6" y="57" width="16" height="7" rx="3.5" fill="#ffe08a" />
+                  <rect x="134" y="57" width="14" height="7" rx="3.5" fill="#ff6b6b" />
+                  <rect x="60" y="52" width="34" height="5" rx="2.5" fill="#0b1324" opacity=".22" />
+                  <circle cx="38" cy="72" r="15" fill="#0b1324" />
+                  <circle cx="38" cy="72" r="7" fill="#9fb0c7" />
+                  <circle cx="118" cy="72" r="15" fill="#0b1324" />
+                  <circle cx="118" cy="72" r="7" fill="#9fb0c7" />
+                </g>
+              </g>
+            </svg>
+            <div class="road-foot">Melaju lebih cepat, tetap patuhi aturan.</div>
+          </div>
+        </div>
+        <div class="subtitle">Jalan tol dibuat untuk <b>mempercepat perjalanan.</b></div>
+      </div>
+
+      <!-- Beat 02 (4.100 - 8.975) -->
+      <div id="b2" class="clip beat b2" data-start="4.1" data-duration="4.875" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>02</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker coral">Pengantar</div>
+          <h1 class="headline">Pelanggaran kecil bisa <span class="hl-coral">berakibat fatal.</span></h1>
+          <div class="visual panel warn-panel">
+            <div class="warn-focus">
+              <span class="warn-ring"></span>
+              <span class="warn-ring"></span>
+              <span class="warn-ring"></span>
+              <div class="warn-icon">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-warn" /></svg>
+              </div>
+            </div>
+            <div class="warn-copy">
+              <b>Pelanggaran kecil</b>
+              <span>bisa berujung kecelakaan fatal.</span>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-tile"><span class="p-letter">P</span><small>Parkir liar</small></div>
+              <div class="mini-tile"><svg class="ico" viewBox="0 0 64 64"><use href="#i-phone" /></svg><small>Ponsel</small></div>
+              <div class="mini-tile"><svg class="ico" viewBox="0 0 64 64"><use href="#i-speedo" /></svg><small>Ngebut</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Tapi di sini, pelanggaran kecil bisa <span class="r">berakibat fatal.</span></div>
+      </div>
+
+      <!-- Beat 03 (8.975 - 16.900) -->
+      <div id="b3" class="clip beat b3" data-start="8.975" data-duration="7.925" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>03</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Pertama</div>
+          <h1 class="headline">Jangan berhenti atau parkir di <span class="hl-coral">bahu jalan.</span></h1>
+          <div class="lead">Termasuk saat ingin <b>beristirahat</b> atau <b>berfoto.</b></div>
+          <div class="visual panel park-panel">
+            <div class="no-park">
+              <span class="p-letter">P</span>
+              <span class="slash big-slash"></span>
+              <span class="np-label">DILARANG</span>
+            </div>
+            <div class="park-side">
+              <div class="side-title">Sering dianggap aman:</div>
+              <div class="excuse">
+                <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-cup" /></svg></span>
+                <span class="ex-label">Istirahat</span>
+                <span class="slash"></span>
+              </div>
+              <div class="excuse">
+                <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-camera" /></svg></span>
+                <span class="ex-label">Berfoto</span>
+                <span class="slash"></span>
+              </div>
+              <div class="side-note">Bahu jalan <b>bukan</b> tempat berhenti biasa.</div>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Pertama, <b>jangan berhenti atau parkir di bahu jalan</b>, termasuk untuk beristirahat atau berfoto.</div>
+      </div>
+
+      <!-- Beat 04 (16.900 - 20.550) -->
+      <div id="b4" class="clip beat b4" data-start="16.9" data-duration="3.65" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>04</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Pertama</div>
+          <h1 class="headline">Bahu jalan hanya untuk <span class="hl-amber">keadaan darurat.</span></h1>
+          <div class="lead">Bukan untuk berhenti biasa.</div>
+          <div class="visual panel emerg-panel">
+            <div class="hazard-wrap">
+              <span class="hazard-ring"></span>
+              <span class="hazard-ring"></span>
+              <div class="hazard-badge">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-hazard" /></svg>
+              </div>
+            </div>
+            <div class="emerg-kicker">HANYA UNTUK</div>
+            <div class="emerg-title">DARURAT</div>
+            <div class="emerg-sub">Berhenti di bahu jalan hanya saat benar-benar mendesak.</div>
+            <div class="emerg-tags">
+              <span class="tag amber">Kendaraan mogok</span>
+              <span class="tag coral">Kecelakaan</span>
+              <span class="tag cyan">Darurat medis</span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Bahu jalan <b>hanya untuk keadaan darurat.</b></div>
+      </div>
+
+
+      <!-- Beat 05 (20.550 - 30.450) -->
+      <div id="b5" class="clip beat b5" data-start="20.55" data-duration="9.9" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>05</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Pertama • Kendaraan Mogok</div>
+          <h1 class="headline">Kendaraan mogok? Lakukan <span class="hl-amber">4 langkah</span> ini.</h1>
+          <div class="visual steps-grid">
+            <div class="panel step-card step-1" data-reveal>
+              <div class="step-top">
+                <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-hazard" /></svg></span>
+                <span class="step-num">01</span>
+              </div>
+              <div class="step-title">Nyalakan lampu hazard</div>
+              <div class="step-sub">Beri tanda ke pengendara lain.</div>
+            </div>
+            <div class="panel step-card step-2" data-reveal>
+              <div class="step-top">
+                <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-warn" /></svg></span>
+                <span class="step-num">02</span>
+              </div>
+              <div class="step-title">Pasang segitiga pengaman</div>
+              <div class="step-sub">Pasang di belakang kendaraan.</div>
+            </div>
+            <div class="panel step-card step-3" data-reveal>
+              <div class="step-top">
+                <span class="icon-tile mint"><svg class="ico" viewBox="0 0 64 64"><use href="#i-vest" /></svg></span>
+                <span class="step-num">03</span>
+              </div>
+              <div class="step-title">Kenakan rompi reflektif</div>
+              <div class="step-sub">Agar terlihat jelas di jalan.</div>
+            </div>
+            <div class="panel step-card step-4" data-reveal>
+              <div class="step-top">
+                <span class="icon-tile coral"><svg class="ico" viewBox="0 0 64 64"><use href="#i-phone" /></svg></span>
+                <span class="step-num">04</span>
+              </div>
+              <div class="step-title">Hubungi petugas</div>
+              <div class="step-sub">Laporkan posisi kendaraan Anda.</div>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Jika kendaraan mogok, <b>nyalakan lampu hazard</b>, pasang segitiga pengaman, kenakan rompi reflektif, lalu hubungi petugas.</div>
+      </div>
+
+      <!-- Beat 06 (30.450 - 42.250) -->
+      <div id="b6" class="clip beat b6" data-start="30.45" data-duration="11.8" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>06</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker cyan">Kedua</div>
+          <h1 class="headline">Jangan lakukan ini saat <span class="hl-coral">mengemudi.</span></h1>
+          <div class="visual stack">
+            <div class="panel wide-card wc-1" data-reveal>
+              <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-speedo" /></svg></span>
+              <div class="wc-copy">
+                <div class="wc-title">Melebihi batas kecepatan</div>
+                <div class="wc-sub">Patuhi rambu batas kecepatan.</div>
+              </div>
+              <span class="slash"></span>
+            </div>
+            <div class="panel wide-card wc-2" data-reveal>
+              <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-phone" /></svg></span>
+              <div class="wc-copy">
+                <div class="wc-title">Memegang ponsel</div>
+                <div class="wc-sub">Fokus penuh ke jalan.</div>
+              </div>
+              <span class="slash"></span>
+            </div>
+            <div class="panel wide-card wc-3" data-reveal>
+              <span class="icon-tile coral"><svg class="ico" viewBox="0 0 64 64"><use href="#i-bottle" /></svg></span>
+              <div class="wc-copy">
+                <div class="wc-title">Alkohol &amp; obat terlarang</div>
+                <div class="wc-sub">Jangan mengemudi di bawah pengaruhnya.</div>
+              </div>
+              <span class="slash"></span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Kedua, jangan melaju <b>melebihi batas kecepatan</b>, jangan <span class="c">memegang ponsel</span> saat mengemudi, dan jangan mengemudi di bawah pengaruh <span class="r">alkohol atau obat terlarang.</span></div>
+      </div>
+
+      <!-- Beat 07 (42.250 - 48.375) -->
+      <div id="b7" class="clip beat b7" data-start="42.25" data-duration="6.125" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>07</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker coral">Ketiga</div>
+          <h1 class="headline">Dilarang <span class="hl-coral">mundur</span>, <span class="hl-coral">putar balik</span>, atau <span class="hl-coral">melawan arus.</span></h1>
+          <div class="visual dir-grid">
+            <div class="panel dir-card d1" data-reveal>
+              <span class="slash"></span>
+              <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-back" /></svg></span>
+              <div class="dir-label">Mundur</div>
+              <div class="dir-sub">Di lajur jalan tol.</div>
+              <span class="tag coral">DILARANG</span>
+            </div>
+            <div class="panel dir-card d2" data-reveal>
+              <span class="slash"></span>
+              <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-uturn" /></svg></span>
+              <div class="dir-label">Putar balik</div>
+              <div class="dir-sub">Bukan di sembarang titik.</div>
+              <span class="tag coral">DILARANG</span>
+            </div>
+            <div class="panel dir-card d3" data-reveal>
+              <span class="slash"></span>
+              <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-arrows" /></svg></span>
+              <div class="dir-label">Melawan arus</div>
+              <div class="dir-sub">Sangat berbahaya.</div>
+              <span class="tag coral">DILARANG</span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Ketiga, dilarang <b>mundur, putar balik, atau melawan arus.</b></div>
+      </div>
+
+      <!-- Beat 08 (48.375 - 52.500) -->
+      <div id="b8" class="clip beat b8" data-start="48.375" data-duration="4.125" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>08</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker coral">Ketiga</div>
+          <h1 class="headline">Jangan menyalip lewat <span class="hl-coral">bahu jalan.</span></h1>
+          <div class="visual panel overtake-panel">
+            <div class="top-road">
+              <div class="lane shoulder">
+                <span class="lane-name">BAHU JALAN</span>
+                <div class="top-car tc-amber"></div>
+                <span class="slash road-slash"></span>
+              </div>
+              <div class="lane">
+                <span class="lane-name">LAJUR 1</span>
+                <div class="top-car tc-cyan"></div>
+              </div>
+              <div class="lane">
+                <span class="lane-name">LAJUR 2</span>
+                <div class="top-car tc-ink"></div>
+              </div>
+            </div>
+            <div class="overtake-note">
+              <span class="note-x">✕</span>
+              <span>Menyalip lewat bahu jalan dilarang.</span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Jangan pula <span class="r">menyalip kendaraan lewat bahu jalan.</span></div>
+      </div>
+
+
+      <!-- Beat 09 (52.500 - 60.687) -->
+      <div id="b9" class="clip beat b9" data-start="52.5" data-duration="8.187" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>09</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Keempat</div>
+          <h1 class="headline">Jangan buang sampah atau <span class="hl-coral">turun-naik penumpang.</span></h1>
+          <div class="visual stack">
+            <div class="panel wide-card wc-1" data-reveal>
+              <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-trash" /></svg></span>
+              <div class="wc-copy">
+                <div class="wc-title">Buang sampah sembarangan</div>
+                <div class="wc-sub">Jalan tol bukan tempat pembuangan.</div>
+              </div>
+              <span class="slash"></span>
+            </div>
+            <div class="panel wide-card wc-2" data-reveal>
+              <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-passenger" /></svg></span>
+              <div class="wc-copy">
+                <div class="wc-title">Naik-turun penumpang</div>
+                <div class="wc-sub">Jangan berhenti di tengah jalan tol.</div>
+              </div>
+              <span class="slash"></span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Keempat, jangan <b>membuang sampah sembarangan</b>, dan jangan <span class="r">menaikkan atau menurunkan penumpang di jalan tol.</span></div>
+      </div>
+
+      <!-- Beat 10 (60.687 - 63.312) -->
+      <div id="b10" class="clip beat b10" data-start="60.687" data-duration="2.625" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>10</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker">Keempat</div>
+          <h1 class="headline lg">Gunakan <span class="hl-mint">rest area.</span></h1>
+          <div class="visual panel rest-panel">
+            <div class="rest-badge">
+              <svg class="ico" viewBox="0 0 64 64"><use href="#i-parking" /></svg>
+            </div>
+            <div class="rest-title">REST AREA</div>
+            <div class="rest-sub">Tempat aman untuk berhenti dan beristirahat.</div>
+            <div class="rest-tiles">
+              <div class="rest-tile">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-cup" /></svg>
+                <span>Makan &amp; minum</span>
+              </div>
+              <div class="rest-tile">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-fuel" /></svg>
+                <span>Isi bahan bakar</span>
+              </div>
+              <div class="rest-tile">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-parking" /></svg>
+                <span>Parkir aman</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle"><span class="m">Gunakan rest area.</span></div>
+      </div>
+
+      <!-- Beat 11 (63.312 - 67.687) -->
+      <div id="b11" class="clip beat b11" data-start="63.312" data-duration="4.375" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>11</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker cyan">Terakhir</div>
+          <h1 class="headline">Patuhi <span class="hl-amber">rambu</span> dan arahan <span class="hl-amber">petugas.</span></h1>
+          <div class="visual two-grid">
+            <div class="panel two-card tc-1" data-reveal>
+              <span class="icon-tile coral"><svg class="ico" viewBox="0 0 64 64"><use href="#i-sign" /></svg></span>
+              <div class="two-label">Rambu lalu lintas</div>
+              <div class="two-sub">Batas kecepatan, larangan, dan petunjuk jalan.</div>
+              <span class="tag amber">WAJIB DIPATUHI</span>
+            </div>
+            <div class="panel two-card tc-2" data-reveal>
+              <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-officer" /></svg></span>
+              <div class="two-label">Arahan petugas</div>
+              <div class="two-sub">Ikuti instruksi saat kondisi darurat atau pengaturan khusus.</div>
+              <span class="tag amber">WAJIB DIPATUHI</span>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">Terakhir, patuhi <b>rambu dan arahan petugas.</b></div>
+      </div>
+
+      <!-- Beat 12 (67.687 - 75.100) -->
+      <div id="b12" class="clip beat b12" data-start="67.687" data-duration="7.413" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>12</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker cyan">Terakhir • Akses Jalan Tol</div>
+          <h1 class="headline sm">Pejalan kaki, sepeda &amp; kendaraan terlarang <span class="hl-coral">tidak boleh masuk.</span></h1>
+          <div class="visual">
+            <div class="user-grid">
+              <div class="panel user-card uc-1" data-reveal>
+                <span class="slash"></span>
+                <span class="icon-tile amber"><svg class="ico" viewBox="0 0 64 64"><use href="#i-walk" /></svg></span>
+                <div class="user-label">Pejalan kaki</div>
+                <div class="user-sub">Tidak boleh masuk</div>
+              </div>
+              <div class="panel user-card uc-2" data-reveal>
+                <span class="slash"></span>
+                <span class="icon-tile cyan"><svg class="ico" viewBox="0 0 64 64"><use href="#i-bike" /></svg></span>
+                <div class="user-label">Sepeda</div>
+                <div class="user-sub">Tidak boleh masuk</div>
+              </div>
+              <div class="panel user-card uc-3" data-reveal>
+                <span class="slash"></span>
+                <span class="icon-tile coral"><svg class="ico" viewBox="0 0 64 64"><use href="#i-truck" /></svg></span>
+                <div class="user-label">Kendaraan terlarang</div>
+                <div class="user-sub">Sesuai rambu</div>
+              </div>
+            </div>
+            <div class="ban-strip" data-reveal><i></i>Tidak boleh masuk jalan tol<i></i></div>
+          </div>
+        </div>
+        <div class="subtitle">Pejalan kaki, sepeda, dan kendaraan yang dilarang rambu <span class="r">tidak boleh masuk jalan tol.</span></div>
+      </div>
+
+      <!-- Beat 13 (75.100 - 80.140) -->
+      <div id="b13" class="clip beat b13" data-start="75.1" data-duration="5.04" data-track-index="1">
+        <div class="hud">
+          <span class="hud-tag"><i></i>Larangan di Jalan Tol</span>
+          <span class="hud-count"><b>13</b> / 13</span>
+        </div>
+        <div class="beat-body">
+          <div class="kicker mint">Pesan Penting</div>
+          <h1 class="headline"><span class="hl-mint">Utamakan keselamatan</span>, agar sampai tujuan dengan aman.</h1>
+          <div class="visual panel safety-panel">
+            <div class="shield-wrap">
+              <span class="shield-ring"></span>
+              <span class="shield-ring"></span>
+              <div class="shield-badge">
+                <svg class="ico" viewBox="0 0 64 64"><use href="#i-shield" /></svg>
+              </div>
+            </div>
+            <div class="safety-badge" data-reveal>SELAMAT SAMPAI TUJUAN</div>
+            <div class="safety-sub">Patuhi aturan, jaga jarak, dan fokus di jalan.</div>
+            <div class="safety-line"></div>
+          </div>
+        </div>
+        <div class="subtitle"><span class="m">Utamakan keselamatan</span>, agar sampai tujuan dengan aman.</div>
+      </div>
+
+      <!-- Progress bar (track 2) -->
+      <div id="progress" class="clip" data-start="0" data-duration="80.14" data-track-index="2">
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+
+      <audio id="vo" src="assets/voiceover.mp3" data-start="0" data-duration="80.14" data-volume="1"></audio>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

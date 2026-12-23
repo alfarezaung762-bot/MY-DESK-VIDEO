@@ -56,3 +56,25 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Hasil render & referensi (dulu di Downloads\explore) - tidak masuk Git
+explore/
+
+# Berisi API key router lokal - jangan pernah di-commit
+opencode.json
+
+# projects/: sumber dilacak Git; hasil render dan cache tidak
+projects/**/.hyperframes/
+projects/**/qa-snap/
+projects/**/qa-final/
+projects/**/snapshots/
+projects/**/renders/
+projects/**/.thumbnails/
+projects/**/.waveform-cache/
+
+# Screenshot panduan instal memuat akun pribadi - repo ini publik
+projects/tutorial/truehabit-instal-penguji/assets/images/shots/
+
+# Skill pihak ketiga dipasang oleh scripts/update-skills.ps1 (versi di skills/skills.lock.json)
+.agents/skills/*
+!.agents/skills/hyperframes-sfx/

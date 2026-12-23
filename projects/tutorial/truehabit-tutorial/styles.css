@@ -1,0 +1,313 @@
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1b22;
+  --muted: #5f564f;
+  --cream: #fff9f0;
+  --orange: #ffa726;
+  --orange-deep: #d47600;
+  --coral: #ef5350;
+  --coral-deep: #be2f2d;
+  --teal: #26a69a;
+  --teal-deep: #13746b;
+  --green: #66bb6a;
+  --green-deep: #2e7d32;
+  --font-head: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff9f0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  position: relative;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+}
+
+/* ---------- 3D scene layer ---------- */
+#scene { z-index: 0; }
+#gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  display: block;
+}
+.scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.scrim-top {
+  top: 0;
+  height: 110px;
+  background: linear-gradient(180deg,
+    rgba(255, 252, 246, 0.76) 0%,
+    rgba(255, 250, 240, 0.34) 55%,
+    rgba(255, 248, 236, 0) 100%);
+}
+.scrim-bottom {
+  bottom: 0;
+  height: 235px;
+  background: linear-gradient(0deg,
+    rgba(255, 242, 222, 0.94) 0%,
+    rgba(255, 246, 232, 0.68) 54%,
+    rgba(255, 248, 236, 0) 100%);
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(125% 95% at 50% 48%, rgba(255, 255, 255, 0) 64%, rgba(235, 195, 140, 0.22) 100%);
+}
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("assets/clay-noise.svg");
+  background-size: 240px 240px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+}
+
+/* ---------- UI overlay clips ---------- */
+.beat { z-index: 6; pointer-events: none; }
+
+.hud {
+  display: none;
+}
+.hud-tag, .hud-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 17.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #4a3728;
+  box-shadow:
+    0 4px 0 rgba(218, 165, 95, 0.20),
+    0 10px 20px rgba(175, 118, 42, 0.14);
+  border: 1.5px solid rgba(255, 167, 38, 0.28);
+}
+.hud-tag i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd88a, #ffa726);
+  box-shadow: 0 2px 6px rgba(255, 167, 38, 0.45);
+}
+.hud-count b { color: #d96b00; font-weight: 700; }
+
+.kicker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  top: 26px;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ff706b, #e53935);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+.kicker.amber {
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 #c96a00,
+    0 10px 18px rgba(245, 138, 7, 0.24);
+}
+.kicker.teal {
+  background: linear-gradient(180deg, #38c5b6, #1d9a8e);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 var(--teal-deep),
+    0 10px 18px rgba(29, 154, 142, 0.22);
+}
+.kicker.green {
+  background: linear-gradient(180deg, #74c978, #43a047);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 var(--green-deep),
+    0 10px 18px rgba(67, 160, 71, 0.22);
+}
+
+.headline {
+  display: none;
+}
+.headline.lg { font-size: 54px; }
+.hl-amber { color: #e67700; }
+.hl-coral { color: #dc3a38; }
+.hl-teal { color: #0f8c80; }
+.hl-green { color: #2a8c46; }
+
+.subtitle {
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  bottom: 52px;
+  z-index: 9;
+  padding: 14px 20px 15px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 167, 38, 0.30);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 20.5px;
+  line-height: 1.28;
+  color: #2c2623;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow:
+    0 5px 0 rgba(226, 175, 108, 0.22),
+    0 14px 28px rgba(180, 115, 35, 0.14);
+}
+.subtitle span { font-weight: 900; }
+
+#b3 .subtitle, #b5 .subtitle, #b9 .subtitle, #b10 .subtitle {
+  font-size: 19px;
+  line-height: 1.26;
+  padding: 12px 18px 13px;
+}
+
+/* ---------- Opening & Closing Brand Title ---------- */
+.opening-brand {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  top: 868px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 9;
+}
+.ob-title {
+  font: 700 58px var(--font-head);
+  color: #1c1b22;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.88);
+}
+.ob-title span {
+  color: #f57c00;
+}
+.ob-tagline {
+  font: 700 22px var(--font-body);
+  letter-spacing: 0.5px;
+  color: #6e5d52;
+  margin-top: 8px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Beat 11 Kinetic PRO ACCESS GRATIS Callout ---------- */
+#b11 .pro-callout {
+  position: absolute;
+  right: 22px;
+  top: 752px;
+  width: 258px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 9;
+}
+#b11 .pc-pill {
+  background: #FFF3E0;
+  border: 2px solid #FF9800;
+  color: #D96B00;
+  font: 700 14px var(--font-head);
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(245, 124, 0, 0.16);
+}
+#b11 .pc-title {
+  font: 700 32px var(--font-head);
+  line-height: 1.02;
+  color: #1C1B22;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+#b11 .pc-free {
+  background: linear-gradient(135deg, #FF9800, #F57C00);
+  color: #FFFFFF;
+  font: 700 24px var(--font-head);
+  letter-spacing: 0.4px;
+  padding: 6px 18px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(245, 124, 0, 0.34);
+}
+
+/* ---------- Progress ---------- */
+#progress { z-index: 30; pointer-events: none; }
+.progress-track {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(210, 165, 110, 0.28);
+  box-shadow: inset 0 1px 3px rgba(140, 95, 45, 0.18);
+  overflow: hidden;
+}
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffa726, #f58a07 45%, #26a69a 80%, #66bb6a);
+  transform-origin: left center;
+}

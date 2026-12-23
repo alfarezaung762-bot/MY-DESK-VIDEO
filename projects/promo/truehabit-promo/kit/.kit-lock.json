@@ -1,0 +1,13 @@
+{
+  "three/character.js": "1d3fd10b8c7d8866cd6c3e3b6fabb232fc054134",
+  "three/phone.js": "75fd941f841a396b395688c84ae2da199b3668c1",
+  "three/props.js": "6a13cbde82b410e1f4c1050c465ca127e1c03dc7",
+  "three/room.js": "9ee19e4342a39aba86bacee1627aae506639fb46",
+  "three/stage.js": "a8a094ca5e78705daacb65562e8b4107c2a57a3f",
+  "three/textures.js": "3395bb39407c32f548ba04f0eddf7e4cb4701040",
+  "three/util.js": "79d202974229558694a30cea02616a1b0382044c",
+  "dom/base.css": "3e07e242045764fc50c5417be1ca14b58c87cecd",
+  "dom/motion.js": "043f4e578d80aa06791e91f645a791682d4db53f",
+  "three/hands.js": "05e20083d379b8e5070253ef5a9020ac6f23435a",
+  "three/sdf.js": "3a07d05e2214a2ad03687a1b671231fed6c49ec7"
+}

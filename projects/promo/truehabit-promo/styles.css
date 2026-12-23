@@ -1,0 +1,278 @@
+/* Gaya khusus video promo. Dasar (font, judul, caption) ada di kit/dom/base.css. */
+#bgcream {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 40%, rgba(255, 193, 90, 0.34) 0%, rgba(255, 193, 90, 0) 70%),
+    radial-gradient(60% 40% at 12% 92%, rgba(255, 224, 178, 0.55) 0%, rgba(255, 224, 178, 0) 70%),
+    linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+}
+.bgdark {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 40% at 50% 38%, rgba(255, 167, 38, 0.16) 0%, rgba(255, 167, 38, 0) 70%),
+    linear-gradient(180deg, #232234 0%, #1a1926 100%);
+}
+#bgdark2 { opacity: 0; visibility: hidden; }
+#hook-gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  z-index: 2;
+  display: block;
+}
+/* ---------- Ubin aplikasi generik ---------- */
+.tile {
+  position: absolute;
+  border-radius: 28%;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.28), inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.tile svg { position: absolute; inset: 14%; width: 72%; height: 72%; }
+.tile.video { background: linear-gradient(135deg, #3a4a63, #1e293b); }
+.tile.social { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.tile.stream { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+.tile .lockring {
+  position: absolute; inset: -8px;
+  border-radius: 34%;
+  border: 6px solid var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 143, 0, 0.7);
+  opacity: 0;
+}
+.tile .lockbadge {
+  position: absolute; right: -10px; top: -10px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+.tile .lockbadge svg { inset: 22%; width: 56%; height: 56%; }
+.tile .okbadge {
+  position: absolute; right: -10px; top: -10px;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font: 700 28px/46px var(--font-head);
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+
+/* ---------- Jam scroll ringkas di atas adegan 3D (hook) ---------- */
+.clockpill {
+  position: absolute;
+  left: 50%;
+  top: 196px;
+  transform: translateX(-50%);
+  width: 248px;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.94);
+  border: 3px solid #ff9800;
+  box-shadow: 0 8px 22px rgba(140, 85, 20, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.clockpill .lab {
+  font: 700 16px var(--font-head);
+  letter-spacing: 1.2px;
+  color: #6e5d52;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.clockpill .digwrap {
+  position: relative;
+  width: 96px;
+  height: 46px;
+}
+.clockpill .dig {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font: 700 40px/46px var(--font-head);
+  color: #f57c00;
+}
+.clockpill .dig.red { color: #e53935; }
+
+/* ---------- Kartu tugas ---------- */
+.tcard {
+  position: absolute;
+  left: 90px; width: 540px; height: 92px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.tcard .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; }
+.tcard .cb {
+  position: absolute; left: 34px; top: 28px; width: 36px; height: 36px;
+  border-radius: 10px; border: 3px solid #cbd2d9;
+}
+.tcard .tt { position: absolute; left: 92px; top: 16px; font: 800 26px var(--font-body); color: #262320; }
+.tcard .mm { position: absolute; left: 92px; top: 52px; font: 800 18px var(--font-body); color: #8c93a0; }
+.badge-red {
+  position: absolute;
+  padding: 10px 26px 11px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: 700 28px var(--font-head);
+  letter-spacing: 0.6px;
+  box-shadow: 0 8px 0 #b3322f, 0 16px 26px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+/* ---------- Teks coret "niat" ---------- */
+.niat { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font: 700 92px/1.06 var(--font-head); color: #fff; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); }
+.niat s { text-decoration: none; position: relative; color: #ffb74d; }
+.niat s::after {
+  content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 12px;
+  background: var(--red); border-radius: 6px; transform-origin: left center; transform: scaleX(0);
+}
+
+/* ---------- Brand ---------- */
+.logo-tile {
+  position: absolute;
+  border-radius: 24%;
+  box-shadow: 0 24px 40px rgba(200, 110, 10, 0.34), 0 7px 0 #cc6c00;
+}
+.wordmark { position: absolute; left: 0; right: 0; text-align: center; font: 700 82px/1 var(--font-head); color: var(--ink); text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85); }
+.wordmark span { color: var(--orange-deep); }
+
+/* ---------- Chip ---------- */
+.chip {
+  position: absolute;
+  padding: 9px 24px 10px;
+  border-radius: 999px;
+  font: 700 28px var(--font-head);
+  color: #fff;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 6px 0 #c96a00, 0 14px 22px rgba(245, 138, 7, 0.26);
+  white-space: nowrap;
+}
+.chip.teal { background: linear-gradient(180deg, #38c5b6, #1d9a8e); box-shadow: 0 6px 0 #13746b, 0 14px 22px rgba(29, 154, 142, 0.26); }
+.chip.green { background: linear-gradient(180deg, #66bb6a, #2e9e4f); box-shadow: 0 6px 0 #1f6e36, 0 14px 22px rgba(46, 158, 79, 0.26); }
+.chip.red { background: linear-gradient(180deg, #ff7a75, #e53935); box-shadow: 0 6px 0 #a4231f, 0 14px 22px rgba(229, 57, 53, 0.26); }
+
+/* ---------- Ponsel ---------- */
+.ph {
+  position: absolute;
+  width: 396px; height: 851px;
+  border-radius: 52px;
+  background: linear-gradient(145deg, #2d2f3b 0%, #15161d 100%);
+  box-shadow: 0 34px 64px rgba(130, 78, 14, 0.30), 0 8px 18px rgba(130, 78, 14, 0.16), inset 0 0 0 2px #41434f;
+}
+.ph.glow { box-shadow: 0 0 70px rgba(255, 167, 38, 0.30), 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #4a4c58; }
+.ps {
+  position: absolute;
+  left: 12px; top: 12px; width: 372px; height: 827px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #fff;
+}
+.ps .layer { position: absolute; left: 0; top: 0; width: 372px; height: 827px; }
+.ps img.layer { display: block; }
+
+/* ---------- Kartu pilihan mode ---------- */
+.mode {
+  position: absolute;
+  left: 50px; width: 620px; height: 230px;
+  border-radius: 36px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.16), 0 24px 40px rgba(120, 80, 20, 0.2);
+  overflow: hidden;
+}
+.mode.a { background: linear-gradient(135deg, #ffa726, #f57c00); }
+.mode.b { background: linear-gradient(135deg, #38c5b6, #1d9a8e); }
+.mode .ic { position: absolute; left: 34px; top: 56px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.mode .ic svg { position: absolute; inset: 20px; width: 78px; height: 78px; }
+.mode .mt { position: absolute; left: 180px; top: 48px; font: 700 44px/1.05 var(--font-head); color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15); }
+.mode .ms { position: absolute; left: 180px; top: 108px; right: 28px; font: 800 26px/1.22 var(--font-body); color: rgba(255, 255, 255, 0.95); }
+
+.cropwin {
+  position: absolute;
+  left: 50px; width: 620px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--orange), 0 22px 40px rgba(120, 80, 20, 0.28);
+}
+.cropwin img { position: absolute; display: block; }
+
+/* ---------- Overlay blokir (replika layar pengingat) ---------- */
+.bo { position: absolute; inset: 0; background: linear-gradient(180deg, #1a1826, #2a243c); }
+.bo .card {
+  position: absolute; left: 20px; right: 20px; top: 86px; bottom: 48px;
+  border-radius: 28px; background: #1e1d2a;
+  border: 2px solid rgba(255, 167, 38, 0.5);
+  text-align: center;
+}
+.bo .crest {
+  position: absolute; left: 50%; top: -34px; margin-left: -34px; width: 68px; height: 68px;
+  border-radius: 50%; background: #2e2c3e; border: 2px solid rgba(255, 255, 255, 0.18);
+}
+.bo .crest svg { position: absolute; inset: 16px; width: 36px; height: 36px; }
+.bo .t { position: absolute; left: 12px; right: 12px; top: 52px; font: 700 21px/1.15 var(--font-head); color: #fff; }
+.bo .s { position: absolute; left: 12px; right: 12px; top: 112px; font: 800 13px var(--font-body); color: #ffb74d; }
+.bo .vid { position: absolute; left: 24px; right: 24px; top: 142px; height: 270px; border-radius: 18px; overflow: hidden; background: #0f0d18; border: 1px solid rgba(255, 255, 255, 0.16); }
+.bo .vid img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.bo .vid .pill { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.58); color: #fff; font: 800 11px var(--font-body); }
+.bo .todo { position: absolute; left: 14px; right: 14px; top: 430px; font: 800 13px/1.3 var(--font-body); color: #ffcc4d; }
+.bo .btn1, .bo .btn2 { position: absolute; top: 482px; height: 50px; border-radius: 25px; font: 700 15px/50px var(--font-head); color: #fff; }
+.bo .btn1 { left: 18px; width: 122px; background: #2e2c3e; border: 2px solid rgba(255, 255, 255, 0.18); line-height: 46px; }
+.bo .btn2 { right: 18px; width: 150px; background: linear-gradient(180deg, #ffa726, #f57c00); }
+
+/* ---------- Layar kunci & alarm ---------- */
+.lk { position: absolute; inset: 0; background: #0f1016; text-align: center; }
+.lk .tm { position: absolute; left: 0; right: 0; top: 190px; font: 700 74px var(--font-head); color: rgba(255, 255, 255, 0.28); }
+.lk .tx { position: absolute; left: 0; right: 0; top: 276px; font: 700 18px var(--font-body); color: rgba(255, 255, 255, 0.22); }
+.al { position: absolute; inset: 0; background: #ffffff; text-align: center; }
+.al .sm { position: absolute; left: 0; right: 0; top: 96px; font: 700 14px var(--font-head); letter-spacing: 3px; color: #616161; }
+.al .ti { position: absolute; left: 10px; right: 10px; top: 128px; font: 700 28px/1.1 var(--font-head); color: #1e1e24; }
+.al .ch { position: absolute; left: 50px; right: 50px; top: 196px; height: 40px; border-radius: 14px; background: #f3f4f6; font: 800 15px/40px var(--font-body); color: #52525b; }
+.al .bell { position: absolute; left: 86px; top: 272px; width: 200px; height: 200px; }
+.al .bell i { position: absolute; border-radius: 50%; }
+.al .bell i.c1 { inset: 0; background: rgba(255, 152, 0, 0.12); }
+.al .bell i.c2 { inset: 34px; background: rgba(255, 152, 0, 0.22); }
+.al .bell svg { position: absolute; left: 62px; top: 58px; width: 76px; height: 84px; }
+.al .go { position: absolute; left: 26px; right: 26px; top: 580px; height: 70px; border-radius: 22px; background: linear-gradient(180deg, #ffa726, #f57c00); font: 700 20px/70px var(--font-head); color: #fff; box-shadow: 0 8px 14px rgba(245, 124, 0, 0.3); }
+.al .sn { position: absolute; left: 26px; right: 26px; top: 668px; height: 56px; border-radius: 20px; border: 2px solid #e0e0e0; font: 700 17px/52px var(--font-body); color: #616161; }
+
+/* ---------- Tap ---------- */
+.tap { position: absolute; width: 0; height: 0; }
+.tap .ring { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 5px solid var(--orange); background: rgba(255, 143, 0, 0.18); }
+.tap .dot { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid var(--orange); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+
+.cf { position: absolute; width: 14px; height: 22px; border-radius: 3px; }
+
+/* ---------- Capaian / stempel ---------- */
+.stamp {
+  position: absolute;
+  padding: 10px 28px 12px;
+  border-radius: 20px;
+  border: 8px solid var(--green);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green);
+  font: 700 76px/1 var(--font-head);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+.cnt { position: absolute; left: 0; right: 0; text-align: center; font: 700 52px/1 var(--font-head); color: var(--ink); }
+.cnt b { color: var(--orange-deep); font-weight: 700; }
+.pbar { position: absolute; left: 130px; width: 460px; height: 22px; border-radius: 12px; background: #ffe6c4; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 100%; border-radius: 12px; background: linear-gradient(90deg, #ffa726, #f57c00); transform-origin: left center; }
+
+/* ---------- Penutup ---------- */
+.gp {
+  position: absolute;
+  padding: 16px 40px 18px 40px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  color: #fff;
+  font: 700 36px var(--font-head);
+  box-shadow: 0 8px 0 #c96a00, 0 18px 28px rgba(245, 138, 7, 0.3);
+  white-space: nowrap;
+}
+.gp svg { width: 34px; height: 34px; vertical-align: -6px; margin-right: 12px; }

@@ -1,0 +1,52 @@
+1
+00:00:00,100 --> 00:00:04,150
+Jalan tol dibuat untuk mempercepat perjalanan.
+
+2
+00:00:04,100 --> 00:00:08,975
+Tapi di sini, pelanggaran kecil bisa berakibat fatal.
+
+3
+00:00:08,975 --> 00:00:16,900
+Pertama, jangan berhenti atau parkir di bahu jalan, termasuk untuk beristirahat atau berfoto.
+
+4
+00:00:16,900 --> 00:00:20,550
+Bahu jalan hanya untuk keadaan darurat.
+
+5
+00:00:20,550 --> 00:00:30,450
+Jika kendaraan mogok, nyalakan lampu hazard, pasang segitiga pengaman, kenakan rompi reflektif, lalu hubungi petugas.
+
+6
+00:00:30,450 --> 00:00:42,250
+Kedua, jangan melaju melebihi batas kecepatan, jangan memegang ponsel saat mengemudi, dan jangan mengemudi di bawah pengaruh alkohol atau obat terlarang.
+
+7
+00:00:42,250 --> 00:00:48,375
+Ketiga, dilarang mundur, putar balik, atau melawan arus.
+
+8
+00:00:48,375 --> 00:00:52,500
+Jangan pula menyalip kendaraan lewat bahu jalan.
+
+9
+00:00:52,500 --> 00:01:00,687
+Keempat, jangan membuang sampah sembarangan, dan jangan menaikkan atau menurunkan penumpang di jalan tol.
+
+10
+00:01:00,687 --> 00:01:03,312
+Gunakan rest area.
+
+11
+00:01:03,312 --> 00:01:07,687
+Terakhir, patuhi rambu dan arahan petugas.
+
+12
+00:01:07,687 --> 00:01:15,100
+Pejalan kaki, sepeda, dan kendaraan yang dilarang rambu tidak boleh masuk jalan tol.
+
+13
+00:01:15,100 --> 00:01:20,137
+Utamakan keselamatan, agar sampai tujuan dengan aman.
+

@@ -34,7 +34,7 @@ pnpm run doctor
 ## 3. Dependency runtime (terpisah dari workspace pnpm)
 
 ```powershell
-# HyperFrames (hyperframes 0.10.49 + gsap 3.15.0)
+# HyperFrames (hyperframes 0.10.63 + gsap 3.15.0)
 cd runtimes\hyperframes
 npm ci
 npm run render:smoke -- --output ..\..\renders\cek-hyperframes.mp4

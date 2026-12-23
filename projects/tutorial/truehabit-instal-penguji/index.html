@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280, initial-scale=1" />
+  <title>Panduan Instal TrueHabit (Penguji Akses Awal)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="82.50"
+    data-fps="60"
+    data-width="720"
+    data-height="1280"
+  >
+    <!-- Seluruh visual (kamera, ponsel, sorotan, teks) dibangun oleh app.js -->
+    <div id="main" class="clip" data-start="0" data-duration="82.50" data-track-index="0">
+      <div class="bg"></div>
+
+      <div id="stage">
+        <div class="phone"></div>
+        <div id="screen"></div>
+      </div>
+
+      <!-- Intro -->
+      <div id="intro">
+        <div class="i-glow"></div>
+        <img class="i-logo" src="assets/images/logo_icon.png" alt="" />
+        <div class="i-title">Cara Instal <br /><span>True</span><b>Habit</b></div>
+        <div class="i-pill">AKSES AWAL &bull; GOOGLE PLAY</div>
+        <div class="i-sub">Panduan singkat untuk penguji</div>
+      </div>
+
+      <!-- Kartu ilustrasi "Not Found" -->
+      <div id="nf">
+        <div class="nf-backdrop"></div>
+        <div class="nf-card">
+          <div class="nf-tag">AKUN BERBEDA</div>
+          <div class="nf-code">404</div>
+          <div class="nf-title">Not Found</div>
+          <div class="nf-text">Akun Google di halaman ini beda dengan akun yang bergabung di grup.</div>
+          <div class="nf-fix">Solusi: ganti ke akun yang sama</div>
+        </div>
+      </div>
+
+      <!-- Penutup -->
+      <div id="outro">
+        <div class="o-ringwrap">
+          <img class="o-logo" src="assets/images/logo_icon.png" alt="" />
+          <svg class="o-ring" viewBox="0 0 300 300" width="300" height="300">
+            <circle cx="150" cy="150" r="120" fill="none" stroke="#FFE6C4" stroke-width="22" />
+            <circle id="o-arc" cx="150" cy="150" r="120" fill="none" stroke="#FF9800" stroke-width="22"
+              stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="754"
+              transform="rotate(-90 150 150)" />
+          </svg>
+          <div class="o-num">14</div>
+          <div class="o-days">HARI</div>
+          <div class="o-text">Biarkan <span>TrueHabit</span> tetap terinstal</div>
+        </div>
+        <div class="o-thanks">
+          <img class="o-logo2" src="assets/images/logo_icon.png" alt="" />
+          <div class="o-big">Terima kasih!</div>
+          <div class="o-mid">sudah ikut menguji <span>TrueHabit</span></div>
+          <div class="o-tag">Small Things Make a Big Change</div>
+        </div>
+      </div>
+
+      <div id="kickers"></div>
+      <div id="captions"></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+    <!-- Narasi (ElevenLabs, Veda Sky) -->
+    <audio id="vo" src="assets/voiceover.mp3" data-track-index="3" data-start="0" data-duration="82.36" data-volume="1"></audio>
+    <audio id="bgm" src="assets/bgm.mp3" data-track-index="4" data-start="0" data-duration="82.50" data-volume="0.10" data-fade-in="1.2" data-fade-out="2.4"></audio>
+
+    <!-- SFX (sinkron dengan ketukan yang terlihat) -->
+    <audio id="sfx-whoosh-0" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="4.00" data-duration="0.45" data-volume="0.16"></audio>
+    <audio id="sfx-tap-1" src="assets/sfx/tap.wav" data-track-index="6" data-start="7.90" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-whoosh-2" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="11.75" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-tap-2" src="assets/sfx/tap.wav" data-track-index="6" data-start="17.95" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-tap-3" src="assets/sfx/tap.wav" data-track-index="6" data-start="22.90" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-whoosh-3" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="24.15" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-tap-4" src="assets/sfx/tap.wav" data-track-index="6" data-start="27.40" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-tap-5" src="assets/sfx/tap.wav" data-track-index="6" data-start="32.30" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-whoosh-4" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="33.15" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-pop-nf" src="assets/sfx/pop.wav" data-track-index="7" data-start="39.55" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-tap-6" src="assets/sfx/tap.wav" data-track-index="6" data-start="42.40" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-whoosh-5" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="45.85" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-tap-7" src="assets/sfx/tap.wav" data-track-index="6" data-start="48.75" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-pop-ok" src="assets/sfx/pop.wav" data-track-index="7" data-start="49.30" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-success-1" src="assets/sfx/success.wav" data-track-index="7" data-start="50.95" data-duration="0.70" data-volume="0.22"></audio>
+    <audio id="sfx-whoosh-6" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="52.55" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-tap-8" src="assets/sfx/tap.wav" data-track-index="6" data-start="55.60" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-tap-9" src="assets/sfx/tap.wav" data-track-index="6" data-start="60.45" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-whoosh-7" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="64.95" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-tap-10" src="assets/sfx/tap.wav" data-track-index="6" data-start="69.80" data-duration="0.14" data-volume="0.24"></audio>
+    <audio id="sfx-pop-help" src="assets/sfx/pop.wav" data-track-index="7" data-start="70.35" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-whoosh-8" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="76.30" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="sfx-success-2" src="assets/sfx/success.wav" data-track-index="7" data-start="80.45" data-duration="0.70" data-volume="0.22"></audio>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

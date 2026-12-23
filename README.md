@@ -4,6 +4,31 @@ Workspace video **local-first** untuk membuat video pendek bergaya motion graphi
 
 > **Status saat ini:** Motion Desk (UI + local worker) sudah berjalan lokal dengan proyek, revisi per timestamp, audio lokal, dan **render smoke 720p30 / 5 detik** untuk HyperFrames dan Remotion. Render produksi sesuai durasi/resolusi/fps proyek, style pack tambahan, TTS, AI footage, dan engine 3D belum diimplementasikan. Tidak perlu akun, API key, atau layanan cloud.
 
+## Membuat video (mulai dari sini)
+
+| Yang dicari | Ada di |
+|---|---|
+| Daftar semua proyek, status, versi, dan render terakhir | [projects/INDEX.md](projects/INDEX.md) |
+| Apa saja yang bisa dibuat | [docs/katalog-video.md](docs/katalog-video.md) |
+| Sumber tiap video | `projects/<promo\|tutorial\|konten>/<id>/` |
+| Komponen daur ulang (kamar, karakter, tangan, HP, judul, caption) | `kit/` |
+| Hasil render final | `explore/` (tidak masuk Git) |
+
+```powershell
+node kit/studio.mjs list                     # semua proyek; bisa: list promo, list --status review
+node kit/studio.mjs new konten tips-fokus "Tips fokus 30 detik"
+node kit/studio.mjs render tips-fokus        # versi berikutnya ke explore/, tidak pernah menimpa
+node kit/studio.mjs status tips-fokus rilis  # draf, review, selesai, rilis, arsip
+node kit/studio.mjs check                    # metadata, file render, salinan kit
+```
+
+Tiap proyek membawa salinan `kit/` miliknya, jadi video lama tetap bisa dirender persis seperti dulu.
+Setelah `kit/` diperbaiki, pindahkan ke proyek dengan `node kit/studio.mjs sync <id>`.
+
+**Cadangan:** Git hanya menyimpan sumber. File `.mp3`, `.wav`, dan `.mp4` (narasi, musik, efek suara, hasil render)
+diabaikan, jadi simpan salinannya di tempat lain. Skill pihak ketiga dipasang ulang dengan
+`.\scripts\update-skills.ps1` (versi terkunci di `skills/skills.lock.json`).
+
 ## Keputusan utama
 
 | Topik | Keputusan |
@@ -81,6 +106,8 @@ Keduanya juga sudah diuji end-to-end lewat API worker (`POST /api/projects/:id/r
 ## Struktur repo
 
 ```text
+projects/                      # Sumber video: promo/, tutorial/, konten/ + INDEX.md
+kit/                           # Komponen daur ulang: three/, dom/, template/, studio.mjs
 apps/
   motion-desk/                 # UI Next.js (loopback)
   local-worker/                # API lokal + antrean render
@@ -95,7 +122,9 @@ runtimes/
   threejs-playwright-ffmpeg/   # Placeholder (belum diimplementasikan)
 skills/
   style-packs/                 # flat-explainer, stickman-comedy, cinematic-ai-footage (kandidat)
-  production/, character-systems/, engine-guides/, audio-profiles/, router/
+  production/hyperframes-sfx/  # source/docs + eval prompts for reusable SFX workflow
+  character-systems/, engine-guides/, audio-profiles/, router/
+.agents/skills/hyperframes-sfx/ # agent-discoverable copy of SKILL.md for Antigravity/OpenCode
 catalog/                       # engines.yaml, compatibility.yaml
 recipes/                       # schemas, scenes, components, adapters
 scripts/

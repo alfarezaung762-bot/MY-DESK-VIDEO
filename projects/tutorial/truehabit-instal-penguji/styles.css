@@ -1,0 +1,451 @@
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1b22;
+  --font-head: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff9f0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  position: relative;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+  background: #fff9f0;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+}
+
+/* ---------- Latar cerah edukatif ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 38%, rgba(255, 193, 90, 0.34) 0%, rgba(255, 193, 90, 0) 70%),
+    radial-gradient(60% 40% at 12% 92%, rgba(255, 224, 178, 0.55) 0%, rgba(255, 224, 178, 0) 70%),
+    linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+}
+
+/* ---------- Panggung (kamera menggerakkan elemen ini) ---------- */
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+.phone {
+  position: absolute;
+  left: 116px;
+  top: 66px;
+  width: 488px;
+  height: 1050px;
+  border-radius: 52px;
+  background: linear-gradient(145deg, #2d2f3b 0%, #15161d 100%);
+  box-shadow:
+    0 34px 64px rgba(130, 78, 14, 0.30),
+    0 8px 18px rgba(130, 78, 14, 0.16),
+    inset 0 0 0 2px #41434f;
+}
+#screen {
+  position: absolute;
+  left: 130px;
+  top: 80px;
+  width: 460px;
+  height: 1022px;
+  border-radius: 38px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene img.shot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 460px;
+  height: 1022px;
+  display: block;
+}
+
+/* ---------- Sorotan ---------- */
+.spot {
+  position: absolute;
+  border: 4px solid #ff8f00;
+  box-shadow: 0 0 0 1800px rgba(24, 19, 14, 0.40);
+  pointer-events: none;
+}
+.spot.green { border-color: #2e9e4f; }
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+}
+.spot .glow {
+  position: absolute;
+  inset: -9px;
+  border-radius: inherit;
+  border: 6px solid rgba(255, 143, 0, 0.55);
+  filter: blur(1.5px);
+}
+.spot.green .glow { border-color: rgba(46, 158, 79, 0.55); }
+.spot .lbl {
+  position: absolute;
+  padding: 5px 14px 6px;
+  border-radius: 999px;
+  background: #ff8f00;
+  color: #ffffff;
+  font: 700 15px var(--font-head);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
+}
+.spot.green .lbl { background: #2e9e4f; }
+
+/* ---------- Ketukan ---------- */
+.tap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tap .ring {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid #ff8f00;
+  background: rgba(255, 143, 0, 0.16);
+}
+.tap .dot {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #ff8f00;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Lencana kecil di layar ---------- */
+.badge {
+  position: absolute;
+  left: 50%;
+  top: 430px;
+  transform: translateX(-50%);
+  padding: 7px 18px 8px;
+  border-radius: 999px;
+  background: #2e9e4f;
+  color: #fff;
+  font: 700 17px var(--font-head);
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Kicker langkah ---------- */
+#kickers { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.kicker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  top: 24px;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: 600 15.5px var(--font-head);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 4px 0 #c96a00, 0 10px 18px rgba(245, 138, 7, 0.24);
+}
+
+/* ---------- Teks narasi ---------- */
+#captions { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.caption {
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  bottom: 52px;
+  padding: 13px 20px 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 167, 38, 0.30);
+  font: 800 20.5px/1.28 var(--font-body);
+  color: #2c2623;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 5px 0 rgba(226, 175, 108, 0.22), 0 14px 28px rgba(180, 115, 35, 0.14);
+}
+.caption b { color: #d96b00; font-weight: 900; }
+
+/* ---------- Progres ---------- */
+.progress-track {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(210, 165, 110, 0.28);
+  box-shadow: inset 0 1px 3px rgba(140, 95, 45, 0.18);
+  overflow: hidden;
+  z-index: 10;
+}
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffa726, #f58a07 45%, #26a69a 80%, #66bb6a);
+  transform-origin: left center;
+}
+
+/* ---------- Intro ---------- */
+#intro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  text-align: center;
+}
+#intro .i-glow {
+  position: absolute;
+  left: 50%;
+  top: 340px;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 183, 77, 0.45) 0%, rgba(255, 183, 77, 0) 68%);
+}
+#intro .i-logo {
+  position: absolute;
+  left: 50%;
+  top: 250px;
+  width: 250px;
+  height: 250px;
+  margin-left: -125px;
+  border-radius: 60px;
+  box-shadow: 0 30px 50px rgba(200, 110, 10, 0.34), 0 8px 0 #cc6c00;
+}
+#intro .i-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 560px;
+  font: 700 62px/1.06 var(--font-head);
+  color: var(--ink);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+}
+#intro .i-title span { color: var(--ink); }
+#intro .i-title b { color: #f57c00; font-weight: 700; }
+#intro .i-pill {
+  position: absolute;
+  left: 50%;
+  top: 762px;
+  transform: translateX(-50%);
+  padding: 8px 24px 9px;
+  border-radius: 999px;
+  font: 600 20px var(--font-head);
+  letter-spacing: 0.8px;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 5px 0 #c96a00, 0 12px 22px rgba(245, 138, 7, 0.26);
+}
+#intro .i-sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 836px;
+  font: 800 24px var(--font-body);
+  color: #6e5d52;
+}
+
+/* ---------- Kartu Not Found ---------- */
+#nf { position: absolute; inset: 0; z-index: 5; }
+#nf .nf-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 246, 232, 0.78);
+}
+#nf .nf-card {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 360px;
+  padding: 30px 34px 34px;
+  border-radius: 36px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(226, 175, 108, 0.28), 0 28px 54px rgba(150, 90, 20, 0.22);
+  border: 3px solid rgba(239, 83, 80, 0.55);
+}
+#nf .nf-tag {
+  display: inline-block;
+  padding: 5px 16px 6px;
+  border-radius: 999px;
+  background: #ef5350;
+  color: #fff;
+  font: 700 16px var(--font-head);
+  letter-spacing: 0.7px;
+}
+#nf .nf-code {
+  font: 700 120px/1 var(--font-head);
+  color: #ef5350;
+  margin-top: 8px;
+}
+#nf .nf-title {
+  font: 700 46px/1.1 var(--font-head);
+  color: #3c3c43;
+}
+#nf .nf-text {
+  margin-top: 12px;
+  font: 700 22px/1.3 var(--font-body);
+  color: #6b625b;
+}
+#nf .nf-fix {
+  margin-top: 18px;
+  padding: 10px 18px 11px;
+  border-radius: 18px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font: 700 22px var(--font-head);
+}
+
+/* ---------- Penutup ---------- */
+#outro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  text-align: center;
+}
+#outro .o-ringwrap { position: absolute; inset: 0; }
+#outro .o-logo {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  width: 130px;
+  height: 130px;
+  margin-left: -65px;
+  border-radius: 32px;
+  box-shadow: 0 14px 26px rgba(200, 110, 10, 0.3), 0 5px 0 #cc6c00;
+}
+#outro .o-ring {
+  position: absolute;
+  left: 50%;
+  top: 330px;
+  margin-left: -150px;
+}
+#outro .o-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 408px;
+  font: 700 128px/1 var(--font-head);
+  color: #f57c00;
+}
+#outro .o-days {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 546px;
+  font: 700 32px var(--font-head);
+  letter-spacing: 3px;
+  color: #6e5d52;
+}
+#outro .o-text {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 690px;
+  font: 700 44px/1.15 var(--font-head);
+  color: var(--ink);
+}
+#outro .o-text span { color: #f57c00; }
+#outro .o-thanks { position: absolute; inset: 0; }
+#outro .o-logo2 {
+  position: absolute;
+  left: 50%;
+  top: 230px;
+  width: 250px;
+  height: 250px;
+  margin-left: -125px;
+  border-radius: 60px;
+  box-shadow: 0 30px 50px rgba(200, 110, 10, 0.34), 0 8px 0 #cc6c00;
+}
+#outro .o-big {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 540px;
+  font: 700 76px/1.05 var(--font-head);
+  color: var(--ink);
+}
+#outro .o-mid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 646px;
+  font: 800 32px var(--font-body);
+  color: #4a3728;
+}
+#outro .o-mid span { color: #f57c00; font-weight: 900; }
+#outro .o-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 716px;
+  font: 700 22px var(--font-body);
+  letter-spacing: 0.5px;
+  color: #6e5d52;
+}

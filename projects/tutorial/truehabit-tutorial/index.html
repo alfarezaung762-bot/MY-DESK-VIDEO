@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280, initial-scale=1" />
+  <title>Tutorial TrueHabit — 3D WebGL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="97.50"
+    data-fps="60"
+    data-width="720"
+    data-height="1280"
+  >
+    <!-- 3D WebGL scene (track 0) -->
+    <div id="scene" class="clip" data-start="0" data-duration="97.50" data-track-index="0">
+      <canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <div class="scrim scrim-top"></div>
+      <div class="scrim scrim-bottom"></div>
+      <div class="vignette"></div>
+      <div class="grain-overlay"></div>
+    </div>
+
+    <!-- HTML overlay: 12 beats (track 1) -->
+    <div id="b1" class="clip beat b1" data-start="0" data-duration="8.46" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>01</b> / 12</span></div>
+      <div class="kicker amber">Selamat Datang</div>
+      <h1 class="headline lg">Selamat datang di <span class="hl-amber">TrueHabit.</span></h1>
+      <div class="opening-brand">
+        <div class="ob-title">True<span>Habit</span></div>
+        <div class="ob-tagline">Small Things Make a Big Change</div>
+      </div>
+      <div class="subtitle">Selamat datang di <span class="a">TrueHabit.</span> Di video singkat ini, kamu bakal lihat cara <span class="a">kunci distraksi</span> biar tugas harianmu beneran tuntas.</div>
+    </div>
+
+    <div id="b2" class="clip beat b2" data-start="8.46" data-duration="8.27" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>02</b> / 12</span></div>
+      <div class="kicker">Langkah 1 &bull; Perizinan</div>
+      <h1 class="headline">Pastikan semua <span class="hl-green">izin sudah aktif.</span></h1>
+      <div class="subtitle">Pertama, pastikan <span class="g">semua izin aplikasi sudah aktif.</span> Buka lewat Pengaturan, atau langsung ketuk <span class="r">ikon peringatan merah</span> di atas.</div>
+    </div>
+
+    <div id="b3" class="clip beat b3" data-start="16.73" data-duration="10.25" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>03</b> / 12</span></div>
+      <div class="kicker amber">Langkah 2 &bull; Buat Tugas</div>
+      <h1 class="headline">Buat tugas &amp; pilih <span class="hl-teal">Normal / Pomodoro.</span></h1>
+      <div class="subtitle">Kedua, ketuk <span class="a">Tugas Baru.</span> Isi nama, jam, hari, lalu pilih Normal atau <span class="t">Pomodoro 25 menit fokus dan 5 menit istirahat.</span></div>
+    </div>
+
+    <div id="b4" class="clip beat b4" data-start="26.98" data-duration="7.73" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>04</b> / 12</span></div>
+      <div class="kicker amber">Kenali Habitmu</div>
+      <h1 class="headline">Pantau progres &amp; <span class="hl-amber">kartu tugasmu.</span></h1>
+      <div class="subtitle">Di <span class="a">Habitmu,</span> kartu status menampilkan <span class="a">progres harian</span> dan hitung mundur reset tengah malam, lengkap dengan kartu daftar tugasmu.</div>
+    </div>
+
+    <div id="b5" class="clip beat b5" data-start="34.71" data-duration="10.92" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>05</b> / 12</span></div>
+      <div class="kicker">Langkah 3 &bull; Pemblokir</div>
+      <h1 class="headline">Atur mode di tombol <span class="hl-amber">BLOKIR.</span></h1>
+      <div class="subtitle">Ketiga, ketuk <span class="a">Blokir.</span> Pilih <span class="r">Blokir Langsung</span> untuk mengunci aplikasi sebelum tugas selesai, atau <span class="a">Batas Pemakaian</span> sebelum terkunci.</div>
+    </div>
+
+    <div id="b6" class="clip beat b6" data-start="45.63" data-duration="5.08" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>06</b> / 12</span></div>
+      <div class="kicker">Langkah 3 &bull; Target</div>
+      <h1 class="headline">Kunci aplikasi <span class="hl-coral">pengganggu waktumu.</span></h1>
+      <div class="subtitle">Centang <span class="r">aplikasi pengganggu,</span> lalu tentukan tugas mana yang menjadi <span class="a">kunci pembukanya.</span></div>
+    </div>
+
+    <div id="b7" class="clip beat b7" data-start="50.71" data-duration="6.23" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>07</b> / 12</span></div>
+      <div class="kicker amber">Fitur &bull; Layar Pengingat</div>
+      <h1 class="headline">Layar pengingat + <span class="hl-amber">karakter video.</span></h1>
+      <div class="subtitle">Kalau tergoda membukanya, <span class="a">layar pengingat</span> langsung muncul bersama <span class="a">karakter video</span> yang bisa kamu kustom.</div>
+    </div>
+
+    <div id="b8" class="clip beat b8" data-start="56.94" data-duration="8.10" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>08</b> / 12</span></div>
+      <div class="kicker amber">Alarm Layar Penuh</div>
+      <h1 class="headline">Alarm muncul penuh <span class="hl-amber">walau layar mati.</span></h1>
+      <div class="subtitle">Saat jam tugas tiba, <span class="a">alarm layar penuh</span> otomatis muncul meski layar mati. Ketuk <span class="a">Kerjakan Sekarang</span> untuk langsung mulai.</div>
+    </div>
+
+    <div id="b9" class="clip beat b9" data-start="65.04" data-duration="8.95" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>09</b> / 12</span></div>
+      <div class="kicker amber">Langkah 4 &bull; Mulai Timer</div>
+      <h1 class="headline">Selesaikan via timer, <span class="hl-amber">kartu aktif di atas.</span></h1>
+      <div class="subtitle">Keempat, tugas tidak bisa dicentang manual. Ketuk kartunya untuk <span class="a">mulai timer.</span> Kartu aktif <span class="a">otomatis disorot</span> dan naik ke paling atas.</div>
+    </div>
+
+    <div id="b10" class="clip beat b10" data-start="73.99" data-duration="9.42" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>10</b> / 12</span></div>
+      <div class="kicker teal">Pomodoro &amp; Hasil</div>
+      <h1 class="headline">Alarm tiap sesi, <span class="hl-green">tuntas langsung buka.</span></h1>
+      <div class="subtitle">Di <span class="t">Pomodoro,</span> alarm layar penuh menunggu kamu menekan mulai. Saat tuntas, <span class="g">tugas otomatis tercentang</span> dan blokir terbuka.</div>
+    </div>
+
+    <div id="b11" class="clip beat b11" data-start="83.41" data-duration="6.55" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>11</b> / 12</span></div>
+      <div class="kicker amber">Bonus &bull; Campaign</div>
+      <h1 class="headline">Konsisten 30 hari, <span class="hl-amber">Pro Access gratis.</span></h1>
+      <div class="pro-callout">
+        <div class="pc-pill">30 HARI BERTURUT</div>
+        <div class="pc-title">PRO ACCESS</div>
+        <div class="pc-free">100% GRATIS!</div>
+      </div>
+      <div class="subtitle">Jaga konsistensimu di <span class="a">Campaign.</span> Raih <span class="a">30 hari beruntun</span> untuk membuka akses Pro secara gratis.</div>
+    </div>
+
+    <div id="b12" class="clip beat b12" data-start="89.96" data-duration="7.54" data-track-index="1">
+      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>12</b> / 12</span></div>
+      <div class="kicker teal">Mulai Sekarang</div>
+      <h1 class="headline lg">Siap fokus tanpa <span class="hl-amber">distraksi hari ini?</span></h1>
+      <div class="opening-brand closing-brand">
+        <div class="ob-title">True<span>Habit</span></div>
+        <div class="ob-tagline">Small Things Make a Big Change</div>
+      </div>
+      <div class="subtitle">Masih bingung? Ketuk <span class="t">tombol tanda tanya</span> untuk panduan interaktif. Mulai hari produktifmu bersama <span class="a">TrueHabit.</span></div>
+    </div>
+
+    <!-- Progress bar (track 2) -->
+    <div id="progress" class="clip" data-start="0" data-duration="97.50" data-track-index="2">
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+    <!-- Voiceover (track 3) -->
+    <audio id="vo" src="assets/voiceover.mp3" data-track-index="3" data-start="0" data-duration="96.91" data-volume="1"></audio>
+
+    <!-- Background music (track 4) -->
+    <audio id="bgm" src="assets/bgm.mp3" data-track-index="4" data-start="0" data-duration="97.50" data-volume="0.12" data-fade-in="1.2" data-fade-out="2.4"></audio>
+
+    <!-- Procedural UI SFX (tracks 5–8, synced 1:1 to live visible actions!) -->
+    <audio id="sfx-whoosh-b1" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="0.25" data-duration="0.45" data-volume="0.20"></audio>
+    <audio id="sfx-whoosh-b2" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="8.46" data-duration="0.45" data-volume="0.16"></audio>
+    <audio id="sfx-pop-b2-a" src="assets/sfx/pop.wav" data-track-index="6" data-start="9.60" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b2-b" src="assets/sfx/pop.wav" data-track-index="7" data-start="10.70" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-tap-b2-set" src="assets/sfx/tap.wav" data-track-index="5" data-start="12.81" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-tap-b2" src="assets/sfx/tap.wav" data-track-index="5" data-start="14.80" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-tap-b3" src="assets/sfx/tap.wav" data-track-index="5" data-start="17.95" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b3" src="assets/sfx/pop.wav" data-track-index="6" data-start="23.25" data-duration="0.20" data-volume="0.18"></audio>
+    <audio id="sfx-whoosh-b4" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="27.00" data-duration="0.45" data-volume="0.16"></audio>
+    <audio id="sfx-tap-b5" src="assets/sfx/tap.wav" data-track-index="5" data-start="35.90" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-lock-b5" src="assets/sfx/lock.wav" data-track-index="6" data-start="37.10" data-duration="0.28" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b6-a" src="assets/sfx/pop.wav" data-track-index="6" data-start="46.58" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b6-b" src="assets/sfx/pop.wav" data-track-index="7" data-start="46.98" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b6-c" src="assets/sfx/pop.wav" data-track-index="8" data-start="47.38" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-tap-b6-key" src="assets/sfx/tap.wav" data-track-index="5" data-start="48.78" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b6-lock" src="assets/sfx/pop.wav" data-track-index="6" data-start="49.88" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-whoosh-b7" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="50.80" data-duration="0.45" data-volume="0.18"></audio>
+    <audio id="sfx-alarm-b8" src="assets/sfx/alarm.wav" data-track-index="5" data-start="58.45" data-duration="1.35" data-volume="0.20"></audio>
+    <audio id="sfx-tap-b8" src="assets/sfx/tap.wav" data-track-index="6" data-start="62.54" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-tap-b9-rej" src="assets/sfx/tap.wav" data-track-index="5" data-start="65.90" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b9-start" src="assets/sfx/pop.wav" data-track-index="6" data-start="68.19" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-whoosh-b9" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="69.90" data-duration="0.45" data-volume="0.20"></audio>
+    <audio id="sfx-alarm-b10" src="assets/sfx/alarm.wav" data-track-index="5" data-start="74.40" data-duration="1.35" data-volume="0.16"></audio>
+    <audio id="sfx-tap-b10" src="assets/sfx/tap.wav" data-track-index="6" data-start="77.54" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-pop-b10-done" src="assets/sfx/pop.wav" data-track-index="6" data-start="80.80" data-duration="0.20" data-volume="0.22"></audio>
+    <audio id="sfx-unlock-b10" src="assets/sfx/unlock.wav" data-track-index="7" data-start="81.35" data-duration="0.42" data-volume="0.24"></audio>
+    <audio id="sfx-success-b11" src="assets/sfx/success.wav" data-track-index="5" data-start="87.30" data-duration="0.70" data-volume="0.24"></audio>
+    <audio id="sfx-tap-b12" src="assets/sfx/tap.wav" data-track-index="5" data-start="91.41" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="sfx-success-b12" src="assets/sfx/success.wav" data-track-index="6" data-start="94.55" data-duration="0.70" data-volume="0.22"></audio>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

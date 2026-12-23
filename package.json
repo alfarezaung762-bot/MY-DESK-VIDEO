@@ -20,7 +20,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke.mjs",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "video": "node kit/studio.mjs"
   },
   "devDependencies": {
     "@mydesk/catalog-resolver": "workspace:*",

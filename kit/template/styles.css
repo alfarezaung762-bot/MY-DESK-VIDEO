@@ -1,0 +1,2 @@
+/* Gaya khusus video ini. Dasar (font, judul, caption, progress) ada di kit/dom/base.css. */
+#gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; z-index: 2; display: block; }

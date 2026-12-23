@@ -1,0 +1,96 @@
+/* Dasar semua video 9:16: font, palet, lapisan, judul besar, caption, progress bar. */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../../assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../../assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1b22;
+  --orange: #ff8f00;
+  --orange-deep: #f57c00;
+  --teal: #26a69a;
+  --green: #43a047;
+  --red: #ef5350;
+  --font-head: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff9f0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  position: relative;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+  background: #fff9f0;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.clip { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: hidden; }
+
+#world { position: absolute; inset: 0; z-index: 3; overflow: hidden; }
+#flash { position: absolute; inset: 0; z-index: 8; background: #ffffff; opacity: 0; pointer-events: none; }
+
+.abs { position: absolute; }
+.beat { position: absolute; inset: 0; }
+
+/* ---------- Teks besar ---------- */
+.hl {
+  position: absolute;
+  left: 24px; right: 24px;
+  text-align: center;
+  font: 700 56px/1.06 var(--font-head);
+  color: var(--ink);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.92), 0 0 18px rgba(255, 252, 244, 0.85);
+}
+.hl em { font-style: normal; color: var(--orange-deep); }
+.hl em.red { color: var(--red); }
+.hl em.teal { color: var(--teal); }
+.hl em.green { color: var(--green); }
+.hl.light { color: #ffffff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+.hl.light em { color: #ffb74d; }
+.hl.light em.red { color: #ff7a75; }
+
+/* ---------- Teks narasi ---------- */
+#captions { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.caption {
+  position: absolute;
+  left: 38px; right: 38px; bottom: 52px;
+  padding: 13px 20px 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 167, 38, 0.30);
+  font: 800 21px/1.28 var(--font-body);
+  color: #2c2623;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 5px 0 rgba(226, 175, 108, 0.22), 0 14px 28px rgba(180, 115, 35, 0.14);
+}
+.caption b { color: #d96b00; font-weight: 900; }
+
+.progress-track {
+  position: absolute; left: 52px; right: 52px; bottom: 24px; height: 10px; border-radius: 999px;
+  background: rgba(210, 165, 110, 0.28); box-shadow: inset 0 1px 3px rgba(140, 95, 45, 0.18);
+  overflow: hidden; z-index: 10;
+}
+.progress-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffa726, #f58a07 45%, #26a69a 80%, #66bb6a); transform-origin: left center; }
