@@ -1,0 +1,58 @@
+---
+name: buat-video
+description: Membuat video animasi di repo ini dari ide sampai siap unggah, baik Shorts 9:16 maupun video panjang 16:9. Berisi pertanyaan yang harus diajukan ke pemilik, cara menulis naskah berpola viral, pilihan mesin (Blender, three.js, motion 2D), dan pemeriksaan sebelum render. Pakai saat pemilik meminta "buat video", "buat naskah", "ide video", atau "lanjutkan video", dan saat menyebut Shorts atau YouTube.
+---
+
+# Buat video
+
+Jawab pemilik dalam bahasa Indonesia yang sederhana dan singkat. Kerjakan berurutan, dan berhenti di tiap tanda **tunggu**.
+
+| # | Langkah | Baca | Tunggu pemilik? |
+|---|---|---|---|
+| 1 | Pastikan idenya belum pernah dibuat (`projects/INDEX.md`) dan aman (`docs/aman-monetisasi-youtube.md`) | - | - |
+| 2 | Ajukan pertanyaan bagian A yang belum terjawab | [pertanyaan.md](pertanyaan.md) | **Tunggu** jawabannya |
+| 3 | Lihat pola naskah lama di `naskah-final/`, tulis naskah, lalu jalankan pemeriksanya sampai lolos | [naskah-final/README.md](../../../naskah-final/README.md), lalu [naskah/pendek.md](naskah/pendek.md) atau [naskah/panjang.md](naskah/panjang.md) | **Tunggu** naskah disetujui |
+| 4 | Pemilik membuat suaranya | [suara/elevenlabs.md](suara/elevenlabs.md) | **Tunggu** berkas suara |
+| 4b | Simpan naskah final utuh dan suaranya ke `naskah-final/<nomor>-<id>/`, lalu buat waktu kata dan datanya | [naskah-final/README.md](../../../naskah-final/README.md) | - |
+| 5 | Ajukan pertanyaan bagian B, simpan semuanya ke `brief.json` | [pertanyaan.md](pertanyaan.md) | **Tunggu** jawabannya |
+| 6 | Buat satu gambar diam untuk tiap adegan | [karakter/pemancing.md](karakter/pemancing.md), [render/mesin.md](render/mesin.md) | **Tunggu** gambar disetujui |
+| 7 | Animasikan, pasang suara dan caption, lalu render | [render/mesin.md](render/mesin.md) | - |
+| 8 | Serahkan video, judul, deskripsi, dan saran setelan "AI use" | - | Pemilik yang mengunggah |
+| 9 | Catat koreksi pemilik dan hasil setelah tayang, supaya panduan ini makin pas | [naskah/catatan-tuning.md](naskah/catatan-tuning.md) | - |
+
+Kalau pemilik hanya meminta sebagian, misalnya naskah saja, berhenti setelah bagian itu.
+
+## Aturan tetap
+
+- **Tiru alurnya, jangan kalimatnya.** Jangan memakai kalimat, karakter, klip, atau lagu milik orang lain.
+- **Tiap video punya cerita sendiri.** Alat dan tokoh boleh dipakai ulang; masalah, urutan kejadian, dan akhirnya harus berbeda.
+- **Fakta diperiksa** dan sumbernya ditulis di berkas naskah. Kalau belum terbukti, katakan belum terbukti.
+- **Repo ini publik.** Jangan menyimpan transkrip orang lain, data pribadi, atau API key. Berkas mp3 dan mp4 tidak masuk Git.
+- **Jangan menimpa render lama**, dan jangan commit, push, atau mengunggah tanpa diminta.
+- **Tunjukkan gambar, bukan penjelasan**, saat pemilik harus menilai tampilan.
+
+## Berkas tiap video
+
+| Berkas | Tempat |
+|---|---|
+| Rancangan naskah | `explore/umum/naskah-<id>.md` (tidak masuk Git) |
+| Naskah final, waktu kata, data pola | `naskah-final/<nomor>-<id>/` |
+| Pilihan pemilik | `projects/<kategori>/<id>/brief.json` |
+| Sumber video | `projects/<kategori>/<id>/`, dibuat dengan `node kit/studio.mjs new <kategori> <id> "<judul>"` |
+| Suara | `projects/<kategori>/<id>/assets/voiceover.mp3` |
+| Hasil render | `explore/video/` |
+| Gambar uji | `explore/foto/` |
+
+## Tokoh dan gaya
+
+Tokoh yang sudah disetujui pemilik ada di `karakter/`. Pakai lagi kalau cocok dengan ceritanya, dan tanyakan dulu sebelum membuat tokoh baru.
+
+| Tokoh | Berkas |
+|---|---|
+| Pemancing bercaping, dengan sandal jepit atau sepatu | [karakter/pemancing.md](karakter/pemancing.md) |
+
+Ikan, perahu, sungai, pantai, dan bawah air yang bisa dipakai ulang ada di `projects/konten/mancing-tiga-tempat/blender/`. Contoh adegan yang paling sederhana ada di `render/contoh-adegan.py`.
+Selera pemilik soal gambar dicatat di [naskah/catatan-tuning.md](naskah/catatan-tuning.md); baca sebelum membuat adegan.
+Standar kamera, cahaya, gerak, pemeriksaan gambar, dan daftar cacat yang harus dihindari ada di [resep-kualitas.md](resep-kualitas.md).
+
+Folder `kamera/` dan `gaya/` belum ada. Buat setelah ada pola yang terbukti dari beberapa video.
