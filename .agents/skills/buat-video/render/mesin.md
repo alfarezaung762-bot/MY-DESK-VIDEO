@@ -110,6 +110,59 @@ node kit/studio.mjs render <id>
 `studio.mjs render` selalu 9:16 dan 60 fps. Untuk 16:9, jalankan HyperFrames langsung dengan `--resolution landscape`.
 Komponen siap pakai dijelaskan di `kit/README.md`, pilihan gayanya di `docs/katalog-video.md`.
 
+## Produksi paralel: PC lokal + Gemini Web Task
+
+Supaya dua video atau lebih bisa berjalan bersamaan tanpa membebani RAM 12 GB di PC lokal, bagi tugas per mesin:
+
+| Mesin | Tugas terbaik | Beban PC lokal | Biaya CU |
+|---|---|---|---|
+| **PC Lokal (RTX 2060 SUPER, 12 GB RAM)** | Blender 3D EEVEE (alam, air, tokoh 3D), Whisper `waktu-kata.py`, `rakit.mjs` / `ffmpeg` remux suara, `git commit/push` (tetap maks. 1 proses Blender sekaligus) | Penuh | 0 |
+| **Gemini Web `Task` (paralel)** | Three.js 3D ringan (jalanan, diorama, kota, UI) dan Motion 2D/2.5D hingga **60 detik `1080×1920` `30 fps`** dalam 1 sesi | 0 | 0 |
+| **Google Colab Pro (opsional)** | Audisi/pembuatan suara TTS open-source (`tools/colab/tts-indonesia.ipynb`) atau worker cadangan Blender T4 (`~3,47 dtk/frame`, perlu ICD `/tmp/10_nvidia.json`) | 0 | Memakai CU |
+
+### Hasil uji ketahanan nyata (27 Desember 2026)
+
+- **Lingkungan VM `Task`:** Debian Linux (`2` vCPU, `7,8 GiB` RAM, tanpa GPU, tanpa `blender`, tanpa akses internet keluar). Sudah tersedia `Node`, `Chromium`, `FFmpeg`, `Python 3.11`, dan font lokal.
+- **Uji penuh 60 detik (`projects/konten/tol-webgl`, `1080×1920`, `30 fps`, `1.800 frame`, WebGL via SwiftShader CPU):**
+  - Dipecah **6 segmen × 10 detik** (`seg_00.mp4`–`seg_05.mp4`, 300 frame per segmen).
+  - Render frame: `2.702,65 detik` (`45,0 menit`, rata-rata `1,501 dtk/frame`, rentang `1,388–1,611 dtk/frame`).
+  - Encode MP4: `140,45 detik` (`2,3 menit`). Total `~47,4 menit`, **`0` error JS**, ukuran `50,78 MB` (`H.264 yuv420p`, `+faststart`, AAC stereo 48 kHz).
+- **Pembanding lebih ringan:** diorama Three.js 15 detik (`~0,69 dtk/frame`, sekitar 5 menit dengan `MeshStandardMaterial`); Motion 2.5D (`~0,57 dtk/frame`).
+
+### Cara menjalankan sesi paralel di Gemini Web `Task`
+
+1. Buka Gemini Web, pilih mode **`Task`**, lalu **`Upload & tools -> More uploads -> Import code`** dan masukkan URL repo GitHub publik ini (branch `main`).
+2. `Import code` bersifat **snapshot satu arah** per sesi. Setiap kali skill atau kode baru di-push ke repo, buka sesi `Task` baru lalu lakukan `Import code` lagi.
+3. **Standar suara sama di dua sisi:** daftar suara pilihan pemilik ada di [../suara/google-tts.md](../suara/google-tts.md) — **TTS Google (`Puck` `id-ID` kasual-informatif sebagai utama, atau `Orus` / `Charon`)**. Karena `.mp3` dan `.mp4` tidak masuk Git, kalau sesi Gemini Web mendukung TTS langsung, buat dengan suara standar itu; kalau VM `Task` sedang offline tanpa TTS, unggah `voiceover.mp3` ke chat `Task` atau minta Gemini membuat SFX sintetis sementara lalu gabungkan `voiceover.mp3` final di PC lokal tanpa render ulang video:
+
+   ```powershell
+   ffmpeg -i video-gemini.mp4 -i assets/voiceover.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest hasil-final.mp4
+   ```
+
+### Aturan teknis wajib di VM Gemini Web `Task`
+
+- **GSAP `tl.seek(t, false)` (bukan `true`):** argumen kedua GSAP adalah `suppressEvents`. Memakai `true` mematikan `onUpdate` (`drawFrame`) sehingga adegan 3D WebGL membeku di Beat 01.
+- **Bundel offline `file://`:** Chromium di VM memblokir `http://127.0.0.1`. Gabungkan modul JS, vendor (`kit/vendor/three.module.min.js`, `kit/vendor/gsap.min.js`), dan font (`assets/fonts/*.woff2`) sebagai `data:` URI atau `Blob URL` base64 ke satu berkas HTML mandiri yang dibuka lewat `file://`.
+- **Atur visibilitas `.clip.beat` manual:** tanpa runner HyperFrames, nyalakan hanya elemen yang memenuhi `data-start <= t < data-start + data-duration` agar teks beat tidak saling menumpuk.
+- **Viewport dan skala:** pakai `viewport 720×1280` dengan `deviceScaleFactor: 1.5` untuk menghasilkan tepat `1080×1920`.
+- **Material SwiftShader:** hindari `MeshPhysicalMaterial` dengan `transmission` (memperlambat >2× di CPU); pakai `MeshStandardMaterial`.
+- **Pecah per segmen 10 detik (300 frame):** wajib untuk durasi 30–60 detik agar RAM/disk stabil dan sesi tidak terputus, lalu gabungkan dengan `ffmpeg -f concat` dan `-movflags +faststart`.
+- **QA wajib sebelum selesai:** periksa minimal 6 frame tersebar (misal `02s, 12s, 25s, 36s, 49s, 58s`) dan output `ffprobe`. Pastikan WebGL tidak hitam, font termuat, teks beat tidak tumpang tindih, dan tidak ada objek menghalangi judul/tokoh (catatan komposisi asli `tol-webgl`: pada `02s` palang gantry melintang di atas tulisan `JALAN TOL` dan pada `25s` tiang rambu dekat sisi kanan tokoh).
+
+### Contoh prompt singkat siap salin untuk Gemini Web `Task`
+
+```text
+Render projects/konten/<id> selama 60 detik (1080x1920, 30 fps, H.264 yuv420p, +faststart) dari repo yang sudah di-import.
+Aturan wajib:
+1. Bundel semua modul JS, vendor (three.module.min.js, gsap.min.js), dan font menjadi satu HTML offline (data URI / Blob URL) dan buka via file:// (jangan pakai 127.0.0.1).
+2. Saat seek timeline GSAP, WAJIB pakai tl.seek(t, false) agar onUpdate/drawFrame tetap berjalan.
+3. Atur visibilitas .clip.beat manual per frame (data-start <= t < data-start + data-duration) supaya teks tidak bertumpuk.
+4. Pakai viewport 720x1280 dengan deviceScaleFactor 1.5; hindari MeshPhysicalMaterial transmission.
+5. Pecah render menjadi 6 segmen x 10 detik (300 frame/segmen), lalu gabungkan via ffmpeg concat (+faststart).
+6. Suara standar: ikuti .agents/skills/buat-video/suara/google-tts.md — TTS Google (Puck, id-ID — bergaya kasual-informatif; alternatif: Orus atau Charon). Kalau VM tidak punya TTS langsung dan file .mp3 belum terlampir, buat SFX sintetis sementara sesuai jadwal <audio> untuk diremux dengan voiceover.mp3 nanti.
+7. Sebelum selesai, laporkan waktu render tiap segmen, jumlah error JS, output ffprobe, dan hasil QA 6 frame tersebar (02s, 12s, 25s, 36s, 49s, 58s).
+```
+
 ## Sebelum menyerahkan video
 
 1. Ukuran, fps, dan durasi sesuai `brief.json` (periksa dengan `ffprobe`).
@@ -121,3 +174,4 @@ Komponen siap pakai dijelaskan di `kit/README.md`, pilihan gayanya di `docs/kata
 
 - Tokoh berjalan, atau mulutnya bergerak mengikuti suara, di Blender.
 - Video 16:9 dari awal sampai akhir.
+- Render 60 fps penuh untuk durasi 60 detik (3.600 frame) atau durasi lebih dari 60 detik di Gemini Web `Task`.

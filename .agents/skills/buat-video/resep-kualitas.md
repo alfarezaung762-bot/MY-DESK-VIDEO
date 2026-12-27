@@ -120,12 +120,14 @@ Saat merancang adegan di **Blender** maupun **Three.js**, tulis efek yang diingi
   - **Colab Pro Tesla T4:** `260,01 detik` (`3,47 dtk/frame`, sekitar **4,4× lebih lambat** dari RTX 2060 SUPER, biaya ~`1,32 CU/jam` / ~`0,095 CU` untuk 75 frame). Kualitas visual identik.
   - **Penting di Colab Linux headless:** default `xvfb-run` dan `EGL_PLATFORM=surfaceless` diam-diam jatuh ke CPU `llvmpipe` karena `/usr/share/glvnd/egl_vendor.d/` tidak memiliki `10_nvidia.json`. Buat ICD JSON menunjuk `/usr/lib64-nvidia/libEGL_nvidia.so.0` lalu jalankan dengan `__EGL_VENDOR_LIBRARY_FILENAMES=/tmp/10_nvidia.json EGL_PLATFORM=surfaceless` agar EEVEE benar-benar memakai hardware NVIDIA OpenGL 4.6.
   - **Cocok dipakai sebagai:** worker kedua paralel untuk merender proyek/adegan terpisah sambil PC lokal tetap bekerja (bukan pengganti RTX 2060 SUPER). GPU `L4` / `A100` / `G4` belum diukur.
+- **Render paralel di Gemini Web `Task` (teruji 27 Des 2026):** satu sesi `Task` sanggup merender **60 detik penuh** (`1.800 frame`, `1080×1920`, `30 fps`, Three.js WebGL di SwiftShader CPU) dalam `~47,4 menit` (`1,501 dtk/frame`, `0` error JS) bila dipecah `6 × 10 detik`, memakai `tl.seek(t, false)`, dan dibundel offline `file://`. Cocok dijalankan **bersamaan** dengan PC lokal (PC merender Blender 3D, Gemini `Task` merender Three.js/Motion 2D). Rincian teknis dan contoh prompt ada di [render/mesin.md](render/mesin.md).
 
 ## 7. Caption, label, dan suara
 
 - Caption 1–3 kata, huruf **Fredoka** 58 px, putih bergaris tepi gelap, kata penting kuning `#FFD23F`, muncul 0,12 detik.
 - Label muncul tepat saat katanya diucapkan, sedikit miring. Angka penting dibuat besar.
 - Suara akhir `-14` sampai `-15 LUFS` dan tidak pecah.
+- Daftar suara standar pemilik untuk sisi lokal maupun Gemini Web (Google TTS: `Puck` kasual-informatif, `Orus`, `Charon`) dan cara mendapatkannya ada di [suara/google-tts.md](suara/google-tts.md).
 - Efek suara buatan sendiri lewat `efek.py`. Tanpa musik berhak cipta.
 
 ## 8. Cara teknis
@@ -206,6 +208,8 @@ Kalau ada satu saja yang gagal: perbaiki kodenya, buat gambar kecil adegan itu l
 - Klip disambung dari PNG lama lalu berkedip tipis: render ulang satu adegan penuh.
 - Batang pancing terlihat menembus caping dari belakang (terlihat pada sampel `d3` v4): cek sudut dari belakang dengan 6–8 frame berurutan.
 - Label papan paling kanan terpotong tepi layar (terlihat pada sampel `f1` v4 di `SANDAL Rp0`): beri margin aman atau mundurkan kamera.
+- Adegan 3D Three.js membeku di Beat 01 saat dirender headless/Gemini Web `Task` karena memanggil `tl.seek(t, true)` (argumen kedua `suppressEvents=true` mematikan `onUpdate`/`drawFrame`): wajib pakai `tl.seek(t, false)`.
+- Teks `.clip.beat` saling menumpuk atau font/skrip gagal dimuat saat render HTML mandiri di luar runner HyperFrames (seperti VM Gemini Web `Task` yang memblokir `127.0.0.1`): bundel semua aset sebagai data URI / Blob URL untuk `file://` dan atur visibilitas `.clip.beat` manual per frame.
 
 ## 10. Larangan
 

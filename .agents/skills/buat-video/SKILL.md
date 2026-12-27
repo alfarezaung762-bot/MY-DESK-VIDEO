@@ -12,7 +12,7 @@ Jawab pemilik dalam bahasa Indonesia yang sederhana dan singkat. Kerjakan beruru
 | 1 | Pastikan idenya belum pernah dibuat (`projects/INDEX.md`) dan aman (`docs/aman-monetisasi-youtube.md`) | - | - |
 | 2 | Ajukan pertanyaan bagian A yang belum terjawab | [pertanyaan.md](pertanyaan.md) | **Tunggu** jawabannya |
 | 3 | Lihat pola naskah lama di `naskah-final/`, tulis naskah, lalu jalankan pemeriksanya sampai lolos | [naskah-final/README.md](../../../naskah-final/README.md), lalu [naskah/pendek.md](naskah/pendek.md) atau [naskah/panjang.md](naskah/panjang.md) | **Tunggu** naskah disetujui |
-| 4 | Pemilik membuat suaranya | [suara/elevenlabs.md](suara/elevenlabs.md) | **Tunggu** berkas suara |
+| 4 | Pemilik/agen membuat suaranya (Google TTS: Puck/Orus/Charon, ElevenLabs, atau Colab TTS open-source) | [suara/google-tts.md](suara/google-tts.md), [suara/elevenlabs.md](suara/elevenlabs.md), [suara/colab-tts.md](suara/colab-tts.md) | **Tunggu** berkas suara |
 | 4b | Simpan naskah final utuh dan suaranya ke `naskah-final/<nomor>-<id>/`, lalu buat waktu kata dan datanya | [naskah-final/README.md](../../../naskah-final/README.md) | - |
 | 5 | Ajukan pertanyaan bagian B, simpan semuanya ke `brief.json` | [pertanyaan.md](pertanyaan.md) | **Tunggu** jawabannya |
 | 6 | Buat satu gambar diam untuk tiap adegan | [karakter/pemancing.md](karakter/pemancing.md), [render/mesin.md](render/mesin.md) | **Tunggu** gambar disetujui |
@@ -54,5 +54,6 @@ Tokoh yang sudah disetujui pemilik ada di `karakter/`. Pakai lagi kalau cocok de
 Ikan, perahu, sungai, pantai, dan bawah air yang bisa dipakai ulang ada di `projects/konten/mancing-tiga-tempat/blender/`. Contoh adegan yang paling sederhana ada di `render/contoh-adegan.py`.
 Selera pemilik soal gambar dicatat di [naskah/catatan-tuning.md](naskah/catatan-tuning.md); baca sebelum membuat adegan.
 Standar kamera, cahaya, gerak, pemeriksaan gambar, dan daftar cacat yang harus dihindari ada di [resep-kualitas.md](resep-kualitas.md).
+Untuk produksi paralel dua video sekaligus (PC lokal merender Blender 3D sambil Gemini Web `Task` merender Three.js/Motion 2D hingga 60 detik), lihat [render/mesin.md](render/mesin.md).
 
 Folder `kamera/` dan `gaya/` belum ada. Buat setelah ada pola yang terbukti dari beberapa video.

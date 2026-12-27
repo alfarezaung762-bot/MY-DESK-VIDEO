@@ -20,7 +20,7 @@
 | 6 | Yang wajib ada dan yang tidak boleh ada? | Menjaga hal penting pemilik tetap masuk dan menghindari yang dilarang | Tidak ada |
 | 7 | Harga atau angka apa yang mau disebut (harus bersumber)? | Menentukan isi kejutan angka di naskah | Ada harga/angka bersumber yang mengejutkan di tiap tingkat |
 | 8 | Contoh kalimat pembuka yang disukai pemilik? | Kata-kata pembuka pemilik dipertahankan | Menunggu pemilik atau disarankan agen |
-| 9 | Suaranya siapa? | Menentukan jumlah kata | ElevenLabs, 2,1–2,6 kata per detik |
+| 9 | Suaranya pakai apa: Google TTS (`Puck` kasual-informatif, `Orus`, atau `Charon` — lihat [suara/google-tts.md](suara/google-tts.md)), ElevenLabs, atau Colab TTS open-source (lihat [suara/colab-tts.md](suara/colab-tts.md))? | Menentukan jumlah kata, biaya, dan konsistensi suara di sisi lokal & Gemini Web | Google TTS (`Puck` kasual-informatif, `Orus`, atau `Charon` — gratis) |
 
 ## B. Sebelum video
 
