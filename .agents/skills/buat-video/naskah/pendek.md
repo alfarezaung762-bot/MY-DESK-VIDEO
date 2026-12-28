@@ -50,6 +50,13 @@ Dicatat dari koreksi pemilik. Aturan ini lebih kuat daripada kerangka di atas.
 13. **Masalah dan jalan keluarnya harus cocok.** Kalau jalan keluarnya memasang kail dan umpan, masalahnya juga menyebut kail dan umpan.
 14. **Jelaskan "agar apa"** di tiap penggantian alat atau umpan, misalnya "biar gerak-gerak" atau "melewati ombak".
 15. **Tutup dengan pertanyaan tentang pengalaman penonton**, lalu ajak menulis di kolom komentar.
+16. **Jangan memangkas emosi dan kalimat bangun klimaks demi mengejar detik.** Saat merapikan draf pemilik, utamakan irama dan ketegangan (*"jantungmu mulai berdebar"*, *"jam berdetak keras"*). Kalau melebihi target durasi, sampaikan jujur dan tawarkan opsi — jangan memotong diam-diam.
+17. **Selipkan reaksi pendek yang terasa manusiawi di sela angka atau fakta berat** (2–5 kata, seperti *"kamu kaget"*, *"tapi tunggu dulu"*, atau *"wow, gila bener"*), supaya narasi tidak terdengar kaku.
+18. **Beri satu jeda visual tanpa suara (*silent beat*, ~1 detik) di momen angka besar**, misalnya saldo turun drastis hanya dengan efek bunyi hitung angka, agar penonton sempat mencerna.
+19. **Tutup rangkaian skala raksasa dengan momen kecil yang dekat dengan keseharian** (kontras makro ke mikro), misalnya dari belanja triliunan ke sisa dua puluh ribu rupiah di angkringan.
+20. **Jangan menyinggung nama daerah, instansi, atau proyek sensitif secara negatif** agar aman bagi channel. Sumber asli tetap disimpan di bagian pemeriksaan kebenaran, tetapi di naskah dan layar pakai sebutan netral (misalnya *"satu kabupaten"*, *"berstandar internasional"*). Bila beberapa benda memakai label yang sama, gabungkan di akhir daftar agar mengalir saat diucapkan. Jika temanya cocok, boleh selipkan satu pertanyaan reflektif singkat sebelum ajakan komentar.
+21. **Hindari satuan teknis atau alasan ilmiah yang abstrak dan muter-muter.** Jangan menulis metrik yang susah dibayangkan penonton dalam 1 detik (seperti *"curah hujan dua meter setahun"* atau *"kelembapan 80% menghambat penguapan keringat"*) bila ada sebab-akibat langsung yang jelas (seperti *"kalau jalan tanpa arah, bisa tersesat dan kehilangan kapsul"* atau *"sepertinya akan hujan deras, lupakan api unggun"*).
+22. **Tindakan bertahan hidup atau pemakaian alat harus spesifik dan langsung kebayang visualnya.** Jangan menulis umum (*"pakai daun lebar untuk menadah hujan"*); sebutkan **benda dan cara pakainya secara konkret** (*"ambil daun hutan lebar bersih, lipat jadi corong untuk menadah tetesan hujan"*, atau *"susun atap miring dari daun palem atau daun pisang hutan yang lebar"*).
 
 Asal tiap aturan dan hasilnya setelah tayang dicatat di [catatan-tuning.md](catatan-tuning.md).
 

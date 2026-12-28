@@ -1,0 +1,61 @@
+{
+  "id": "habiskan-23-triliun",
+  "ide": "Bangun di ruangan berisi Rp23 triliun, wajib habis dalam 30 hari tanpa menabung atau dipenjara — sampai sisa Rp20.000 jam 23:40 di angkringan kakek",
+  "tujuan": "uji-coba",
+  "format": { "rasio": "9:16", "detik": 177, "fps": 30 },
+  "nada": "tegang-lucu lalu hangat",
+  "wajib": [
+    "ruangan tumpukan uang Rp23 triliun",
+    "bakso gratis 290 juta warga (Rp5,8 T)",
+    "perbaikan 134 ruas jalan rusak 96 km di satu kabupaten (Rp191 M)",
+    "100 kapal pesiar mewah Raja Ampat 3.000 warga (sekitar Rp420 M)",
+    "PLTS 444 desa pelosok (Rp6,66 T)",
+    "1 stadion berstandar internasional (Rp4,5 T)",
+    "1 rumah sakit dan 9 sekolah berstandar internasional (Rp3,99 T)",
+    "jeda visual penurunan saldo Rp9,929 T ke Rp1,439 T tanpa suara narator",
+    "roket komersial bawa mangkuk bakso raksasa ke orbit (Rp1,36 T)",
+    "hampir 790 ribu paket sembako lalu sisa Rp20.000 jam 23:40",
+    "angkringan hangat kakek-kakek, kopi dan makanan, saldo Rp0, surat robek",
+    "pertanyaan reflektif dan ajakan komentar"
+  ],
+  "dilarang": [
+    "menyebut nama daerah atau kabupaten secara negatif (termasuk Lampung Selatan)",
+    "menyebut nama stadion JIS",
+    "musik berhak cipta (durasi >60 detik)",
+    "tangan berjari atau kaki telanjang tampak buntung"
+  ],
+  "suara": {
+    "sumber": "Google TTS (diunggah pemilik)",
+    "nama": "Puck",
+    "kataPerDetik": 3.03,
+    "berkas": "naskah-final/002-habiskan-23-triliun/suara-final.mp3"
+  },
+  "mesin": "Blender 3D EEVEE",
+  "opsiTampilan": null,
+  "referensiTekstur": "https://www.instagram.com/reel/DhcMJ8itjJC/",
+  "tokoh": [
+    { "nama": "Tokoh Utama", "ciri": "kelas Tokoh bulat polos tanpa caping, warna kaus/celana anak muda kota, sandal jepit awal lalu sepatu saat naik level", "peran": "utama" },
+    { "nama": "Kakek Angkringan", "ciri": "kelas Tokoh bulat polos warna beda + peci/kemeja santai, perlu disetujui pemilik lewat gambar uji", "peran": "pendukung" }
+  ],
+  "tempat": [
+    "ruangan tumpukan uang",
+    "peta/deretan bakso Indonesia",
+    "jalan kabupaten rusak ke mulus",
+    "laut dan pulau Raja Ampat",
+    "desa pelosok dengan PLTS",
+    "stadion, rumah sakit, dan sekolah berstandar internasional",
+    "peluncuran roket malam dan orbit",
+    "jalan malam sepi pukul 23:40",
+    "angkringan hangat kakek"
+  ],
+  "waktu": "siang cerah + sore/malam biru-oranye kontras (PLTS, roket, angkringan 23:40)",
+  "gaya": "3D cerah-hangat + malam kontras (semua adegan dibuat sebagus mungkin)",
+  "caption": "1-3 kata, Fredoka 58 px, putih garis tepi gelap, kuning #FFD23F, sepertiga bawah + papan saldo tetap Rp23 T ke Rp0 di pojok atas",
+  "musik": null,
+  "efekSuara": "efek.py buatan sendiri lengkap (surat, langkah, hitung uang, ombak, saklar listrik, roket, detak jam, jangkrik malam, seduh kopi, robek kertas)",
+  "teksDepan": "HABISKAN 23 TRILIUN?!",
+  "asumsi": [
+    "Nilai opsiTampilan masih null menunggu pemilik melihat gambar uji perbandingan Opsi A (full Blender 3D) vs Opsi B (Blender 3D + grafik peta/angka 2D tajam)",
+    "Nilai kataPerDetik diperbarui otomatis setelah waktu-kata.py selesai"
+  ]
+}

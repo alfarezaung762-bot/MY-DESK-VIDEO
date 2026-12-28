@@ -15,8 +15,8 @@ Jawab pemilik dalam bahasa Indonesia yang sederhana dan singkat. Kerjakan beruru
 | 4 | Pemilik/agen membuat suaranya (Google TTS: Puck/Orus/Charon, ElevenLabs, atau Colab TTS open-source) | [suara/google-tts.md](suara/google-tts.md), [suara/elevenlabs.md](suara/elevenlabs.md), [suara/colab-tts.md](suara/colab-tts.md) | **Tunggu** berkas suara |
 | 4b | Simpan naskah final utuh dan suaranya ke `naskah-final/<nomor>-<id>/`, lalu buat waktu kata dan datanya | [naskah-final/README.md](../../../naskah-final/README.md) | - |
 | 5 | Ajukan pertanyaan bagian B, simpan semuanya ke `brief.json` | [pertanyaan.md](pertanyaan.md) | **Tunggu** jawabannya |
-| 6 | Buat satu gambar diam untuk tiap adegan | [karakter/pemancing.md](karakter/pemancing.md), [render/mesin.md](render/mesin.md) | **Tunggu** gambar disetujui |
-| 7 | Animasikan, pasang suara dan caption, lalu render | [render/mesin.md](render/mesin.md) | - |
+| 6 | Buat satu gambar diam untuk tiap adegan (untuk video panjang pakai *contact sheet* pre-check) | [karakter/pemancing.md](karakter/pemancing.md), [karakter/laki-muda.md](karakter/laki-muda.md), [resep-kualitas.md](resep-kualitas.md), [gaya/resep-realisme-3d.md](gaya/resep-realisme-3d.md), [render/mesin.md](render/mesin.md) | **Tunggu** gambar disetujui |
+| 7 | Animasikan, pasang suara dan caption, lalu render | [render/mesin.md](render/mesin.md), [gaya/hybrid-2d-3d.md](gaya/hybrid-2d-3d.md), [gaya/resep-realisme-3d.md](gaya/resep-realisme-3d.md), [kamera/sinematografi.md](kamera/sinematografi.md) | - |
 | 8 | Serahkan video, judul, deskripsi, dan saran setelan "AI use" | - | Pemilik yang mengunggah |
 | 9 | Catat koreksi pemilik dan hasil setelah tayang, supaya panduan ini makin pas | [naskah/catatan-tuning.md](naskah/catatan-tuning.md) | - |
 
@@ -49,11 +49,17 @@ Tokoh yang sudah disetujui pemilik ada di `karakter/`. Pakai lagi kalau cocok de
 
 | Tokoh | Berkas |
 |---|---|
-| Pemancing bercaping, dengan sandal jepit atau sepatu | [karakter/pemancing.md](karakter/pemancing.md) |
+| Pemancing bercaping, dengan sandal jepit atau sepatu (3D penuh) | [karakter/pemancing.md](karakter/pemancing.md) |
+| Laki muda, sprite *bold-outline* di dunia 3D PBR (**opsional sesuai naskah**) | [karakter/laki-muda.md](karakter/laki-muda.md) |
 
-Ikan, perahu, sungai, pantai, dan bawah air yang bisa dipakai ulang ada di `projects/konten/mancing-tiga-tempat/blender/`. Contoh adegan yang paling sederhana ada di `render/contoh-adegan.py`.
+Gaya visual **dipilih tergantung naskah** — jangan memaksakan satu gaya untuk semua video:
+- **Hybrid 2D-in-3D (Blender EEVEE)**: karakter 2D *bold-outline* bertinggi seragam + gerak tangan ber-pivot halus di dalam dunia 3D PBR kaya properti — lihat [gaya/hybrid-2d-3d.md](gaya/hybrid-2d-3d.md). Template produksi penuh yang siap disalin ada di `projects/konten/habiskan-23-triliun/` (`buat_rig_sprites.mjs`, `rig_2d.py`, *instancing* skala massal, `buat.mjs`, `rakit.mjs`).
+- **3D penuh (Blender EEVEE)**: ikan, perahu, sungai, pantai, dan bawah air yang bisa dipakai ulang ada di `projects/konten/mancing-tiga-tempat/blender/`. Contoh adegan paling sederhana ada di `render/contoh-adegan.py`.
+
 Selera pemilik soal gambar dicatat di [naskah/catatan-tuning.md](naskah/catatan-tuning.md); baca sebelum membuat adegan.
 Standar kamera, cahaya, gerak, pemeriksaan gambar, dan daftar cacat yang harus dihindari ada di [resep-kualitas.md](resep-kualitas.md).
+**Wajib dibaca sebelum membangun shader, gedung, daun, dan atmosfer 3D:** [gaya/resep-realisme-3d.md](gaya/resep-realisme-3d.md) (12 teknik master realisme 3D API Blender 5.2 EEVEE).
+Teknik kamera sinematik, **Formula Skala Massal 3-Lapis**, dan **Latar Belakang Hidup 5-Lapis** ada di [kamera/sinematografi.md](kamera/sinematografi.md).
 Untuk produksi paralel dua video sekaligus (PC lokal merender Blender 3D sambil Gemini Web `Task` merender Three.js/Motion 2D hingga 60 detik), lihat [render/mesin.md](render/mesin.md).
 
-Folder `kamera/` dan `gaya/` belum ada. Buat setelah ada pola yang terbukti dari beberapa video.
+Folder `kamera/` dan `gaya/` sudah tersedia — baca keduanya sesuai kebutuhan naskah.

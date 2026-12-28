@@ -35,7 +35,7 @@ Contoh berkas MP3 di folder `explore/` sengaja tidak masuk Git (repo publik). Ag
 1. Saat membuat video secara paralel di Gemini Web, **pakai standar suara pemilik ini**: bawaan **`Puck` (`id-ID`, kasual-informatif)**, atau **`Orus`** / **`Charon`** sesuai `brief.json`. Jangan memakai suara sintetis/robotik generik lain.
 2. Jika sesi Gemini Web mendukung pembuatan audio TTS langsung:
    - Gunakan arahan: **`TTS Google (Puck, id-ID — bergaya kasual-informatif seperti contoh audionya)`** (ganti ke `Orus` atau `Charon` bila diminta).
-   - Normalisasi ke `-14` sampai `-15 LUFS`, `48 kHz`, mono, lalu gabungkan ke video bersama SFX.
+   - Pola teruji (27 Des 2026): buat kalimat TTS terpisah **per beat** (mis. `b1` s.d. `b9`), letakkan tepat pada timestamp pergantian adegan, campur dengan SFX hingga loudness sekitar **`-14,2 LUFS`** dan true peak **`-1,4 dBFS`** (AAC `48 kHz` stereo), lalu remux ke video jadi dengan `ffmpeg -c:v copy` tanpa render ulang video.
 3. Jika VM `Task` sedang terisolasi tanpa akses internet/TTS langsung:
    - Minta pemilik mengunggah `voiceover.mp3` (yang dibuat lewat chat Gemini Web atau Google AI Studio), **atau** render video + SFX sintetis sementara dulu lalu lakukan remux dengan `voiceover.mp3` final di PC lokal (`ffmpeg -c:v copy`, lihat [../render/mesin.md](../render/mesin.md)).
 

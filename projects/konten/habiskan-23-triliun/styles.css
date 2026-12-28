@@ -1,0 +1,52 @@
+#root, body, html { background: #0f1724; }
+#gambar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#kata, #label, #delta { position: absolute; inset: 0; }
+#saldo {
+  position: absolute; left: 50%; top: 56px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 26px 11px; border-radius: 999px;
+  background: rgba(12, 18, 28, 0.86); border: 3px solid rgba(255, 210, 63, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: "Fredoka", sans-serif; white-space: nowrap;
+}
+#saldo .s-judul { font: 700 20px/1 "Nunito", sans-serif; letter-spacing: 0.06em; color: #cbd5e1; }
+#saldo .s-angka { font: 700 36px/1 "Fredoka", sans-serif; color: #ffd23f; min-width: 196px; text-align: center; }
+#saldo .s-hari {
+  padding: 5px 12px 6px; border-radius: 999px;
+  background: #e5382c; color: #fff; font: 800 18px/1 "Nunito", sans-serif;
+}
+#saldo.alert {
+  border-color: #ff443a;
+  background: rgba(58, 12, 14, 0.92);
+}
+#saldo.alert .s-angka { color: #ff6b63; }
+#saldo.alert .s-hari { background: #ff382c; }
+#saldo.hijau {
+  border-color: #3df590;
+  background: rgba(10, 38, 24, 0.92);
+}
+#saldo.hijau .s-angka { color: #3df590; }
+#saldo.hijau .s-hari { background: #1f8a52; }
+.dlt {
+  position: absolute; left: 50%; top: 132px;
+  padding: 6px 20px 7px; border-radius: 14px;
+  background: #e5382c; color: #fff; font: 700 28px/1.05 "Fredoka", sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); white-space: nowrap;
+}
+.kata {
+  position: absolute; left: 34px; right: 34px; top: 915px; text-align: center;
+  font: 700 56px/1.08 "Fredoka", sans-serif; color: #fff;
+  -webkit-text-stroke: 10px rgba(12, 18, 28, 0.9); paint-order: stroke fill;
+}
+.kata b { color: #ffd23f; font-weight: 700; }
+.lbl {
+  position: absolute; left: 50%; padding: 9px 24px 12px; border-radius: 18px; white-space: nowrap;
+  background: #fff; color: #16202c; font: 700 40px/1.05 "Fredoka", sans-serif; text-align: center;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.22), 0 14px 26px rgba(0, 0, 0, 0.25);
+}
+.lbl.kuning { background: #ffd23f; }
+.lbl.merah { background: #e5382c; color: #fff; }
+.lbl.biru { background: #1c6fc2; color: #fff; }
+.lbl.hijau { background: #1f8a52; color: #fff; }
+.lbl.besar { font-size: 48px; padding: 10px 26px 13px; }
+.lbl.kecil { font: 800 22px/1.1 "Nunito", sans-serif; padding: 6px 16px 7px; background: rgba(10, 20, 30, 0.78); color: #fff; box-shadow: none; }

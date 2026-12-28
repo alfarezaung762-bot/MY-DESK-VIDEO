@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280, initial-scale=1" />
+  <title>Terdampar 24 Jam di Hutan Amazon — Full</title>
+  <link rel="stylesheet" href="kit/dom/base.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="175.0" data-fps="30" data-width="720" data-height="1280">
+    <video id="gambar" src="assets/video/gambar.mp4" muted playsinline data-track-index="0" data-start="0" data-duration="175.0"></video>
+    <div id="main" class="clip" data-start="0" data-duration="175.0" data-track-index="1">
+      <div id="hud"><span class="h-judul">SISA WAKTU</span><span class="h-angka" id="h-angka">05:00 MNT</span><span class="h-lokasi" id="h-lokasi">PANGGUNG UJI</span></div>
+      <div id="delta"></div>
+      <div id="label"></div>
+      <div id="kata"></div>
+    </div>
+    <audio id="vo" src="assets/suara.wav" data-track-index="3" data-start="0" data-duration="175.0" data-volume="1"></audio>
+  </div>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="kata.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

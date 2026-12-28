@@ -1,0 +1,40 @@
+{
+  "id": "survival-amazon-24jam",
+  "ide": "Profesor gila uji mesin waktu 5 menit, malah terdampar di hutan Amazon dan pintu kapsul terkunci 24 jam — cara survival logis sampai balik ke panggung kosong (kapsul teleportasi)",
+  "tujuan": "hiburan-edukatif-retensi",
+  "format": { "rasio": "9:16", "detik": 175.0, "bagian1Detik": 54.8, "fps": 30 },
+  "nada": "tegang seru dengan sedikit reaksi lucu manusiawi",
+  "wajib": [
+    "panggung mesin waktu & profesor gila",
+    "pintu kapsul terkunci layar merah tunggu 24 jam",
+    "2-4 foto referensi Google Images untuk objek/hewan/tanaman khas",
+    "shot aerial top-down hutan Amazon dengan garis ukur skala",
+    "diam dekat kapsul & tidak perlu berburu untuk sehari",
+    "bagian 1 sekitar 1 menit dulu sebelum lanjut penuh"
+  ],
+  "dilarang": [
+    "satuan teknis abstrak (kelembapan 80% / curah hujan 2 meter setahun)",
+    "kekerasan atau darah berlebihan",
+    "tips survival berbahaya tanpa peringatan",
+    "musik berhak cipta"
+  ],
+  "suara": {
+    "sumber": "ElevenLabs (dipercepat 1,08x via ffmpeg)",
+    "nama": "Diunggah pemilik",
+    "kataPerDetik": 2.62,
+    "berkas": "naskah-final/003-survival-amazon-24jam/suara-final.mp3"
+  },
+  "mesin": "Blender EEVEE (Hybrid 2D-in-3D)",
+  "tokoh": [
+    { "nama": "hero", "ciri": "laki-muda 3-sudut flanel kotak-kotak biru-teal, kaus putih, chino gelap, sepatu merah; kotor bertahap", "peran": "utama" },
+    { "nama": "profesor", "ciri": "profesor gila baru: jas lab putih, rompi biru-ungu, dasi kupu-kupu merah, rambut putih jabrik, kacamata bulat sian, kumis putih lebat", "peran": "pendukung" }
+  ],
+  "tempat": ["panggung terbuka luar ruangan cerah", "lantai hutan Amazon rimbun", "aerial top-down hutan Amazon"],
+  "waktu": "pagi cerah keemasan di panggung luar ruangan; pagi rimbun bercahaya matahari di hutan Amazon",
+  "gaya": "Hybrid 2D-in-3D (Blender EEVEE, Khronos PBR Neutral, 16 spp)",
+  "caption": "1-3 kata, Fredoka 56 px, sepertiga bawah, kata penting kuning #FFD23F",
+  "musik": null,
+  "efekSuara": "efek.py buatan sendiri tanpa musik berhak cipta",
+  "teksDepan": "24 JAM DI AMAZON!",
+  "asumsi": []
+}

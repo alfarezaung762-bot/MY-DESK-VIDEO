@@ -127,7 +127,13 @@ Supaya dua video atau lebih bisa berjalan bersamaan tanpa membebani RAM 12 GB di
   - Dipecah **6 segmen × 10 detik** (`seg_00.mp4`–`seg_05.mp4`, 300 frame per segmen).
   - Render frame: `2.702,65 detik` (`45,0 menit`, rata-rata `1,501 dtk/frame`, rentang `1,388–1,611 dtk/frame`).
   - Encode MP4: `140,45 detik` (`2,3 menit`). Total `~47,4 menit`, **`0` error JS**, ukuran `50,78 MB` (`H.264 yuv420p`, `+faststart`, AAC stereo 48 kHz).
+  - Remux audio lengkap (teruji 27 Des 2026): TTS Google `Puck` dibuat terpisah per beat (`b1`–`b9`, tepat di timestamp pergantian adegan) + SFX, dicampur hingga **`-14,2 LUFS`** / true peak **`-1,4 dBFS`** (AAC `48 kHz` stereo, `197 kbps`), lalu digabung lewat `ffmpeg -c:v copy` menjadi **`60,00 detik`**, **`50,81 MB`** (kualitas video identik tanpa render ulang).
 - **Pembanding lebih ringan:** diorama Three.js 15 detik (`~0,69 dtk/frame`, sekitar 5 menit dengan `MeshStandardMaterial`); Motion 2.5D (`~0,57 dtk/frame`).
+
+### Menjaga PC lokal dan Gemini Web tetap sinkron
+
+- **Satu sumber aturan (branch `main`):** setiap ada perubahan skill, panduan suara, atau komponen di repo lokal, lakukan `git push` terlebih dahulu lalu buka sesi Gemini Web `Task` baru dan lakukan **`Import code`** ulang agar kedua sisi membaca versi yang sama.
+- **Anti-bentrok saat produksi paralel:** selalu gunakan `id` proyek yang berbeda antara PC lokal (mis. Blender 3D) dan Gemini Web `Task` (mis. Three.js atau Motion 2D), dan periksa `projects/INDEX.md` sebelum memulai video baru.
 
 ### Cara menjalankan sesi paralel di Gemini Web `Task`
 
