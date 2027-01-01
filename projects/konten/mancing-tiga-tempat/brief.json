@@ -1,0 +1,53 @@
+{
+  "id": "mancing-tiga-tempat",
+  "ide": "Beda tempat mancing, beda umpan, beda ikan, dan beda harganya",
+  "tujuan": "uji-coba",
+  "format": {
+    "rasio": "9:16",
+    "detik": 83
+  },
+  "nada": "lucu dan mendidik",
+  "wajib": [
+    "sungai",
+    "rawa",
+    "pinggir pantai",
+    "laut lepas",
+    "pancingan bambu",
+    "harga pasar"
+  ],
+  "dilarang": [
+    "jari tangan (pakai tangan bulat)",
+    "musik berhak cipta",
+    "pernyataan yang belum terbukti"
+  ],
+  "suara": {
+    "sumber": "ElevenLabs",
+    "nama": "Juan",
+    "kataPerDetik": 2.6,
+    "berkas": "naskah-final/001-mancing-tiga-tempat/suara-final.mp3"
+  },
+  "mesin": "blender",
+  "tokoh": [
+    {
+      "nama": null,
+      "ciri": "caping, kaus oranye, celana biru, tangan bulat; sandal jepit di awal, sepatu setelah memakai pancingan panjang (detik 38,6)",
+      "peran": "utama"
+    }
+  ],
+  "tempat": [
+    "sungai",
+    "rawa",
+    "pantai",
+    "laut lepas",
+    "lapak ikan"
+  ],
+  "waktu": "siang cerah",
+  "gaya": "3D cerah",
+  "caption": "1-3 kata, sepertiga bawah",
+  "musik": null,
+  "teksDepan": "SANDAL ATAU TUNA?",
+  "asumsi": [
+    "Tokoh dan caption mengikuti gambar uji karena pemilik tidak minta diubah",
+    "Hanya efek suara buatan sendiri, tanpa musik"
+  ]
+}

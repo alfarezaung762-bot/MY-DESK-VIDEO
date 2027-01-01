@@ -1,0 +1,13 @@
+{
+  "id": "malam-tahun-baru",
+  "ide": "Malam tahun baru, kamu berburu kembang api paling megah dan menemukan arahnya dari jeda antara cahaya dan suara",
+  "tujuan": "YouTube Shorts dan TikTok, tayang sebelum tengah malam 31 Desember 2026",
+  "format": { "rasio": "9:16", "detik": 152.6, "fps": 60 },
+  "nada": "seru, santai, mendidik",
+  "gaya": "3D Real Setup 1, suasana malam",
+  "wajib": ["tokoh bocah piyama", "kucing putih berpita merah di dahi", "sepeda terlihat sejak awal", "jagung di panggangan terlihat sejak awal", "gambar uji suasana malam dan kucing disetujui dulu"],
+  "dilarang": ["cara membuat, merakit, atau menyalakan kembang api", "kembang api dekat wajah atau diarahkan ke orang", "tokoh stikman", "jari tangan", "musik berhak cipta"],
+  "suara": { "sumber": "Google Gemini 3.8 Flash TTS", "nama": "Orus", "berkas": "naskah-final/006-malam-tahun-baru-2027/suara-final.mp3" },
+  "mesin": "blender",
+  "tempat": ["halaman dan balkon rumah", "ujung gang", "jembatan", "pasar malam", "alun-alun"]
+}

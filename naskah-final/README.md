@@ -12,7 +12,7 @@ Nama folder: `<nomor urut>-<id video>`, misalnya `001-mancing-tiga-tempat`.
 | `suara-asli.mp3` | Suara dari pemilik, tidak diubah |
 | `suara-final.mp3` | Suara yang dipakai di video, volumenya sudah disesuaikan |
 | `waktu-kata.json` | Detik mulai dan selesai tiap kata |
-| `data.json` | Pola naskah, koreksi pemilik, dan hasil setelah tayang |
+| `data.json` | Pola naskah, koreksi pemilik, dan hasil setelah tayang. Isinya tampil di [halaman belajar](../.agents/skills/buat-video/belajar/README.md) tiap video |
 
 Berkas `.mp3` hanya ada di komputer pemilik, tidak masuk Git.
 

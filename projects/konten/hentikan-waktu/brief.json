@@ -1,0 +1,39 @@
+{
+  "id": "hentikan-waktu",
+  "ide": "Kalau kamu bisa menghentikan waktu: udara, suara, cahaya, dan api ikut berhenti, tapi tubuhmu tetap menua",
+  "tujuan": "YouTube Shorts dan TikTok",
+  "format": {
+    "rasio": "9:16",
+    "detik": 170.9
+  },
+  "nada": "lucu, penasaran, mendidik",
+  "gaya": "3D Real Setup 1",
+  "wajib": [
+    "kucing putih",
+    "tokoh bocah piyama",
+    "gunting diganti bantal",
+    "ajakan komentar di akhir"
+  ],
+  "dilarang": [
+    "tokoh stikman",
+    "tokoh video Amazon",
+    "jari tangan",
+    "musik berhak cipta"
+  ],
+  "suara": {
+    "sumber": "ElevenLabs",
+    "nama": "Juan",
+    "berkas": "naskah-final/005-hentikan-waktu-juan/suara-final.mp3"
+  },
+  "mesin": "blender",
+  "tempat": [
+    "dapur",
+    "jalan kota",
+    "depan toko kaca"
+  ],
+  "kredit": [
+    "Aset Poly Haven (CC0)",
+    "Aset Grab3D (CC0)",
+    "Efek suara free-sfx-library (CC0)"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "judul": "Indonesia Tiba-Tiba Hujan Salju",
+  "tanggal": "2026-12-31",
+  "suara": {
+    "layanan": "Google AI Studio - Gemini 3.8 Flash TTS",
+    "nama": "Puck",
+    "catatan": "Sekali rekam utuh, gaya pencerita Jakarta yang santai dan heran, tanpa tanda seru di teks yang dikirim; dirapatkan dengan kit/audio/olah_narasi.py --tempo 1.03 --rapat 0.5"
+  },
+  "video": null,
+  "pola": [
+    "Hook: tiga tanda dingin beruntun (kaki, napas, jendela), baru jawabannya dibuka: halaman bersalju di Bekasi",
+    "Kontras fakta: negara khatulistiwa, es abadi hanya di Puncak Jaya",
+    "Senang dulu (boneka salju, antre bakso), lalu berbalik di kalimat 'Tapi sebentar'",
+    "Sebab-akibat sehari-hari: ban, kabel, atap, padi, ventilasi",
+    "Lelucon penutup: jemuran yang gagal kering, lalu pertanyaan untuk komentar"
+  ],
+  "koreksiPemilik": [
+    "Pembuka gayung bak mandi ditolak, diganti 'Kaki menggigil, napas berasap, jendela berembun'",
+    "Gerobak bakso diserbu dianggap tidak masuk akal, diganti orang rela antre panjang",
+    "Nada narator yang heboh dan berseru ditolak; Puck yang stabil diterima",
+    "Baju tidur garis tidak dipakai lagi, hero memakai batik",
+    "Pembuka harus benar-benar memancing penonton",
+    "Suara video (v5) diminta \"di perbesar sedikit\"; dinaikkan 3 dB menjadi -11,8 LUFS di v6"
+  ],
+  "hasil": {
+    "tautan": null,
+    "tanggalTayang": null,
+    "tayangan24Jam": null,
+    "tayangan7Hari": null,
+    "persenMenonton": null,
+    "rataDetikDitonton": null,
+    "detikBanyakPergi": null
+  },
+  "otomatis": {
+    "durasiDetik": 134.983,
+    "jumlahKata": 348,
+    "kataPerDetik": 2.58,
+    "jumlahKalimat": 35,
+    "kataPerKalimat": 9.9,
+    "pembuka": "Kaki menggigil, napas berasap, jendela berembun. Begitu kamu buka, kamu langsung melongo.",
+    "penutup": "Tulis di kolom komentar.",
+    "bagian": [
+      {
+        "mulai": 0,
+        "selesai": 18.32,
+        "kata": 36,
+        "teks": "Kaki menggigil, napas berasap, jendela berembun. Begitu kamu buka, kamu langsung melongo. Halaman rumah, genteng tetangga, sampai pohon mangga tertutup serbuk putih dingin. Kamu sentuh sedikit sambil berkata, tunggu, ini salju? Kok bisa? Di Bekasi pula?"
+      },
+      {
+        "mulai": 18.74,
+        "selesai": 45.98,
+        "kata": 76,
+        "teks": "Padahal negara kita tepat di garis khatulistiwa, es abadi aja cuma ada di Puncak Jaya, Papua, itu pun hampir habis mencair karena bumi makin panas! Tapi entah kenapa, pagi ini suhu mendadak jatuh di bawah nol derajat! Warga langsung heboh keluar rumah, pakai jaket tipis dan sandal jepit! Ada yang bikin boneka salju, ada yang foto-foto, bahkan banyak orang yang rela antre panjang demi seporsi kuah bakso panas! Rasanya kayak lagi liburan ke luar negeri gratis."
+      },
+      {
+        "mulai": 46.34,
+        "selesai": 65.46,
+        "kata": 46,
+        "teks": "Tapi sebentar. Walau kamu senang salju terus berjatuhan, kekacauan mulai muncul. Jalanan aspal berubah licin seperti kaca, soalnya kendaraan di sini tak punya ban khusus salju. Motor mudah tergelincir, jalanan macet, dan kabel listrik mulai berat menanggung tumpukan es. Listrik di beberapa tempat pun langsung padam."
+      },
+      {
+        "mulai": 65.92,
+        "selesai": 83.66,
+        "kata": 48,
+        "teks": "Belum selesai. Kamu mendengar suara berderit keras dari atas plafon rumahmu. Kaget banget! Ternyata ini salju basah, yang jauh lebih berat dan padat daripada salju kering. Masalahnya, atap rumah kita dirancang untuk mengalirkan air hujan, bukan menahan beban es. Kalau salju terus menumpuk, atap rumah bisa ambruk sewaktu-waktu."
+      },
+      {
+        "mulai": 83.66,
+        "selesai": 107.08,
+        "kata": 67,
+        "teks": "Parahnya lagi, tanaman padi kita biasanya tumbuh hangat di suhu dua puluh sampai tiga puluh lima derajat. Begitu suhu jatuh ke titik beku, kristal es merusak sel tanaman. Sawah dan kebun buah tropis terancam gagal panen massal. Sayangnya, di dalam rumah pun kamu tetap menggigil. Soalnya rumah kita banyak ventilasi dan tak punya pemanas ruangan. Jadi jangan nekat bakar arang di kamar tertutup, gas beracunnya sangat berbahaya."
+      },
+      {
+        "mulai": 107.4,
+        "selesai": 128.92,
+        "kata": 57,
+        "teks": "Setelah berhari-hari menggigil, akhirnya awan gelap pecah dan matahari bersinar terik lagi. Salju pun mencair deras, menyisakan becek dan lumpur di mana-mana. Kamu keluar rumah dengan lega, siap menjemur baju yang tak kering-kering. Eh, baru satu baju digantung, tetanggamu berteriak menunjuk langit mendung lagi. Kamu langsung melongo, menyambar jemuran sambil bergumam, sudahlah, panas terik jauh lebih enak!"
+      },
+      {
+        "mulai": 129.2,
+        "selesai": 134.84,
+        "kata": 18,
+        "teks": "Ngomong-ngomong, kalau besok Indonesia beneran turun salju, hal pertama apa yang bakal kamu lakukan? Tulis di kolom komentar."
+      }
+    ]
+  }
+}

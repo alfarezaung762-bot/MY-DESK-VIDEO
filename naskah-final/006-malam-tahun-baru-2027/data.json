@@ -1,0 +1,112 @@
+{
+  "judul": "Berburu Kembang Api Paling Megah",
+  "tanggal": "2026-12-30",
+  "suara": {
+    "layanan": "Google AI Studio - Gemini 3.8 Flash TTS",
+    "nama": "Orus",
+    "catatan": "Pembuka (0-9 dtk) bergaya heboh, isi bergaya santai; jeda dirapatkan dengan kit/audio/olah_narasi.py"
+  },
+  "video": null,
+  "pola": [
+    "Hook: misi mencari kembang api paling megah di malam terakhir tahun, ditambah peringatan kecil soal jagung di panggangan",
+    "Eskalasi: kembang api kawat, air mancur cahaya di ujung gang, kilatan di balik rumah, pesta di alun-alun, angka 2027 dari drone",
+    "Pelajaran: suara butuh sekitar tiga detik per kilometer, jadi jeda cahaya dan suara dipakai sebagai petunjuk jarak",
+    "Callback ganda: jagung gosong dan kucing berpita merah",
+    "Penutup: menanyakan nonton di mana dan ditemani siapa"
+  ],
+  "koreksiPemilik": [
+    "Mulai dari hal kecil sampai megah, di bawah tiga menit",
+    "Sepeda tidak boleh muncul tiba-tiba, harus diperkenalkan dulu",
+    "Suara robotik dan terlalu bocah ditolak",
+    "Hitungan satu dua tiga tidak boleh berbisik",
+    "Jangan direkam per potongan karena nadanya berubah-ubah",
+    "Jeda antar kalimat jangan terlalu lama",
+    "Pembuka harus semangat, setelah detik 9 santai dan tidak lebay"
+  ],
+  "hasil": {
+    "tautan": null,
+    "tanggalTayang": null,
+    "tayangan24Jam": null,
+    "tayangan7Hari": null,
+    "persenMenonton": null,
+    "rataDetikDitonton": null,
+    "detikBanyakPergi": null
+  },
+  "otomatis": {
+    "durasiDetik": 152.151,
+    "jumlahKata": 390,
+    "kataPerDetik": 2.56,
+    "jumlahKalimat": 56,
+    "kataPerKalimat": 7,
+    "pembuka": "Malam terakhir tahun dua ribu dua enam. Kamu punya satu misi, menemukan kembang api paling megah buat menyambut tahun baru!",
+    "penutup": "Tulis di kolom komentar ya!",
+    "bagian": [
+      {
+        "mulai": 0,
+        "selesai": 13.7,
+        "kata": 33,
+        "teks": "Malam terakhir tahun dua ribu dua enam. Kamu punya satu misi, menemukan kembang api paling megah buat menyambut tahun baru! Sebelum berangkat, kamu taruh dulu jagung di panggangan. Ingat ya, jangan ditinggal kelamaan."
+      },
+      {
+        "mulai": 14.1,
+        "selesai": 23.26,
+        "kata": 23,
+        "teks": "Kamu mulai dari yang paling kecil. Sebatang kembang api kawat di tangan. Cesss, percikannya menari sebentar, lalu mati. Kamu bengong. Kok cuma segini?"
+      },
+      {
+        "mulai": 23.5,
+        "selesai": 40.116,
+        "kata": 50,
+        "teks": "Eh, dari ujung gang terdengar anak-anak bersorak. Kamu ambil sepeda di teras, lalu meluncur ke sana pakai sandal jepit. Ada air mancur cahaya setinggi pinggang! Seekor kucing tetangga ikut nonton dari atas pagar, matanya bulat, dan ada pita merah di dahinya. Indah sih, tapi kamu punya misi yang harus diselesaikan."
+      },
+      {
+        "mulai": 40.116,
+        "selesai": 50.38,
+        "kata": 25,
+        "teks": "Tiba-tiba langit di balik rumah menyala merah. Kamu menoleh, ada kilatan cahaya indah di sana. Satu, dua, tiga, baru terdengar boom! Lho, kok suaranya telat?"
+      },
+      {
+        "mulai": 50.6,
+        "selesai": 74.62,
+        "kata": 61,
+        "teks": "Kamu penasaran, lalu pulang dan naik ke balkon. Kilatan hijau muncul. Kali ini kamu hitung. Satu, dua, tiga, boom! Sama persis. Ternyata cahaya dan suara berangkat berbarengan, tapi kecepatannya beda jauh. Cahaya sampai ke matamu hampir seketika. Sementara suara butuh sekitar tiga detik untuk menempuh satu kilometer. Jadi, hitunganmu tadi adalah petunjuk! Kembang api itu muncul sekitar satu kilometer dari rumahmu."
+      },
+      {
+        "mulai": 74.82,
+        "selesai": 85.9,
+        "kata": 35,
+        "teks": "Kamu langsung naik sepeda lagi dan mengayuh ke arah cahaya. Di dekat jembatan, kali ini suaranya telat hanya dua detik. Lewat pasar, tinggal satu detik. Makin dekat, suaranya makin cepat menyusul, dan dadamu ikut bergetar."
+      },
+      {
+        "mulai": 85.9,
+        "selesai": 100.66,
+        "kata": 38,
+        "teks": "Sampai di alun-alun, kamu melongo. Ribuan orang melihat ke arah langit. Tukang bakso sampai berhenti mengaduk kuah. Jam di tanganmu menunjukkan pukul sebelas lewat lima puluh sembilan malam. Jantungmu mulai berdebar. Semua orang menghitung bersama. Tiga, dua, satu!"
+      },
+      {
+        "mulai": 101.1,
+        "selesai": 123.18,
+        "kata": 48,
+        "teks": "Langit pun langsung mekar dipenuhi warna. Merah, hijau, biru, emas, bersusun sampai menutupi bintang. Kali ini cahaya dan suaranya hampir bersamaan! Tapi tunggu, kejutannya belum habis. Ratusan drone naik pelan-pelan, lalu menyusun angka raksasa. Dua ribu dua tujuh! Kamu merinding. Semua orang ikut histeris, berteriak menyambut tahun baru!"
+      },
+      {
+        "mulai": 123.4,
+        "selesai": 130.16,
+        "kata": 17,
+        "teks": "Kamu senyum-senyum bangga sambil berkata, \"Misi selesai!\" Tapi, kok kayak ada yang kelupaan, ya? Oh ya, jagungku!"
+      },
+      {
+        "mulai": 130.48,
+        "selesai": 142.54,
+        "kata": 30,
+        "teks": "Kamu ngebut pulang, sepedamu sampai berderit. Asap tipis memenuhi halaman. Untung apinya sudah dimatikan Ibu. Tapi jagung bakarmu gosong hitam semua, dan si kucing berpita merah muncul lagi, seperti menertawakanmu."
+      },
+      {
+        "mulai": 142.74,
+        "selesai": 152.06,
+        "kata": 30,
+        "teks": "Selamat menyambut tahun baru dua ribu dua tujuh! Nah, sekarang mimin mau nanya nih, kamu nonton kembang api malam ini di mana dan ditemani siapa? Tulis di kolom komentar ya!"
+      }
+    ]
+  }
+}

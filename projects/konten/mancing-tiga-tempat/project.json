@@ -1,0 +1,7 @@
+{
+  "judul": "Dari Dapat Sandal Sampai Dapat Tuna",
+  "status": "review",
+  "versi": 4,
+  "render": "explore/video/mancing-tiga-tempat-v4-1080p60.mp4",
+  "catatan": "Blender + HyperFrames. Buat ulang: node projects/konten/mancing-tiga-tempat/buat.mjs"
+}

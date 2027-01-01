@@ -1,0 +1,17 @@
+{
+  "id": "tertinggal-di-gunung",
+  "ide": "Tertinggal rombongan di gunung: apa yang harus dilakukan sampai ditemukan",
+  "tujuan": "tayang YouTube Shorts dan TikTok",
+  "format": { "rasio": "9:16", "detik": 172.15, "fps": 60 },
+  "nada": "tegang, lucu di beberapa tempat, mendidik",
+  "naskah": "naskah-final/008-tertinggal-di-gunung/naskah.md",
+  "suara": { "sumber": "Google TTS", "nama": "Puck" },
+  "gaya": "3D Real Setup 1",
+  "mesin": "Blender, dibagi antara Colab dan PC",
+  "tokoh": [
+    { "nama": "pendaki_utama", "ciri": "jaket kuning, tas biru, tali sepatu merah, penutup leher batik parang", "peran": "utama" },
+    { "nama": "teman 0-3", "ciri": "jaket merah, hijau toska, ungu, merah muda", "peran": "rombongan" }
+  ],
+  "wajib": ["watermark @ztxalfa", "pakaian ala gunung", "kabut tipis sejak detik pertama, menebal pelan-pelan"],
+  "disetujui": "31 Desember 2026: baju pendaki, rombongan, dan pembuka"
+}

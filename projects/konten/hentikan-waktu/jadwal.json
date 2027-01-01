@@ -1,0 +1,111 @@
+{
+  "fps": 60,
+  "durasi": 170.9,
+  "adegan": [
+    {
+      "id": "dapur1",
+      "mulai": 0,
+      "frame": 1038
+    },
+    {
+      "id": "dapur2",
+      "mulai": 17.3,
+      "frame": 600
+    },
+    {
+      "id": "jalan",
+      "mulai": 27.3,
+      "frame": 648
+    },
+    {
+      "id": "napas",
+      "mulai": 38.1,
+      "frame": 426
+    },
+    {
+      "id": "keliling",
+      "mulai": 45.2,
+      "frame": 534
+    },
+    {
+      "id": "suara",
+      "mulai": 54.1,
+      "frame": 726
+    },
+    {
+      "id": "gelap",
+      "mulai": 66.2,
+      "frame": 642
+    },
+    {
+      "id": "foton",
+      "mulai": 76.9,
+      "frame": 366
+    },
+    {
+      "id": "zona",
+      "mulai": 83,
+      "frame": 204
+    },
+    {
+      "id": "lapar",
+      "mulai": 86.4,
+      "frame": 336
+    },
+    {
+      "id": "kompor",
+      "mulai": 92,
+      "frame": 732
+    },
+    {
+      "id": "bosan",
+      "mulai": 104.2,
+      "frame": 1005
+    },
+    {
+      "id": "cermin",
+      "mulai": 120.95,
+      "frame": 621
+    },
+    {
+      "id": "sel",
+      "mulai": 131.3,
+      "frame": 390
+    },
+    {
+      "id": "lari",
+      "mulai": 137.8,
+      "frame": 135
+    },
+    {
+      "id": "mohon",
+      "mulai": 140.05,
+      "frame": 438
+    },
+    {
+      "id": "gunting",
+      "mulai": 147.35,
+      "frame": 525
+    },
+    {
+      "id": "hidup1",
+      "mulai": 156.1,
+      "frame": 117
+    },
+    {
+      "id": "hidup2",
+      "mulai": 158.05,
+      "frame": 94
+    },
+    {
+      "id": "selamat",
+      "mulai": 159.62,
+      "frame": 350
+    },
+    {
+      "id": "tutup",
+      "mulai": 165.45,
+      "frame": 327
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+/* Gaya bersama video TrueHabit: latar, ubin aplikasi, merek, dunia jalan, maskot, layar pengingat, layar utama HP, dan efek. */
+@font-face { font-family: "Roboto"; src: url("../../assets/fonts/roboto-regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Roboto"; src: url("../../assets/fonts/roboto-medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Roboto"; src: url("../../assets/fonts/roboto-bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+#bgcream {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 40%, rgba(255, 193, 90, 0.34) 0%, rgba(255, 193, 90, 0) 70%),
+    radial-gradient(60% 40% at 12% 92%, rgba(255, 224, 178, 0.55) 0%, rgba(255, 224, 178, 0) 70%),
+    linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+}
+.bgdark {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 40% at 50% 38%, rgba(255, 167, 38, 0.16) 0%, rgba(255, 167, 38, 0) 70%),
+    linear-gradient(180deg, #232234 0%, #1a1926 100%);
+}
+/* ---------- Ubin aplikasi generik ---------- */
+.tile {
+  position: absolute;
+  border-radius: 28%;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.28), inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.tile svg { position: absolute; inset: 14%; width: 72%; height: 72%; }
+.tile.video { background: linear-gradient(135deg, #ff5f7e, #d61f55); }
+.tile.social { background: linear-gradient(135deg, #7c83ff, #4f46e5); }
+.tile.stream { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+.tile .lockring {
+  position: absolute; inset: -8px;
+  border-radius: 34%;
+  border: 6px solid var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 143, 0, 0.7);
+  opacity: 0;
+}
+.tile .lockbadge {
+  position: absolute; right: -10px; top: -10px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+.tile .lockbadge svg { inset: 22%; width: 56%; height: 56%; }
+.tile .okbadge {
+  position: absolute; right: -10px; top: -10px;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font: 700 28px/46px var(--font-head);
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+
+/* ---------- Brand ---------- */
+.logo-tile {
+  position: absolute;
+  border-radius: 24%;
+  box-shadow: 0 24px 40px rgba(200, 110, 10, 0.34), 0 7px 0 #cc6c00;
+}
+.wordmark { position: absolute; left: 0; right: 0; text-align: center; font: 700 82px/1 var(--font-head); color: var(--ink); text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85); }
+.wordmark span { color: var(--orange-deep); }
+
+/* ---------- Chip ---------- */
+.chip {
+  position: absolute;
+  padding: 9px 24px 10px;
+  border-radius: 999px;
+  font: 700 28px var(--font-head);
+  color: #fff;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 6px 0 #c96a00, 0 14px 22px rgba(245, 138, 7, 0.26);
+  white-space: nowrap;
+}
+.chip.teal { background: linear-gradient(180deg, #38c5b6, #1d9a8e); box-shadow: 0 6px 0 #13746b, 0 14px 22px rgba(29, 154, 142, 0.26); }
+.chip.green { background: linear-gradient(180deg, #66bb6a, #2e9e4f); box-shadow: 0 6px 0 #1f6e36, 0 14px 22px rgba(46, 158, 79, 0.26); }
+.chip.red { background: linear-gradient(180deg, #ff7a75, #e53935); box-shadow: 0 6px 0 #a4231f, 0 14px 22px rgba(229, 57, 53, 0.26); }
+
+.cf { position: absolute; width: 14px; height: 22px; border-radius: 3px; }
+
+/* ---------- Capaian / stempel ---------- */
+.stamp {
+  position: absolute;
+  padding: 10px 28px 12px;
+  border-radius: 20px;
+  border: 8px solid var(--green);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green);
+  font: 700 76px/1 var(--font-head);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Penutup ---------- */
+.gp {
+  position: absolute;
+  padding: 16px 40px 18px 40px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  color: #fff;
+  font: 700 36px var(--font-head);
+  box-shadow: 0 8px 0 #c96a00, 0 18px 28px rgba(245, 138, 7, 0.3);
+  white-space: nowrap;
+}
+.gp svg { width: 34px; height: 34px; vertical-align: -6px; margin-right: 12px; }
+
+#klip { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
+.penuh { position: absolute; inset: 0; }
+
+/* ---------- Latar bergerak ---------- */
+#hias { position: absolute; inset: 0; overflow: hidden; }
+#hias > div { position: absolute; }
+#hias i { display: block; width: 100%; height: 100%; }
+#hias .bulat { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffd79a, #ffb84d); }
+#hias .cincin { border-radius: 50%; border: solid #ffc56f; border-width: 9px; }
+#hias .kotak { border-radius: 30%; background: linear-gradient(140deg, #ffe2b3, #ffc36b); }
+#hias .teal { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #a7e3da, #5cc4b6); }
+.bgungu { background: radial-gradient(70% 46% at 50% 36%, #3b2b63 0%, rgba(40, 28, 70, 0) 72%), linear-gradient(180deg, #17121f 0%, #0b0910 100%); }
+.debu-emas { position: absolute; border-radius: 50%; background: radial-gradient(circle, #ffe2a6 0%, rgba(255, 190, 90, 0) 70%); }
+
+/* ---------- Dunia jalan ---------- */
+.jalan { position: absolute; inset: 0; overflow: hidden; }
+.jalan .langit { position: absolute; inset: 0; background: linear-gradient(180deg, #fffaf0 0%, #ffedcf 34%, #ffd295 62%, #ffb766 100%); }
+.jalan .sinar { position: absolute; left: -440px; width: 1600px; height: 1600px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.55) 0deg 9deg, rgba(255, 255, 255, 0) 9deg 24deg); -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 24%, transparent 62%); mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 24%, transparent 62%); }
+.jalan .surya { position: absolute; left: 140px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #fffdf4 0%, #fff0c4 58%, #ffdf97 100%); box-shadow: 0 0 90px 30px rgba(255, 240, 196, 0.8); }
+.jalan .awan i { position: absolute; height: 46px; border-radius: 46px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 18px rgba(214, 140, 50, 0.14); }
+.jalan .awan i::before, .jalan .awan i::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.jalan .awan i::before { left: 20%; top: -26px; width: 58px; height: 58px; }
+.jalan .awan i::after { left: 48%; top: -16px; width: 42px; height: 42px; }
+.jalan .awan i:nth-child(1) { left: 40px; top: 470px; width: 150px; }
+.jalan .awan i:nth-child(2) { left: 520px; top: 404px; width: 170px; }
+.jalan .awan i:nth-child(3) { left: -210px; top: 396px; width: 130px; }
+.jalan .awan i:nth-child(4) { left: 330px; top: 540px; width: 110px; opacity: 0.8; }
+.jalan .bukit { position: absolute; left: 0; right: 0; height: 420px; background-repeat: repeat-x; background-size: 1440px 420px; }
+.jalan .tanah { position: absolute; left: -200px; width: 1200px; height: 900px; background: linear-gradient(180deg, #f3912f 0%, #e97c1d 100%); }
+.jalan .aspal { position: absolute; left: -300px; width: 1360px; height: 330px; background: linear-gradient(180deg, #5b4d57 0%, #45394a 100%); transform: rotate(-14.4deg); }
+.jalan .aspal .tepi { position: absolute; left: 0; right: 0; top: 0; height: 13px; background: #fff1d6; }
+.jalan .aspal .tepi.bawah { top: auto; bottom: 0; }
+.jalan .aspal .garis { position: absolute; left: 0; right: 0; top: 158px; height: 14px; background: repeating-linear-gradient(90deg, #ffe3b0 0 92px, rgba(255, 227, 176, 0) 92px 170px); background-size: 170px 14px; }
+.jalan .lesat { position: absolute; left: -100px; width: 1000px; height: 560px; transform: rotate(-14.4deg); }
+.jalan .lesat i { position: absolute; height: 5px; border-radius: 5px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85)); }
+
+/* ---------- Maskot bermobil ---------- */
+.mobil { position: absolute; width: 0; height: 0; }
+.mobil-skala { position: absolute; left: 0; top: 0; width: 1024px; height: 1024px; transform-origin: 0 0; }
+.mobil-skala .lap { position: absolute; left: 0; top: 0; width: 1024px; height: 1024px; }
+.mobil-badan { position: absolute; inset: 0; transform-origin: 56% 92%; }
+.pelek, .pelek .putar, .pelek .pelek-gbr { position: absolute; }
+.pelek .putar, .pelek .pelek-gbr { left: 0; top: 0; width: 100%; height: 100%; }
+.lampu { position: absolute; width: 0; height: 0; mix-blend-mode: screen; }
+.lampu::before { content: ""; position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, #fffbe6 0%, rgba(255, 238, 170, 0.85) 18%, rgba(255, 205, 100, 0.32) 42%, rgba(255, 190, 80, 0) 70%); }
+.mobil .debu i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #ffe0b0); }
+
+/* ---------- Merek kecil di atas ---------- */
+.perisai { position: absolute; border-radius: 74px; border: 5px solid #ffa726; box-shadow: 0 0 34px rgba(255, 152, 0, 0.75), inset 0 0 34px rgba(255, 152, 0, 0.45); }
+.centang-asli { position: absolute; border-radius: 26%; background: #5cb860; }
+.centang-asli svg { position: absolute; inset: 14%; width: 72%; height: 72%; }
+
+/* ---------- Gembok stempel dan ikon aplikasi di halaman App Blocker ---------- */
+.gembok { position: absolute; border-radius: 50%; background: linear-gradient(160deg, #ffb74d, #f57c00); box-shadow: 0 7px 14px rgba(160, 80, 0, 0.42), 0 0 0 4px #fff; }
+.gembok svg { position: absolute; inset: 21%; width: 58%; height: 58%; }
+.ikon-baris { border-radius: 10px; }
+.ikon-baris svg { position: absolute; inset: 20%; width: 60%; height: 60%; }
+
+/* ---------- Layar utama HP ---------- */
+.utama { position: absolute; inset: 0; background: radial-gradient(90% 50% at 20% 12%, #6d5bd0 0%, rgba(80, 70, 190, 0) 70%), radial-gradient(90% 50% at 95% 60%, #d9668f 0%, rgba(210, 90, 140, 0) 70%), linear-gradient(170deg, #2c2a5e 0%, #43306f 52%, #20254c 100%); font-family: Roboto, sans-serif; color: #fff; text-align: center; }
+.utama-jam { position: absolute; left: 0; right: 0; top: 104px; font: 500 78px/1 Roboto, sans-serif; letter-spacing: -1px; }
+.utama-tgl { position: absolute; left: 0; right: 0; top: 192px; font: 500 18px Roboto, sans-serif; opacity: 0.85; }
+.app { position: absolute; width: 78px; }
+.app > span { display: block; margin-top: 8px; font: 500 11.5px/1.1 Roboto, sans-serif; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+.kotak { position: relative; width: 62px; height: 62px; margin: 0 auto; border-radius: 18px; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.28); }
+.kotak > svg { position: absolute; inset: 20%; width: 60%; height: 60%; }
+.app .kunci { position: absolute; inset: -1px; border-radius: 19px; background: rgba(22, 18, 34, 0.74); }
+.app .kunci svg { position: absolute; inset: 22%; width: 56%; height: 56%; }
+.app .buka { position: absolute; right: -9px; top: -9px; width: 27px; height: 27px; border-radius: 50%; background: #43a047; box-shadow: 0 3px 7px rgba(0, 0, 0, 0.35), 0 0 0 2.5px #fff; font: 700 16px/27px Roboto, sans-serif; }
+.app .lencana { position: absolute; right: -8px; top: -8px; min-width: 27px; height: 22px; padding: 0 6px; border-radius: 11px; background: #ff3b4e; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); font: 700 12px/22px Roboto, sans-serif; }
+.dok { position: absolute; left: 18px; right: 18px; bottom: 26px; height: 92px; border-radius: 28px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: space-evenly; }
+.dok .kotak { margin: 0; }
+
+/* ---------- Feed video netral ---------- */
+.feed { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(165deg, #ff6f61 0%, #c2407f 46%, #4a2c86 100%); }
+.feed > i { position: absolute; border-radius: 50%; }
+.feed .b1 { left: 40px; top: 220px; width: 230px; height: 230px; background: radial-gradient(circle at 35% 30%, #ffd36e, #ff8a3d); }
+.feed .b2 { left: 190px; top: 430px; width: 150px; height: 150px; background: radial-gradient(circle at 35% 30%, #8ff0e2, #22b8a7); }
+.feed .b3 { left: 18px; top: 520px; width: 96px; height: 96px; background: radial-gradient(circle at 35% 30%, #d7c2ff, #8a63f0); }
+.feed .gelombang { position: absolute; left: -10%; right: -10%; bottom: 0; height: 330px; background: linear-gradient(180deg, rgba(20, 8, 40, 0), rgba(20, 8, 40, 0.62)); }
+.feed-sisi { position: absolute; right: 14px; bottom: 150px; width: 44px; }
+.feed-sisi div { height: 44px; margin-top: 22px; }
+.feed-sisi svg { width: 38px; height: 38px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)); }
+.feed-teks { position: absolute; left: 20px; bottom: 74px; }
+.feed-teks u, .feed-teks s { display: block; height: 12px; border-radius: 6px; margin-top: 11px; background: rgba(255, 255, 255, 0.85); text-decoration: none; width: 150px; }
+.feed-teks u + u { width: 220px; opacity: 0.7; }
+.feed-teks s { width: 180px; opacity: 0.45; }
+.feed-maju { position: absolute; left: 14px; right: 14px; bottom: 34px; height: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); }
+.feed-maju i { display: block; height: 100%; border-radius: 3px; background: #fff; transform-origin: 0 50%; }
+
+/* ---------- Layar pengingat: angka asli dalam dp, lalu diperbesar 372/360 ---------- */
+.ov { position: absolute; left: 0; top: 0; width: 360px; height: 800px; transform: scale(1.03334); transform-origin: 0 0; font-family: Roboto, sans-serif; text-align: center; }
+.ov-redup { position: absolute; inset: 0; background: rgba(45, 48, 56, 0.6); }
+.ov-kartu { position: absolute; left: 21px; width: 318px; top: 150px; height: 533px; border-radius: 40px; background: linear-gradient(135deg, #2d2d42 0%, #1c1c2a 100%); box-shadow: inset 0 0 0 2px rgba(255, 167, 38, 0.4), 0 18px 40px rgba(0, 0, 0, 0.45); }
+.ov-ikon { position: absolute; left: 102px; top: -57px; width: 114px; height: 114px; border-radius: 50%; background: #2c2c3e; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4); }
+.ov-ikon .kotak { position: absolute; left: 21px; top: 21px; width: 72px; height: 72px; margin: 0; border-radius: 18px; box-shadow: none; }
+.ov-judul { position: absolute; left: 29px; right: 29px; top: 72px; font: 700 21px/24.6px Roboto, sans-serif; color: #fff; }
+.ov-sub { position: absolute; left: 10px; right: 10px; top: 128px; font: 500 14px/18px Roboto, sans-serif; color: #ffa726; }
+.ov-video { position: absolute; left: 61.5px; top: 163.4px; width: 195px; height: 195px; overflow: hidden; background: #000; }
+.ov-video > div { position: absolute; inset: 0; }
+.ov-video video, .ov-video img { position: absolute; left: 0; top: 0; width: 195px; height: 195px; display: block; object-fit: cover; }
+.ov-tugas { position: absolute; left: 29px; right: 29px; top: 366px; font: 500 13px/15.5px Roboto, sans-serif; color: #ffcc80; }
+.ov-tutup, .ov-kerja { position: absolute; top: 417px; width: 124px; height: 80px; border-radius: 40px; font: 700 14px/80px Roboto, sans-serif; }
+.ov-tutup { left: 29px; color: #d0d0d8; box-shadow: inset 0 0 0 1.5px #4a4a5a; }
+.ov-kerja { right: 29px; color: #1e1e2c; background: linear-gradient(90deg, #ffb74d, #f57c00); }
+.denyut { position: absolute; border-radius: 74px; border: 6px solid #ff7043; }
+
+/* ---------- Barisan karakter ---------- */
+.kk { position: absolute; width: 236px; height: 236px; border-radius: 38px; background: #0d0b14; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.92), 0 26px 44px rgba(0, 0, 0, 0.55); }
+.kk .bingkai { position: absolute; inset: 0; border-radius: 38px; overflow: hidden; }
+.kk video, .kk img { position: absolute; left: 0; top: 0; width: 236px; height: 236px; display: block; object-fit: cover; }
+.kk .pilih { position: absolute; inset: -8px; border-radius: 46px; border: 9px solid #ffa726; box-shadow: 0 0 40px rgba(255, 160, 40, 0.8); }
+.kk .ok { position: absolute; right: -16px; top: -16px; width: 56px; height: 56px; border-radius: 50%; background: #43a047; box-shadow: 0 0 0 5px #fff; }
+.kk .ok svg { position: absolute; inset: 13px; width: 30px; height: 30px; }
+
+/* ---------- Layar mati dan gelombang alarm ---------- */
+.mati { position: absolute; inset: 0; background: #050507; color: rgba(255, 255, 255, 0.72); font: 400 84px/1 Roboto, sans-serif; text-align: center; overflow: hidden; }
+.mati .jam { position: absolute; left: 0; right: 0; top: 236px; height: 92px; overflow: hidden; }
+.mati .jam div { position: absolute; left: 0; right: 0; top: 4px; }
+.mati .tgl { position: absolute; left: 0; right: 0; top: 340px; font: 400 17px Roboto, sans-serif; color: rgba(255, 255, 255, 0.42); }
+.gema { position: absolute; border-radius: 50%; border: 7px solid #ffa726; }
+.getar { position: absolute; width: 90px; height: 300px; }
+.getar path { fill: none; stroke: #ff9800; stroke-width: 11; stroke-linecap: round; }
+.tekan-tombol { position: absolute; border-radius: 16px; background: rgba(255, 255, 255, 0.45); }
+
+/* ---------- Medali ---------- */
+.sinar-emas { position: absolute; left: -340px; top: -120px; width: 1400px; height: 1400px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(196, 150, 255, 0.36) 0deg 8deg, rgba(196, 150, 255, 0) 8deg 20deg); -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.55) 26%, transparent 64%); mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.55) 26%, transparent 64%); }
+.pendar { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, 0.85) 0%, rgba(255, 180, 60, 0.28) 42%, rgba(255, 180, 60, 0) 70%); }
+.cincin-ledak { position: absolute; border-radius: 50%; border: 10px solid #ffe0a0; }

@@ -1,0 +1,83 @@
+{
+  "judul": "Dari Dapat Sandal Sampai Dapat Tuna Rp1,5 Juta",
+  "tanggal": "2026-12-26",
+  "suara": {
+    "layanan": "ElevenLabs",
+    "nama": "Juan - Young, Fun, Influencer",
+    "stability": 50,
+    "similarity": 41
+  },
+  "video": "projects/konten/mancing-tiga-tempat",
+  "pola": [
+    "Pembuka: gagal dulu dengan cara yang lucu (dapat sandal), lalu langsung sebabnya",
+    "Naik tingkat: sungai, rawa, pinggir pantai, laut lepas; ikannya makin besar dan makin mahal",
+    "Tiap tempat: masalah, alat atau umpan yang pas, alasannya, lalu ikannya",
+    "Harga pasar disebut sebagai hadiah di tiap tingkat",
+    "Penutup: pertanyaan yang mudah dijawab di komentar"
+  ],
+  "koreksiPemilik": [
+    "Harus mendidik: tiap langkah punya satu alasan nyata",
+    "Kalimat pembuka harus kuat",
+    "Jangan pakai kata yang tidak dikenal umum (contoh: kodok karet)",
+    "Sebut nilai pasar ikannya",
+    "Semua pernyataan harus terbukti; harga kakap Rp120 ribu diganti Rp80 ribu",
+    "Boleh sampai 2 menit kalau kalimatnya jelas dan padat",
+    "Kalimat buatan pemilik dipertahankan"
+  ],
+  "hasil": {
+    "tautan": null,
+    "tanggalTayang": null,
+    "tayangan24Jam": null,
+    "tayangan7Hari": null,
+    "persenMenonton": null,
+    "rataDetikDitonton": null,
+    "detikBanyakPergi": null
+  },
+  "otomatis": {
+    "durasiDetik": 82.051,
+    "jumlahKata": 213,
+    "kataPerDetik": 2.6,
+    "jumlahKalimat": 19,
+    "kataPerKalimat": 11.2,
+    "pembuka": "Kalau kamu mancing di sungai dan yang kamu bawa cuma bambu yang diikat tali, mungkin yang kamu dapat hanya sandal atau sampah saja. Masalahnya, pancinganmu nggak ada kail dan umpannya.",
+    "penutup": "Tulis di kolom komentar.",
+    "bagian": [
+      {
+        "mulai": 0,
+        "selesai": 7.36,
+        "kata": 23,
+        "teks": "Kalau kamu mancing di sungai dan yang kamu bawa cuma bambu yang diikat tali, mungkin yang kamu dapat hanya sandal atau sampah saja."
+      },
+      {
+        "mulai": 8.14,
+        "selesai": 18.02,
+        "kata": 26,
+        "teks": "Masalahnya, pancinganmu nggak ada kail dan umpannya. Jadi kamu pasang kail, pemberat, sama cacing sebagai umpan. Baru deh kamu bisa dapat mujair atau nila di sana."
+      },
+      {
+        "mulai": 18.56,
+        "selesai": 29.46,
+        "kata": 27,
+        "teks": "Geser ke rawa-rawa, ada ikan gabus. Tapi gabus itu tipe ikan pemburu. Jadi kamu ganti umpannya dengan jangkrik hidup, biar gerak-gerak dan gabusnya terpancing buat menyambar umpannya."
+      },
+      {
+        "mulai": 30,
+        "selesai": 52.76,
+        "kata": 57,
+        "teks": "Masih kurang? Di pantai ada kakap putih, sekilonya bisa sampai delapan puluh ribu. Tapi talimu kependekan, umpannya dibalikin ombak. Jadi kamu ganti pancingan yang lebih panjang, lengkap dengan ril penggulung senar dan umpan udang. Lempar umpannya sampai beberapa puluh meter, melewati ombak. Kalau pantainya berkarang, kamu bisa saja dapat ikan kerapu, yang harganya bisa lebih mahal lagi."
+      },
+      {
+        "mulai": 53.22,
+        "selesai": 76.76,
+        "kata": 66,
+        "teks": "Terakhir, kalo kamu belom puas dan mau tangkapan yang lebih besar lagi, ikut para nelayan ke sekitar lima puluh kilometer ke tengah laut. Di sana biasanya ada gerombolan ikan tuna yang sedang mencari ikan kecil dan cumi. Jadi kamu ganti umpanmu dengan cumi, agar tunanya mengira itu mangsanya. Kalau beruntung, dapat deh satu ekor tuna tiga puluh kilo, yang kalau dijual bisa mencapai satu setengah juta."
+      },
+      {
+        "mulai": 77.22,
+        "selesai": 81.62,
+        "kata": 14,
+        "teks": "Ngomong-ngomong, ikan apa yang biasa kamu dapatkan di spot mancingmu? Tulis di kolom komentar."
+      }
+    ]
+  }
+}

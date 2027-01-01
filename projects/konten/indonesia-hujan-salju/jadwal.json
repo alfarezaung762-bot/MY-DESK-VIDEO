@@ -1,0 +1,131 @@
+{
+  "fps": 60,
+  "durasi": 135.0,
+  "adegan": [
+    {
+      "id": "kamar",
+      "mulai": 0,
+      "frame": 396
+    },
+    {
+      "id": "halaman",
+      "mulai": 6.6,
+      "frame": 342
+    },
+    {
+      "id": "sentuh",
+      "mulai": 12.3,
+      "frame": 375
+    },
+    {
+      "id": "fakta",
+      "mulai": 18.55,
+      "frame": 531
+    },
+    {
+      "id": "jatuh",
+      "mulai": 27.4,
+      "frame": 276
+    },
+    {
+      "id": "heboh",
+      "mulai": 32.0,
+      "frame": 354
+    },
+    {
+      "id": "antre",
+      "mulai": 37.9,
+      "frame": 303
+    },
+    {
+      "id": "libur",
+      "mulai": 42.95,
+      "frame": 189
+    },
+    {
+      "id": "ragu",
+      "mulai": 46.1,
+      "frame": 354
+    },
+    {
+      "id": "licin",
+      "mulai": 52.0,
+      "frame": 144
+    },
+    {
+      "id": "ban",
+      "mulai": 54.4,
+      "frame": 174
+    },
+    {
+      "id": "gelincir",
+      "mulai": 57.3,
+      "frame": 114
+    },
+    {
+      "id": "macet",
+      "mulai": 59.2,
+      "frame": 66
+    },
+    {
+      "id": "kabel",
+      "mulai": 60.3,
+      "frame": 324
+    },
+    {
+      "id": "derit",
+      "mulai": 65.7,
+      "frame": 324
+    },
+    {
+      "id": "basah",
+      "mulai": 71.1,
+      "frame": 240
+    },
+    {
+      "id": "atap",
+      "mulai": 75.1,
+      "frame": 510
+    },
+    {
+      "id": "sawah",
+      "mulai": 83.6,
+      "frame": 444
+    },
+    {
+      "id": "sel",
+      "mulai": 91.0,
+      "frame": 132
+    },
+    {
+      "id": "gagal",
+      "mulai": 93.2,
+      "frame": 216
+    },
+    {
+      "id": "dingin",
+      "mulai": 96.8,
+      "frame": 405
+    },
+    {
+      "id": "arang",
+      "mulai": 103.55,
+      "frame": 219
+    },
+    {
+      "id": "cair",
+      "mulai": 107.2,
+      "frame": 558
+    },
+    {
+      "id": "jemur",
+      "mulai": 116.5,
+      "frame": 750
+    },
+    {
+      "id": "tutup",
+      "mulai": 129.0,
+      "frame": 360
+    }
+  ]
+}

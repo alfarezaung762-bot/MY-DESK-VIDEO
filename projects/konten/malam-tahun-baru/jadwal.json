@@ -1,0 +1,121 @@
+{
+  "fps": 60,
+  "durasi": 152.6,
+  "adegan": [
+    {
+      "id": "buka",
+      "mulai": 0,
+      "frame": 549
+    },
+    {
+      "id": "panggang",
+      "mulai": 9.15,
+      "frame": 294
+    },
+    {
+      "id": "kawat",
+      "mulai": 14.05,
+      "frame": 564
+    },
+    {
+      "id": "sorak",
+      "mulai": 23.45,
+      "frame": 333
+    },
+    {
+      "id": "pancur",
+      "mulai": 29,
+      "frame": 471
+    },
+    {
+      "id": "misi",
+      "mulai": 36.85,
+      "frame": 195
+    },
+    {
+      "id": "merah",
+      "mulai": 40.1,
+      "frame": 624
+    },
+    {
+      "id": "balkon",
+      "mulai": 50.5,
+      "frame": 555
+    },
+    {
+      "id": "sebab",
+      "mulai": 59.75,
+      "frame": 603
+    },
+    {
+      "id": "peta",
+      "mulai": 69.8,
+      "frame": 294
+    },
+    {
+      "id": "kayuh",
+      "mulai": 74.7,
+      "frame": 156
+    },
+    {
+      "id": "jembatan",
+      "mulai": 77.3,
+      "frame": 189
+    },
+    {
+      "id": "pasar",
+      "mulai": 80.45,
+      "frame": 327
+    },
+    {
+      "id": "tiba",
+      "mulai": 85.9,
+      "frame": 366
+    },
+    {
+      "id": "jam",
+      "mulai": 92,
+      "frame": 285
+    },
+    {
+      "id": "mundur",
+      "mulai": 96.75,
+      "frame": 255
+    },
+    {
+      "id": "mekar",
+      "mulai": 101,
+      "frame": 612
+    },
+    {
+      "id": "drone",
+      "mulai": 111.2,
+      "frame": 504
+    },
+    {
+      "id": "histeris",
+      "mulai": 119.6,
+      "frame": 645
+    },
+    {
+      "id": "ngebut",
+      "mulai": 130.35,
+      "frame": 141
+    },
+    {
+      "id": "ibu",
+      "mulai": 132.7,
+      "frame": 204
+    },
+    {
+      "id": "gosong",
+      "mulai": 136.1,
+      "frame": 390
+    },
+    {
+      "id": "tutup",
+      "mulai": 142.6,
+      "frame": 600
+    }
+  ]
+}

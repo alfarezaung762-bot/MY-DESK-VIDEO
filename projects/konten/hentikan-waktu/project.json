@@ -1,0 +1,7 @@
+{
+  "judul": "Apa Jadinya Jika Kamu Bisa Menghentikan Waktu?",
+  "status": "review",
+  "versi": 1,
+  "render": "explore/video/hentikan-waktu-v1-1080p60.mp4",
+  "catatan": "Blender + caption HTML. Buat ulang: node projects/konten/hentikan-waktu/buat.mjs"
+}

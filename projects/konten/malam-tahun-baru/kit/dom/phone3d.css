@@ -1,0 +1,32 @@
+/* HP 3D dari CSS: badan bertebal, layar 372x827 (rasio 360x800 dp), kilau, dan lapisan melayang di depannya. */
+.p3 { position: absolute; width: 396px; height: 851px; transform-style: preserve-3d; }
+.p3-bayang { position: absolute; left: 26px; right: 26px; top: 40px; bottom: -22px; border-radius: 80px; background: rgba(110, 62, 8, 0.42); filter: blur(34px); }
+.p3.gelap .p3-bayang { background: rgba(255, 160, 40, 0.34); filter: blur(60px); left: -14px; right: -14px; top: -14px; bottom: -14px; }
+.p3-tebal { position: absolute; inset: 0; border-radius: 54px; background: linear-gradient(120deg, #5b5e6d 0%, #2a2c37 30%, #15161d 62%, #4b4e5c 100%); }
+.p3-badan { position: absolute; inset: 0; border-radius: 54px; background: linear-gradient(145deg, #30323f 0%, #14151b 100%); box-shadow: inset 0 0 0 2px #4d5060, inset 0 0 0 5px #0c0d12; }
+.p3-layar { position: absolute; left: 12px; top: 12px; width: 372px; height: 827px; border-radius: 42px; overflow: hidden; background: #fff; isolation: isolate; }
+/* Tiap layar bertumpuk berdiri sendiri supaya baris status di bawahnya tidak tembus. */
+.p3-layar > div { isolation: isolate; }
+.p3-layar .isi { position: absolute; left: 0; top: 0; width: 372px; height: 827px; display: block; object-fit: fill; }
+.p3-kamera { position: absolute; left: 50%; top: 23px; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #2f3a56 0 18%, #0a0b10 46%); }
+.p3-kilau { position: absolute; left: -60%; top: -20%; width: 60%; height: 140%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.26) 46%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0) 100%); transform: skewX(-16deg); pointer-events: none; }
+.p3-depan { position: absolute; left: 12px; top: 12px; width: 372px; height: 827px; transform-style: preserve-3d; }
+.p3-depan > * { position: absolute; }
+.p3-status { position: absolute; left: 0; right: 0; top: 0; height: 34px; font: 500 13.5px/34px Roboto, sans-serif; color: #2b2a2f; }
+.p3-status b { position: absolute; left: 24px; font-weight: 500; }
+.p3-status svg { position: absolute; right: 20px; top: 10px; width: 52px; height: 14px; }
+.p3-status.putih { color: #fff; }
+
+/* Kartu asli aplikasi yang keluar dari layar */
+.p3-kartu { border-radius: 18px; box-shadow: 0 22px 40px rgba(92, 50, 4, 0.30), 0 4px 10px rgba(92, 50, 4, 0.18); overflow: hidden; background: #fff; }
+.p3-kartu > img, .p3-kartu > video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+
+/* Jari yang mengetuk */
+.jari { position: absolute; width: 0; height: 0; }
+.jari svg { position: absolute; left: -34px; top: -7px; width: 94px; height: 110px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.32)); }
+.jari-riak { position: absolute; width: 0; height: 0; }
+.jari-riak i { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; border: 5px solid #ff8f00; background: rgba(255, 152, 0, 0.22); }
+
+/* Sorotan: sekelilingnya meredup, cincinnya di luar kotak */
+.p3-sorot { position: absolute; pointer-events: none; box-shadow: 0 0 0 1600px rgba(28, 19, 8, 0.46); }
+.p3-sorot .cincin { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 4px var(--w, #ffa726), 0 0 24px 5px color-mix(in srgb, var(--w, #ffa726) 65%, transparent); }
