@@ -1,7 +1,7 @@
 {
   "judul": "TrueHabit - Promo 60 detik",
   "status": "review",
-  "versi": 8,
-  "render": "explore/truehabit-promo-v8-1080p60.mp4",
-  "catatan": "Detik 0-8: tangan bertulang, pose duduk, HP proporsional. Memakai kit/."
+  "versi": 10,
+  "render": "explore/video/truehabit-promo-v10-1080p60.mp4",
+  "catatan": "v10: layar dan gerakan asli TrueHabit v2.0.10, HP 3D, maskot bermobil, karakter bergerak tanpa suara. Bunyi dan klip diatur di buat-index.mjs."
 }

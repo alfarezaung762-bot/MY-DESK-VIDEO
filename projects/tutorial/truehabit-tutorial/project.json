@@ -1,7 +1,7 @@
 {
   "judul": "TrueHabit - Tutorial fitur",
-  "status": "selesai",
-  "versi": 1,
-  "render": "explore/truehabit-tutorial-1080p60.mp4",
-  "catatan": ""
+  "status": "review",
+  "versi": 2,
+  "render": "explore/video/truehabit-tutorial-v2-1080p60.mp4",
+  "catatan": "v2: semua layar direkam dari TrueHabit v2.0.10, HP 3D, sorotan memakai ukuran tombol asli (kotak.js) sehingga tidak mencoret tulisan. Narasi tetap. Jadwal klip dan bunyi: buat-index.mjs."
 }

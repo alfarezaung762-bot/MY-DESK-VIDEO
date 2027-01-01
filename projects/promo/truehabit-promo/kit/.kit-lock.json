@@ -6,12 +6,18 @@
   "three/stage.js": "a8a094ca5e78705daacb65562e8b4107c2a57a3f",
   "three/textures.js": "3395bb39407c32f548ba04f0eddf7e4cb4701040",
   "three/util.js": "79d202974229558694a30cea02616a1b0382044c",
-  "dom/base.css": "3e07e242045764fc50c5417be1ca14b58c87cecd",
-  "dom/motion.js": "043f4e578d80aa06791e91f645a791682d4db53f",
+  "dom/base.css": "41d7be7f13ab7122900a7301c3eb5f8030f83a67",
+  "dom/motion.js": "7c0025478f3afe5028ca323a0f4d33cc360627c0",
   "three/hands.js": "05e20083d379b8e5070253ef5a9020ac6f23435a",
   "three/sdf.js": "3a07d05e2214a2ad03687a1b671231fed6c49ec7",
   "three/hand-data.js": "75f0eac67eb8ea429708c1a5975bf4c6c39c87c6",
   "three/hand-data.LICENSE.md": "325393991d836504926253edc2c4d24c679c0e1b",
   "three/rigged-hand.js": "989db2c74b94528775b00d05bcda005a96d6d983",
-  "three/arm.js": "ac1b2ba974e4c48feebe73de781666c20be62f8c"
+  "three/arm.js": "ac1b2ba974e4c48feebe73de781666c20be62f8c",
+  "dom/phone3d.css": "9e11ad240998ca7ac62119ada291598db2b98333",
+  "dom/phone3d.js": "bc30983972b069a59a1806670928602b0692e6b9",
+  "dom/adegan.js": "7802166c47977b7ec328dcac99ed9b53fe1b21ee",
+  "dom/dunia.js": "c67c7eef35629cec2a44a32c2bbd678b2d0a0dfc",
+  "dom/layar.js": "a0221b8a099387f6ed0ffccbe7407f2f2c0b4117",
+  "dom/truehabit.css": "09228bb9ab978fadcc6aecfce2afbc4bcf89f589"
 }

@@ -1,0 +1,349 @@
+// SEMENTARA: menggambar layar asli untuk ditunjukkan. Dihapus setelah dipakai.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:alarm/alarm.dart';
+import 'package:alarm/src/generated/platform_bindings.g.dart';
+import 'package:alarm/src/platform_timers.dart';
+import 'package:ayo/models/habit_model.dart';
+import 'package:ayo/pages/alarm/alarm_ring_page.dart';
+import 'package:ayo/pages/app-block/blocker_setup_page.dart';
+import 'package:ayo/pages/daily/create_habit_page.dart';
+import 'package:ayo/pages/daily/daily_home_page.dart';
+import 'package:ayo/pages/daily/edit_habit_page.dart';
+import 'package:ayo/services/app_tour_controller.dart';
+import 'package:ayo/services/habit_service.dart';
+import 'package:ayo/pages/daily/starter_habits_page.dart';
+import 'zz_timer_salinan.dart';
+import 'package:ayo/pages/app-block/block_page.dart';
+import 'package:ayo/pages/app-block/widgets/blocker_mode_picker_dialog.dart';
+import 'package:ayo/pages/calendar/streak_calendar_page.dart';
+import 'package:ayo/pages/campaign/campaign_page.dart';
+import 'package:ayo/pages/campaign/reward_reveal_page.dart';
+import 'package:ayo/pages/tutorial/character_video_page.dart';
+import 'package:ayo/pages/daily/permission_page.dart';
+import 'package:ayo/pages/settings/settings_page.dart';
+import 'package:ayo/pages/daily/widgets/permission_card.dart';
+import 'package:ayo/config/campaign_data.dart';
+import 'package:ayo/services/campaign_engine_service.dart';
+import 'package:ayo/services/day_log_service.dart';
+import 'package:ayo/services/reward_sound.dart';
+import 'package:ayo/services/timer_completion_sound.dart';
+import 'package:ayo/config/notification_texts.dart';
+import 'package:ayo/services/schedule_logic.dart';
+import 'package:ayo/widgets/app_help_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final dasar = '${Platform.environment['REKAM_KE']}/';
+var tolak = <String>{};
+var notif = 1;
+final out = '${dasar}diam/';
+var terpakai = 0;
+
+class Bisu implements TimerCompletionAudioBackend {
+  @override
+  Future<void> configureAlarm() async {}
+  @override
+  Future<void> play(String path) async {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> dispose() async {}
+}
+final fonts = '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/';
+
+void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
+  final key = GlobalKey();
+
+  setUpAll(() async {
+    RewardSound.debugDisabled = true;
+    Hive.init((await Directory.systemTemp.createTemp('gambar_')).path);
+    if (!Hive.isAdapterRegistered(0)) Hive.registerAdapter(HabitModelAdapter());
+    await Hive.openBox('settings', bytes: Uint8List(0));
+    await Hive.openBox<HabitModel>('habits', bytes: Uint8List(0));
+    Future<ByteData> font(String n) async =>
+        ByteData.sublistView(File('$fonts$n').readAsBytesSync());
+    for (final nama in ['Roboto', 'FlutterTest', 'Ahem']) {
+      final roboto = FontLoader(nama);
+      for (final w in ['light', 'regular', 'medium', 'bold', 'black']) {
+        roboto.addFont(font('roboto-$w.ttf'));
+      }
+      await roboto.load();
+    }
+    await (FontLoader('Emoji')..addFont(Future.value(ByteData.sublistView(File('C:/Windows/Fonts/seguiemj.ttf').readAsBytesSync())))).load();
+    await (FontLoader('MaterialIcons')..addFont(font('materialicons-regular.otf'))).load();
+    final m = binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(const MethodChannel('com.alfadev.truehabit/alarm_control'),
+        (c) async => c.method == 'getRingingAlarmIds' ? <int>[] : null);
+    m.setMockMethodCallHandler(
+        const MethodChannel('flutter.baseflow.com/permissions/methods'), (_) async => notif);
+    m.setMockMethodCallHandler(
+        const MethodChannel('com.alfadev.truehabit/app_blocker'),
+        (c) async => switch (c.method) {
+              'getLaunchableApps' => [
+                  for (final (i, n) in const [(1, 'Video Pendek'), (2, 'Media Sosial'), (3, 'Film'), (4, 'Game Santai'), (5, 'Musik'), (6, 'Belanja')]) {'packageName': 'com.contoh.a$i', 'name': n},
+                ],
+              'getAndroidSdk' => 34,
+              'getDeviceBrand' => 'realme',
+              'lastForceStopTime' => 0,
+              'isBackgroundRestricted' || 'isRestrictedSettingsBlocked' || 'isAggressiveOem' => false,
+              'getCharacterVideoConfig' => jsonEncode({'random': true, 'fixed': 1, 'enabled': [1, 4, 5, 6, 7, 8], 'selected': [1, 4, 5, 6, 7, 8], 'available': [1, 2, 3, 4, 5, 6, 7, 8], 'forceVolume': true, 'volumePercent': 70}),
+              'getAppLabels' => {'com.contoh.a1': 'Video Pendek', 'com.contoh.a2': 'Media Sosial'},
+              'getAppIcon' || 'getLastExitInfo' => null,
+              'getBlockerUsageToday' => {'dateKey': ScheduleLogic.dateKey(DateTime.now()), 'usedMs': terpakai * 60000},
+              _ => !tolak.contains(c.method),
+            });
+    SharedPreferences.setMockInitialValues({});
+    for (final (n, r) in const <(String, Object?)>[('setAlarm', null), ('stopAlarm', null), ('isRinging', false)]) {
+      m.setMockDecodedMessageHandler<Object?>(
+          BasicMessageChannel<Object?>('dev.flutter.pigeon.alarm.AlarmApi.$n', AlarmApi.pigeonChannelCodec),
+          (_) async => <Object?>[r]);
+    }
+    await Alarm.init();
+  });
+
+  final theme = ThemeData(
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: const Color(0xFFF7F7F7),
+    primaryColor: const Color(0xFFFFA726),
+    cardColor: Colors.white,
+    colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFFA726), brightness: Brightness.light),
+    useMaterial3: true,
+  );
+  final gelap = ThemeData(
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: const Color(0xFF1E1E2C),
+    primaryColor: const Color(0xFFFFA726),
+    cardColor: const Color(0xFF2C2C3E),
+    colorScheme: const ColorScheme.dark(
+        primary: Color(0xFFFFA726), secondary: Colors.orangeAccent, surface: Color(0xFF2C2C3E)),
+    useMaterial3: true,
+  );
+
+  Future<void> wait(WidgetTester t, int ms) async {
+    for (var i = 0; i < ms; i += 50) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  Future<HabitModel> add(String title, {int minutes = 0, String time = '21:00'}) async {
+    final h = HabitModel(title: title, note: '', time: time, priority: 1, durationMinutes: minutes, selectedDays: const []);
+    await HabitService.habits.add(h);
+    return h;
+  }
+
+  Future<void> buka(WidgetTester t, Widget Function() page, {bool dark = false, bool push = true}) async {
+    debugDisableShadows = false;
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    t.view.padding = const FakeViewPadding(top: 96);
+    t.view.viewPadding = const FakeViewPadding(top: 96);
+    await t.pumpWidget(RepaintBoundary(
+      key: key,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: dark ? gelap : theme,
+        home: push
+            ? Builder(builder: (c) => TextButton(
+                onPressed: () => Navigator.of(c).push(MaterialPageRoute<void>(builder: (_) => page())),
+                child: const Text('BUKA')))
+            : page(),
+      ),
+    ));
+    if (push) await t.tap(find.text('BUKA'));
+    await wait(t, 1500);
+  }
+
+  Future<void> simpan(WidgetTester t, String nama) => t.runAsync(() async {
+        final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 3);
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        File('$out$nama.png').writeAsBytesSync(png!.buffer.asUint8List());
+      });
+
+  Future<void> ke(WidgetTester t, Finder f, {double alignment = 0.5}) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await t.pump();
+    await Scrollable.ensureVisible(t.element(f), alignment: alignment);
+    await wait(t, 200);
+  }
+
+  Future<void> tutup(WidgetTester t) async {
+    debugDisableShadows = true;
+    PlatformTimers.stopAll();
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(minutes: 2));
+    t.view.reset();
+    AppTourController.instance.resetForTesting();
+    await Hive.box('settings').clear();
+    await Hive.box<HabitModel>('habits').clear();
+  }
+
+  final tab = find.byKey(const ValueKey('duration_mode_untimed'));
+
+  Future<HabitModel> tugas(String judul, String jam, int menit, {int prioritas = 1, bool pomo = false}) async {
+    final h = HabitModel(title: judul, note: '', time: jam, priority: prioritas, durationMinutes: menit, selectedDays: const [], isPomodoro: pomo);
+    await HabitService.habits.add(h);
+    return h;
+  }
+  Future<List<HabitModel>> empat() async => [
+        await tugas('Baca Buku', '07:00', 10),
+        await tugas('Merapikan Kamar', '16:00', 15),
+        await tugas('Membuat Konten Video', '19:30', 180, prioritas: 2, pomo: true),
+        await tugas('Lari Pagi 10 Putaran', '05:30', 20, prioritas: 0),
+      ];
+  Future<void> beruntun(int n) async {
+    final now = DateTime.now();
+    final hari = [for (var i = 0; i < n; i++) DateTime(now.year, now.month, now.day - i)];
+    await Hive.box('settings').put(CampaignEngineService.completedDatesKey, [for (final d in hari) ScheduleLogic.dateKey(d)]);
+  }
+  Future<void> gambar(WidgetTester t) async {
+    await t.runAsync(() async {
+      for (final e in find.byType(Image).evaluate().toList()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await wait(t, 200);
+  }
+  setUp(() async {
+    await Hive.box('settings').clear();
+    await Hive.box<HabitModel>('habits').clear();
+    await Hive.box('settings').put('hint_help_used', true);
+    await Hive.box('settings').put('pro_paid_play_active', true);
+  });
+
+  /// Merekam [n] bingkai 60 fps langsung ke mp4. [tiap] dijalankan sebelum bingkai ke-i.
+  Future<void> rekam(WidgetTester t, String nama, int n, {Future<void> Function(int i)? tiap, Duration Function(int i)? langkah}) async {
+    late Process p;
+    await t.runAsync(() async {
+      p = await Process.start('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '900x2000', '-r', '60', '-i', '-',
+        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '9', '-g', '15',
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '${dasar}klip/$nama.mp4']);
+      p.stderr.listen((b) => stdout.write(String.fromCharCodes(b)));
+    });
+    for (var i = 0; i < n; i++) {
+      await tiap?.call(i);
+      await t.pump(langkah?.call(i) ?? const Duration(microseconds: 16667));
+      await t.runAsync(() async {
+        final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2.5);
+        final b = await img.toByteData(format: ui.ImageByteFormat.rawRgba);
+        img.dispose();
+        p.stdin.add(b!.buffer.asUint8List());
+        await p.stdin.flush();
+      });
+    }
+    await t.runAsync(() async {
+      await p.stdin.close();
+      await p.exitCode;
+    });
+  }
+  Map<String, List<double>> kotak(WidgetTester t, Map<String, Finder> f) => {
+        for (final e in f.entries)
+          e.key: () {
+            final r = t.getRect(e.value);
+            return [r.left, r.top, r.width, r.height];
+          }(),
+      };
+  final timerTiruan = DailyTimerDependencies(
+    isTimerAlarmRinging: (_) async => false,
+    setTimerAlarm: (_, __) async {},
+    cancelTimerAlarm: (_) async {},
+    completeFinishedTimers: () async {},
+    pushBlockerSnapshot: () async {},
+    isForeground: () => true,
+  );
+  Widget timerPage(HabitModel h) => DailyTimerPage(habit: h, dependencies: timerTiruan, completionSound: TimerCompletionSound(backend: Bisu(), resolvePath: () => ''));
+
+  void simpanKotak(WidgetTester t, String nama, Map<String, Finder> f) =>
+      File('${dasar}diam/$nama.json').writeAsStringSync(jsonEncode(kotak(t, {for (final e in f.entries) if (e.value.evaluate().isNotEmpty) e.key: e.value.first})));
+  Future<void> segar(WidgetTester t) async {
+    for (final s in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+      t.binding.handleAppLifecycleStateChanged(s);
+    }
+    await t.pump();
+  }
+
+  testWidgets('izin', (t) async {
+    notif = 0;
+    tolak = {'checkAccessibilityPermission', 'checkUsageAccessPermission', 'checkOverlayPermission', 'checkBatteryOptimization', 'checkBackgroundRestricted'};
+    await buka(t, () => const PermissionPage());
+    await simpan(t, 'izin0');
+    simpanKotak(t, 'izin0', {for (final (i, _) in find.byType(PermissionCard).evaluate().indexed) 'k$i': find.byType(PermissionCard).at(i)});
+    final urut = {34: () => notif = 1, 62: () => tolak.remove('checkAccessibilityPermission'), 90: () => tolak.remove('checkUsageAccessPermission'), 118: () => tolak.remove('checkOverlayPermission'), 146: () { tolak.remove('checkBatteryOptimization'); tolak.remove('checkBackgroundRestricted'); }};
+    await rekam(t, 'izin', 200, tiap: (i) async {
+      final f = urut[i];
+      if (f != null) {
+        f();
+        await segar(t);
+      }
+    });
+    await simpan(t, 'izin1');
+    notif = 1;
+    tolak = {};
+    await tutup(t);
+  });
+  testWidgets('pengaturan', (t) async {
+    await buka(t, () => const SettingsPage());
+    await gambar(t);
+    await simpan(t, 'pengaturan');
+    simpanKotak(t, 'pengaturan', {'izin': find.text('Perizinan Aplikasi')});
+    await tutup(t);
+  });
+  testWidgets('beranda awas', (t) async {
+    tolak = {'checkAccessibilityPermission'};
+    await empat();
+    await buka(t, () => const DailyHomePage(), push: false);
+    await simpan(t, 'awas');
+    simpanKotak(t, 'awas', {'ikon': find.byIcon(Icons.warning_rounded)});
+    tolak = {};
+    await tutup(t);
+  });
+  testWidgets('beranda', (t) async {
+    final l = await empat();
+    await buka(t, () => const DailyHomePage(), push: false);
+    await simpan(t, 'beranda');
+    simpanKotak(t, 'beranda', {'blokir': find.text('BLOKIR'), 'baru': find.text('Tugas Baru'), 'tanya': find.byKey(const ValueKey('daily_help_tour_btn')), 'reset': find.textContaining('Reset'), 'kalender': find.byKey(const ValueKey('home_streak_button')), for (final h in l) h.title: find.byKey(ValueKey(h.key))});
+    await t.tap(find.byKey(const ValueKey('daily_help_tour_btn')));
+    await wait(t, 700);
+    await gambar(t);
+    await simpan(t, 'bantuan');
+    simpanKotak(t, 'bantuan', {'tour': find.byKey(const ValueKey('help_dialog_tour_btn')), 'awal': find.byKey(const ValueKey('help_dialog_starter_btn')), 'video': find.byKey(const ValueKey('help_dialog_video_btn'))});
+    await tutup(t);
+  });
+  testWidgets('tanya timer', (t) async {
+    final l = await empat();
+    await buka(t, () => const DailyHomePage(), push: false);
+    final kartu = t.getRect(find.byKey(ValueKey(l[2].key)));
+    await t.tapAt(Offset(kartu.left + 36, kartu.top + 34));
+    await wait(t, 700);
+    await simpan(t, 'tanya_timer');
+    simpanKotak(t, 'tanya_timer', {'mulai': find.byKey(const ValueKey('timer_prompt_start_button')), 'dialog': find.byType(Dialog)});
+    await tutup(t);
+  });
+  testWidgets('beranda fokus', (t) async {
+    final l = await empat();
+    l[2].timerEndTime = DateTime.now().add(const Duration(minutes: 24, seconds: 57));
+    await l[2].save();
+    await buka(t, () => const DailyHomePage(), push: false);
+    await simpan(t, 'fokus');
+    simpanKotak(t, 'fokus', {for (final h in l) h.title: find.byKey(ValueKey(h.key))});
+    await tutup(t);
+  });
+
+  testWidgets('tanya timer', (t) async {
+    final l = await empat();
+    await buka(t, () => const DailyHomePage(), push: false);
+    final kartu = t.getRect(find.byKey(ValueKey(l[2].key)));
+    await t.tapAt(Offset(kartu.left + 36, kartu.top + 34));
+    await wait(t, 700);
+    await simpan(t, 'tanya_timer');
+    simpanKotak(t, 'tanya_timer', {'mulai': find.byKey(const ValueKey('timer_prompt_start_button')), 'dialog': find.byType(Dialog)});
+    await tutup(t);
+  });
+}

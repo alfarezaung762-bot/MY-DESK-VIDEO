@@ -7,7 +7,7 @@ Ringkasan aturan yang dipakai prototipe; detail ada di dokumen perencanaan.
 - Default **9:16** (Shorts/TikTok/Reels); **16:9** tersedia sebagai opsi.
 - Target produksi **1080p60**. Untuk 3D berat boleh turun ke **1080p30** setelah diukur.
 - Smoke test selalu **720p30**, 5 detik, agar cepat dan dapat dibandingkan.
-- **Tidak ada watermark** dalam bentuk apa pun.
+- **Tidak ada watermark dari alat render.** Watermark kanal `@ztxalfa` justru wajib di video konten; aturannya di `.agents/skills/buat-video/gaya/watermark.md`.
 
 ## Engine
 

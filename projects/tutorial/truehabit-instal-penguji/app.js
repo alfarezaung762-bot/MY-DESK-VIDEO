@@ -1,5 +1,5 @@
 /* TrueHabit — Panduan Instal untuk Penguji (kamera 2D + sorotan, HyperFrames/GSAP) */
-const DURATION = 82.5;
+const DURATION = 87.9;
 const K = 460 / 720;            // skala screenshot 720x1600 -> layar ponsel 460x1022
 const SX = 130, SY = 80;        // posisi layar ponsel di dalam panggung
 const VX = 360, VY = 591;       // titik fokus kamera di kanvas 720x1280
@@ -31,7 +31,7 @@ const SCENES = [
   { img: "s05_join", t0: 18.9, t1: 24.5,
     spots: [
       { t0: 19.1, t1: 21.4, box: [176, 626, 544, 106], r: 22, label: "Biarkan: Setiap email", pos: "top" },
-      { t0: 21.5, t1: 24.3, box: [326, 904, 366, 92], r: 28, label: "Gabung ke grup", pos: "top" },
+      { t0: 21.5, t1: 24.3, box: [436, 904, 250, 92], r: 28, label: "Gabung ke grup", pos: "top" },
     ],
     taps: [{ t: 22.9, x: 560, y: 950 }] },
   { img: "s02_group", t0: 24.2, t1: 28.2,
@@ -39,7 +39,7 @@ const SCENES = [
     taps: [{ t: 27.4, x: 300, y: 640 }] },
   { img: "s06_post", t0: 28.0, t1: 33.4,
     spots: [
-      { t0: 28.3, t1: 30.4, box: [56, 418, 648, 186], r: 24, label: "Dari ZTX Alfa", pos: "top" },
+      { t0: 28.3, t1: 30.4, box: [14, 414, 702, 212], r: 24, label: "Dari ZTX Alfa", pos: "top" },
       { t0: 30.5, t1: 33.2, box: [60, 1006, 648, 70], r: 20, label: "Tautan pendaftaran penguji", pos: "top" },
     ],
     taps: [{ t: 32.3, x: 300, y: 1040 }] },
@@ -62,7 +62,7 @@ const SCENES = [
     spots: [
       { t0: 56.7, t1: 59.3, box: [18, 746, 684, 330], r: 34, label: "TrueHabit di Play Store", pos: "top" },
       { t0: 59.5, t1: 61.2, box: [22, 1116, 676, 92], r: 46, label: "Ketuk Instal", pos: "top" },
-      { t0: 61.4, t1: 64.9, box: [596, 46, 88, 88], r: 44, label: "Cek akun Play Store", pos: "bottom" },
+      { t0: 61.4, t1: 64.9, box: [596, 75, 88, 88], r: 44, label: "Cek akun Play Store", pos: "bottom" },
     ],
     taps: [{ t: 60.45, x: 360, y: 1163 }] },
   { img: "h_home", t0: 65.0, t1: 70.7,
@@ -225,7 +225,7 @@ CAPTIONS.forEach(([a, b, html], i) => {
   const c = el("div", "caption", html);
   capBox.appendChild(c);
   tl.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power4.out" }, a);
-  if (i < CAPTIONS.length - 1) tl.to(c, { autoAlpha: 0, duration: 0.2, ease: "power1.in" }, b);
+  tl.to(c, { autoAlpha: 0, duration: 0.2, ease: "power1.in" }, b);
 });
 
 /* ------------------------------------------------------------ KAMERA */
@@ -271,6 +271,19 @@ tl.fromTo("#outro .o-big", { y: 24 }, { y: 0, duration: 0.5, immediateRender: fa
 tl.fromTo("#outro .o-mid", { y: 18 }, { y: 0, duration: 0.5, immediateRender: false }, 80.75);
 tl.fromTo("#outro .o-tag", { y: 14 }, { y: 0, duration: 0.5, immediateRender: false }, 80.95);
 
+/* ------------------------------------------------------------ QR 5 DETIK */
+const QR_AT = 82.5;
+const COUNT_AT = QR_AT + 0.4; // QR sudah tampil penuh; 5 detik kemudian video selesai
+tl.set("#qr", { autoAlpha: 1 }, QR_AT); // latarnya sama dengan penutup, jadi hanya isinya yang berganti
+tl.fromTo("#qr > div", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "none", immediateRender: false }, QR_AT);
+tl.fromTo("#qr .q-card", { scale: 0.9 }, { scale: 1, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, QR_AT);
+tl.fromTo("#q-arc", { strokeDashoffset: 0 }, { strokeDashoffset: 263.9, duration: 5, ease: "none", immediateRender: false }, COUNT_AT);
+document.querySelectorAll("#qr .q-count b").forEach((num, i) => {
+  gsap.set(num, { autoAlpha: i ? 0 : 1 });
+  if (i) tl.set(num, { autoAlpha: 1 }, COUNT_AT + i);
+  if (i < 4) tl.set(num, { autoAlpha: 0 }, COUNT_AT + i + 1);
+});
+
 /* ------------------------------------------------------------ PROGRES + JAM */
 tl.fromTo(".progress-fill", { scaleX: 0 }, { scaleX: 1, duration: DURATION - 0.1, ease: "none" }, 0.05);
 
@@ -280,6 +293,7 @@ tl.set({}, {}, DURATION);
 gsap.set("#outro .o-thanks", { autoAlpha: 0 });
 gsap.set("#outro", { autoAlpha: 0 });
 gsap.set("#nf", { autoAlpha: 0 });
+gsap.set("#qr", { autoAlpha: 0 });
 
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;

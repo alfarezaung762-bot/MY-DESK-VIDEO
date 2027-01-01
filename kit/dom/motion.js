@@ -112,5 +112,45 @@ function swap(parent, items, cls, css) {
     });
   }
 
-  return { E, rnd, IC, tile, pop, beat, H, phone, layerImg, tapAt, confetti, swap, captions };
+  /** Seperti captions, tetapi tiap kata menyala saat diucapkan (waktunya dibagi menurut panjang kata). */
+  function captionsNyala(box, list) {
+    list.forEach(([a, b, html], i) => {
+      const c = E(box, "div", "caption nyala", html);
+      const kata = [];
+      const bungkus = (n) => {
+        for (const x of [...n.childNodes]) {
+          if (x.nodeType !== 3) {
+            bungkus(x);
+            continue;
+          }
+          const f = document.createDocumentFragment();
+          for (const bagian of x.textContent.split(/(\s+)/)) {
+            if (!bagian) continue;
+            if (/^\s+$/.test(bagian)) f.append(" ");
+            else {
+              const s = document.createElement("span");
+              s.textContent = bagian;
+              f.append(s);
+              kata.push(s);
+            }
+          }
+          x.replaceWith(f);
+        }
+      };
+      bungkus(c);
+      tl.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power4.out" }, a);
+      const bobot = kata.map((k) => k.textContent.replace(/[^\p{L}\p{N}]/gu, "").length + 1.6 + (/[,.?!\u2014]$/.test(k.textContent) ? 2.4 : 0));
+      const total = bobot.reduce((x, y) => x + y, 0);
+      let maju = 0;
+      kata.forEach((k, j) => {
+        const t = a + ((b - a - 0.08) * maju) / total;
+        maju += bobot[j];
+        tl.fromTo(k, { opacity: 0.34 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, t);
+        if (k.closest("b")) tl.fromTo(k, { y: 0 }, { y: -3, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+      });
+      if (i < list.length - 1) tl.to(c, { autoAlpha: 0, duration: 0.18, ease: "power1.in" }, Math.min(b + 0.12, list[i + 1][0] - 0.16));
+    });
+  }
+
+  return { E, rnd, IC, tile, pop, beat, H, phone, layerImg, tapAt, confetti, swap, captions, captionsNyala };
 }

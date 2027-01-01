@@ -87,6 +87,7 @@ html, body {
   box-shadow: 0 5px 0 rgba(226, 175, 108, 0.22), 0 14px 28px rgba(180, 115, 35, 0.14);
 }
 .caption b { color: #d96b00; font-weight: 900; }
+.caption.nyala span { display: inline-block; }
 
 .progress-track {
   position: absolute; left: 52px; right: 52px; bottom: 24px; height: 10px; border-radius: 999px;

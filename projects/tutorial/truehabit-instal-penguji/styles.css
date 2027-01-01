@@ -449,3 +449,55 @@ html, body {
   letter-spacing: 0.5px;
   color: #6e5d52;
 }
+
+/* ---------- QR 5 detik terakhir ---------- */
+#qr {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  text-align: center;
+}
+#qr .q-title {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 108px;
+  font: 700 46px/1.15 var(--font-head);
+  color: var(--ink);
+}
+#qr .q-title span { color: #f57c00; }
+#qr .q-card {
+  position: absolute;
+  left: 50%;
+  top: 250px;
+  width: 540px;
+  height: 540px;
+  margin-left: -270px;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 44px;
+  border: 5px solid #ffa726;
+  background: #fff;
+  box-shadow: 0 26px 48px rgba(200, 110, 10, 0.26);
+}
+#qr .q-card img { display: block; width: 100%; height: 100%; }
+#qr .q-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 838px;
+  font: 700 42px/1.1 var(--font-head);
+  color: var(--ink);
+}
+#qr .q-link {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 900px;
+  font: 800 25px var(--font-body);
+  color: #b85a00;
+}
+#qr .q-count { position: absolute; left: 50%; top: 1000px; width: 100px; height: 100px; margin-left: -50px; }
+#qr .q-count svg { position: absolute; inset: 0; }
+#qr .q-count b { position: absolute; inset: 0; font: 700 46px/100px var(--font-head); color: #f57c00; }

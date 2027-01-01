@@ -3,170 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=720, height=1280, initial-scale=1" />
-  <title>Tutorial TrueHabit — 3D WebGL</title>
+  <title>TrueHabit — Tutorial Fitur</title>
+  <link rel="stylesheet" href="kit/dom/base.css" />
+  <link rel="stylesheet" href="kit/dom/phone3d.css" />
+  <link rel="stylesheet" href="kit/dom/truehabit.css" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three.module.min.js" } }
-  </script>
 </head>
 <body>
   <div
     id="root"
     data-composition-id="main"
     data-start="0"
-    data-duration="97.50"
+    data-duration="97.5"
     data-fps="60"
     data-width="720"
     data-height="1280"
   >
-    <!-- 3D WebGL scene (track 0) -->
-    <div id="scene" class="clip" data-start="0" data-duration="97.50" data-track-index="0">
-      <canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas>
-      <div class="scrim scrim-top"></div>
-      <div class="scrim scrim-bottom"></div>
-      <div class="vignette"></div>
-      <div class="grain-overlay"></div>
-    </div>
-
-    <!-- HTML overlay: 12 beats (track 1) -->
-    <div id="b1" class="clip beat b1" data-start="0" data-duration="8.46" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>01</b> / 12</span></div>
-      <div class="kicker amber">Selamat Datang</div>
-      <h1 class="headline lg">Selamat datang di <span class="hl-amber">TrueHabit.</span></h1>
-      <div class="opening-brand">
-        <div class="ob-title">True<span>Habit</span></div>
-        <div class="ob-tagline">Small Things Make a Big Change</div>
-      </div>
-      <div class="subtitle">Selamat datang di <span class="a">TrueHabit.</span> Di video singkat ini, kamu bakal lihat cara <span class="a">kunci distraksi</span> biar tugas harianmu beneran tuntas.</div>
-    </div>
-
-    <div id="b2" class="clip beat b2" data-start="8.46" data-duration="8.27" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>02</b> / 12</span></div>
-      <div class="kicker">Langkah 1 &bull; Perizinan</div>
-      <h1 class="headline">Pastikan semua <span class="hl-green">izin sudah aktif.</span></h1>
-      <div class="subtitle">Pertama, pastikan <span class="g">semua izin aplikasi sudah aktif.</span> Buka lewat Pengaturan, atau langsung ketuk <span class="r">ikon peringatan merah</span> di atas.</div>
-    </div>
-
-    <div id="b3" class="clip beat b3" data-start="16.73" data-duration="10.25" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>03</b> / 12</span></div>
-      <div class="kicker amber">Langkah 2 &bull; Buat Tugas</div>
-      <h1 class="headline">Buat tugas &amp; pilih <span class="hl-teal">Normal / Pomodoro.</span></h1>
-      <div class="subtitle">Kedua, ketuk <span class="a">Tugas Baru.</span> Isi nama, jam, hari, lalu pilih Normal atau <span class="t">Pomodoro 25 menit fokus dan 5 menit istirahat.</span></div>
-    </div>
-
-    <div id="b4" class="clip beat b4" data-start="26.98" data-duration="7.73" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>04</b> / 12</span></div>
-      <div class="kicker amber">Kenali Habitmu</div>
-      <h1 class="headline">Pantau progres &amp; <span class="hl-amber">kartu tugasmu.</span></h1>
-      <div class="subtitle">Di <span class="a">Habitmu,</span> kartu status menampilkan <span class="a">progres harian</span> dan hitung mundur reset tengah malam, lengkap dengan kartu daftar tugasmu.</div>
-    </div>
-
-    <div id="b5" class="clip beat b5" data-start="34.71" data-duration="10.92" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>05</b> / 12</span></div>
-      <div class="kicker">Langkah 3 &bull; Pemblokir</div>
-      <h1 class="headline">Atur mode di tombol <span class="hl-amber">BLOKIR.</span></h1>
-      <div class="subtitle">Ketiga, ketuk <span class="a">Blokir.</span> Pilih <span class="r">Blokir Langsung</span> untuk mengunci aplikasi sebelum tugas selesai, atau <span class="a">Batas Pemakaian</span> sebelum terkunci.</div>
-    </div>
-
-    <div id="b6" class="clip beat b6" data-start="45.63" data-duration="5.08" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>06</b> / 12</span></div>
-      <div class="kicker">Langkah 3 &bull; Target</div>
-      <h1 class="headline">Kunci aplikasi <span class="hl-coral">pengganggu waktumu.</span></h1>
-      <div class="subtitle">Centang <span class="r">aplikasi pengganggu,</span> lalu tentukan tugas mana yang menjadi <span class="a">kunci pembukanya.</span></div>
-    </div>
-
-    <div id="b7" class="clip beat b7" data-start="50.71" data-duration="6.23" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>07</b> / 12</span></div>
-      <div class="kicker amber">Fitur &bull; Layar Pengingat</div>
-      <h1 class="headline">Layar pengingat + <span class="hl-amber">karakter video.</span></h1>
-      <div class="subtitle">Kalau tergoda membukanya, <span class="a">layar pengingat</span> langsung muncul bersama <span class="a">karakter video</span> yang bisa kamu kustom.</div>
-    </div>
-
-    <div id="b8" class="clip beat b8" data-start="56.94" data-duration="8.10" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>08</b> / 12</span></div>
-      <div class="kicker amber">Alarm Layar Penuh</div>
-      <h1 class="headline">Alarm muncul penuh <span class="hl-amber">walau layar mati.</span></h1>
-      <div class="subtitle">Saat jam tugas tiba, <span class="a">alarm layar penuh</span> otomatis muncul meski layar mati. Ketuk <span class="a">Kerjakan Sekarang</span> untuk langsung mulai.</div>
-    </div>
-
-    <div id="b9" class="clip beat b9" data-start="65.04" data-duration="8.95" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>09</b> / 12</span></div>
-      <div class="kicker amber">Langkah 4 &bull; Mulai Timer</div>
-      <h1 class="headline">Selesaikan via timer, <span class="hl-amber">kartu aktif di atas.</span></h1>
-      <div class="subtitle">Keempat, tugas tidak bisa dicentang manual. Ketuk kartunya untuk <span class="a">mulai timer.</span> Kartu aktif <span class="a">otomatis disorot</span> dan naik ke paling atas.</div>
-    </div>
-
-    <div id="b10" class="clip beat b10" data-start="73.99" data-duration="9.42" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>10</b> / 12</span></div>
-      <div class="kicker teal">Pomodoro &amp; Hasil</div>
-      <h1 class="headline">Alarm tiap sesi, <span class="hl-green">tuntas langsung buka.</span></h1>
-      <div class="subtitle">Di <span class="t">Pomodoro,</span> alarm layar penuh menunggu kamu menekan mulai. Saat tuntas, <span class="g">tugas otomatis tercentang</span> dan blokir terbuka.</div>
-    </div>
-
-    <div id="b11" class="clip beat b11" data-start="83.41" data-duration="6.55" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>11</b> / 12</span></div>
-      <div class="kicker amber">Bonus &bull; Campaign</div>
-      <h1 class="headline">Konsisten 30 hari, <span class="hl-amber">Pro Access gratis.</span></h1>
-      <div class="pro-callout">
-        <div class="pc-pill">30 HARI BERTURUT</div>
-        <div class="pc-title">PRO ACCESS</div>
-        <div class="pc-free">100% GRATIS!</div>
-      </div>
-      <div class="subtitle">Jaga konsistensimu di <span class="a">Campaign.</span> Raih <span class="a">30 hari beruntun</span> untuk membuka akses Pro secara gratis.</div>
-    </div>
-
-    <div id="b12" class="clip beat b12" data-start="89.96" data-duration="7.54" data-track-index="1">
-      <div class="hud"><span class="hud-tag"><i></i>Panduan TrueHabit</span><span class="hud-count"><b>12</b> / 12</span></div>
-      <div class="kicker teal">Mulai Sekarang</div>
-      <h1 class="headline lg">Siap fokus tanpa <span class="hl-amber">distraksi hari ini?</span></h1>
-      <div class="opening-brand closing-brand">
-        <div class="ob-title">True<span>Habit</span></div>
-        <div class="ob-tagline">Small Things Make a Big Change</div>
-      </div>
-      <div class="subtitle">Masih bingung? Ketuk <span class="t">tombol tanda tanya</span> untuk panduan interaktif. Mulai hari produktifmu bersama <span class="a">TrueHabit.</span></div>
-    </div>
-
-    <!-- Progress bar (track 2) -->
-    <div id="progress" class="clip" data-start="0" data-duration="97.50" data-track-index="2">
+    <div id="main" class="clip" data-start="0" data-duration="97.5" data-track-index="0">
+      <div id="bgcream"></div>
+      <div id="hias"></div>
+      <div id="bgdark1" class="bgdark"></div>
+      <div id="bgdark2" class="bgdark bgungu"></div>
+      <div id="world"></div>
+      <div id="flash"></div>
+      <div id="captions"></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
+      <!-- Dideklarasikan di sini supaya dikenali mesin render; app.js memindahkannya ke dalam layar HP. -->
+      <div id="klip">
+      <!-- klip -->
+      <video id="v-izin" src="assets/video/izin.mp4" muted playsinline data-track-index="2" data-start="9.00" data-duration="3.24"></video>
+      <video id="v-ketik" src="assets/video/ketik.mp4" muted playsinline data-track-index="2" data-start="19.14" data-duration="1.24"></video>
+      <video id="v-jam" src="assets/video/jam.mp4" muted playsinline data-track-index="2" data-start="20.70" data-duration="0.65"></video>
+      <video id="v-mode" src="assets/video/mode.mp4" muted playsinline data-track-index="2" data-start="22.30" data-duration="2.48"></video>
+      <video id="v-habitmu" src="assets/video/tercentang.mp4" muted playsinline data-track-index="2" data-start="28.35" data-duration="1.91"></video>
+      <video id="v-status" src="assets/video/status-kartu.mp4" muted playsinline data-track-index="2" data-start="28.35" data-duration="1.91"></video>
+      <video id="v-mode-batas" src="assets/video/mode_batas.mp4" muted playsinline data-track-index="2" data-start="42.20" data-duration="0.82"></video>
+      <video id="v-jatah" src="assets/video/batas-kartu.mp4" muted playsinline data-track-index="2" data-start="43.80" data-duration="1.22" data-playback-rate="1.75"></video>
+      <video id="v-pilih-app" src="assets/video/pilih_app.mp4" muted playsinline data-track-index="2" data-start="45.95" data-duration="1.57"></video>
+      <video id="v-ke-tugas" src="assets/video/ke_tugas.mp4" muted playsinline data-track-index="2" data-start="47.62" data-duration="0.82"></video>
+      <video id="v-pilih-tugas" src="assets/video/pilih_tugas.mp4" muted playsinline data-track-index="2" data-start="48.50" data-duration="1.59"></video>
+      <video id="v-ingat-6" src="assets/video/karakter-6.mp4" muted playsinline data-track-index="2" data-start="52.52" data-duration="3.50" data-media-start="0.30"></video>
+      <video id="v-ingat-5" src="assets/video/karakter-5.mp4" muted playsinline data-track-index="2" data-start="55.96" data-duration="1.15" data-media-start="0.20"></video>
+      <video id="v-pilih-8" src="assets/video/karakter-8.mp4" muted playsinline data-track-index="2" data-start="54.50" data-duration="2.55" data-media-start="5.40"></video>
+      <video id="v-pilih-6" src="assets/video/karakter-6.mp4" muted playsinline data-track-index="2" data-start="54.50" data-duration="2.55" data-media-start="2.40"></video>
+      <video id="v-pilih-5" src="assets/video/karakter-5.mp4" muted playsinline data-track-index="2" data-start="54.50" data-duration="2.60" data-media-start="0.40"></video>
+      <video id="v-pilih-7" src="assets/video/karakter-7.mp4" muted playsinline data-track-index="2" data-start="54.50" data-duration="2.55" data-media-start="1.20"></video>
+      <video id="v-pilih-1" src="assets/video/karakter-1.mp4" muted playsinline data-track-index="2" data-start="54.50" data-duration="2.55" data-media-start="0.80"></video>
+      <video id="v-alarm" src="assets/video/alarm.mp4" muted playsinline data-track-index="2" data-start="58.62" data-duration="5.40"></video>
+      <video id="v-pomo" src="assets/video/pomo_lari.mp4" muted playsinline data-track-index="2" data-start="74.05" data-duration="1.38"></video>
+      <video id="v-istirahat" src="assets/video/istirahat.mp4" muted playsinline data-track-index="2" data-start="75.60" data-duration="3.96"></video>
+      <video id="v-centang" src="assets/video/tercentang.mp4" muted playsinline data-track-index="2" data-start="79.70" data-duration="2.26"></video>
+      <video id="v-campaign" src="assets/video/campaign_gulir.mp4" muted playsinline data-track-index="2" data-start="84.15" data-duration="0.97"></video>
+      <video id="v-kalender" src="assets/video/kalender.mp4" muted playsinline data-track-index="2" data-start="86.00" data-duration="1.72" data-playback-rate="1.5"></video>
+      <video id="v-kalender-kartu" src="assets/video/kalender-kartu.mp4" muted playsinline data-track-index="2" data-start="86.00" data-duration="1.50" data-playback-rate="1.5"></video>
+      <video id="v-hadiah" src="assets/video/hadiah.mp4" muted playsinline data-track-index="2" data-start="87.72" data-duration="2.40" data-media-start="0.20"></video>
+      <!-- /klip -->
+      </div>
     </div>
 
-    <!-- Voiceover (track 3) -->
     <audio id="vo" src="assets/voiceover.mp3" data-track-index="3" data-start="0" data-duration="96.91" data-volume="1"></audio>
+    <audio id="bgm" src="assets/bgm.mp3" data-track-index="4" data-start="0" data-duration="97.5" data-volume="0.12" data-fade-in="1.2" data-fade-out="2.4"></audio>
 
-    <!-- Background music (track 4) -->
-    <audio id="bgm" src="assets/bgm.mp3" data-track-index="4" data-start="0" data-duration="97.50" data-volume="0.12" data-fade-in="1.2" data-fade-out="2.4"></audio>
-
-    <!-- Procedural UI SFX (tracks 5–8, synced 1:1 to live visible actions!) -->
-    <audio id="sfx-whoosh-b1" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="0.25" data-duration="0.45" data-volume="0.20"></audio>
-    <audio id="sfx-whoosh-b2" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="8.46" data-duration="0.45" data-volume="0.16"></audio>
-    <audio id="sfx-pop-b2-a" src="assets/sfx/pop.wav" data-track-index="6" data-start="9.60" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b2-b" src="assets/sfx/pop.wav" data-track-index="7" data-start="10.70" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-tap-b2-set" src="assets/sfx/tap.wav" data-track-index="5" data-start="12.81" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-tap-b2" src="assets/sfx/tap.wav" data-track-index="5" data-start="14.80" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-tap-b3" src="assets/sfx/tap.wav" data-track-index="5" data-start="17.95" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b3" src="assets/sfx/pop.wav" data-track-index="6" data-start="23.25" data-duration="0.20" data-volume="0.18"></audio>
-    <audio id="sfx-whoosh-b4" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="27.00" data-duration="0.45" data-volume="0.16"></audio>
-    <audio id="sfx-tap-b5" src="assets/sfx/tap.wav" data-track-index="5" data-start="35.90" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-lock-b5" src="assets/sfx/lock.wav" data-track-index="6" data-start="37.10" data-duration="0.28" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b6-a" src="assets/sfx/pop.wav" data-track-index="6" data-start="46.58" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b6-b" src="assets/sfx/pop.wav" data-track-index="7" data-start="46.98" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b6-c" src="assets/sfx/pop.wav" data-track-index="8" data-start="47.38" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-tap-b6-key" src="assets/sfx/tap.wav" data-track-index="5" data-start="48.78" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b6-lock" src="assets/sfx/pop.wav" data-track-index="6" data-start="49.88" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-whoosh-b7" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="50.80" data-duration="0.45" data-volume="0.18"></audio>
-    <audio id="sfx-alarm-b8" src="assets/sfx/alarm.wav" data-track-index="5" data-start="58.45" data-duration="1.35" data-volume="0.20"></audio>
-    <audio id="sfx-tap-b8" src="assets/sfx/tap.wav" data-track-index="6" data-start="62.54" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-tap-b9-rej" src="assets/sfx/tap.wav" data-track-index="5" data-start="65.90" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b9-start" src="assets/sfx/pop.wav" data-track-index="6" data-start="68.19" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-whoosh-b9" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="69.90" data-duration="0.45" data-volume="0.20"></audio>
-    <audio id="sfx-alarm-b10" src="assets/sfx/alarm.wav" data-track-index="5" data-start="74.40" data-duration="1.35" data-volume="0.16"></audio>
-    <audio id="sfx-tap-b10" src="assets/sfx/tap.wav" data-track-index="6" data-start="77.54" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-pop-b10-done" src="assets/sfx/pop.wav" data-track-index="6" data-start="80.80" data-duration="0.20" data-volume="0.22"></audio>
-    <audio id="sfx-unlock-b10" src="assets/sfx/unlock.wav" data-track-index="7" data-start="81.35" data-duration="0.42" data-volume="0.24"></audio>
-    <audio id="sfx-success-b11" src="assets/sfx/success.wav" data-track-index="5" data-start="87.30" data-duration="0.70" data-volume="0.24"></audio>
-    <audio id="sfx-tap-b12" src="assets/sfx/tap.wav" data-track-index="5" data-start="91.41" data-duration="0.14" data-volume="0.22"></audio>
-    <audio id="sfx-success-b12" src="assets/sfx/success.wav" data-track-index="6" data-start="94.55" data-duration="0.70" data-volume="0.22"></audio>
+    <!-- bunyi -->
+    <audio id="s-01-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="0.05" data-duration="0.45" data-volume="0.18"></audio>
+    <audio id="s-02-klakson" src="assets/sfx/klakson.wav" data-track-index="5" data-start="0.98" data-duration="0.34" data-volume="0.14"></audio>
+    <audio id="s-03-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="2.05" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-04-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="2.80" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-05-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="3.22" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-06-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="3.64" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-07-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="4.06" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-08-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="5.05" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-09-lock" src="assets/sfx/lock.wav" data-track-index="6" data-start="5.33" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-10-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="5.62" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-11-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="6.62" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-12-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="6.90" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-13-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="7.18" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-14-success" src="assets/sfx/success.wav" data-track-index="5" data-start="7.46" data-duration="0.70" data-volume="0.16"></audio>
+    <audio id="s-15-whoosh" src="assets/sfx/whoosh.wav" data-track-index="6" data-start="8.00" data-duration="0.45" data-volume="0.14"></audio>
+    <audio id="s-16-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="9.58" data-duration="0.20" data-volume="0.15"></audio>
+    <audio id="s-17-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="10.04" data-duration="0.20" data-volume="0.15"></audio>
+    <audio id="s-18-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="10.51" data-duration="0.20" data-volume="0.15"></audio>
+    <audio id="s-19-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="10.98" data-duration="0.20" data-volume="0.15"></audio>
+    <audio id="s-20-success" src="assets/sfx/success.wav" data-track-index="5" data-start="11.45" data-duration="0.70" data-volume="0.16"></audio>
+    <audio id="s-21-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="12.36" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-22-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="13.72" data-duration="0.14" data-volume="0.20"></audio>
+    <audio id="s-23-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="14.20" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-24-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="15.85" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-25-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="16.42" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-26-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="18.30" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-27-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="18.50" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-28-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="19.30" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-29-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="19.50" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-30-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="19.70" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-31-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="19.90" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-32-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="20.10" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-33-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="20.83" data-duration="0.20" data-volume="0.15"></audio>
+    <audio id="s-34-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="21.12" data-duration="0.20" data-volume="0.12"></audio>
+    <audio id="s-35-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="23.32" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-36-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="24.03" data-duration="0.14" data-volume="0.14"></audio>
+    <audio id="s-37-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="24.33" data-duration="0.14" data-volume="0.14"></audio>
+    <audio id="s-38-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="24.55" data-duration="0.20" data-volume="0.18"></audio>
+    <audio id="s-39-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="26.70" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-40-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="28.12" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-41-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="28.48" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-42-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="28.95" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-43-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="29.42" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-44-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="29.88" data-duration="0.20" data-volume="0.18"></audio>
+    <audio id="s-45-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="30.55" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-46-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="30.73" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-47-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="30.91" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-48-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="31.09" data-duration="0.14" data-volume="0.05"></audio>
+    <audio id="s-49-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="31.27" data-duration="0.14" data-volume="0.07"></audio>
+    <audio id="s-50-success" src="assets/sfx/success.wav" data-track-index="5" data-start="31.46" data-duration="0.70" data-volume="0.13"></audio>
+    <audio id="s-51-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="32.56" data-duration="0.20" data-volume="0.13"></audio>
+    <audio id="s-52-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="32.77" data-duration="0.20" data-volume="0.13"></audio>
+    <audio id="s-53-pop" src="assets/sfx/pop.wav" data-track-index="6" data-start="32.98" data-duration="0.20" data-volume="0.13"></audio>
+    <audio id="s-54-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="33.19" data-duration="0.20" data-volume="0.13"></audio>
+    <audio id="s-55-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="36.38" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-56-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="38.60" data-duration="0.14" data-volume="0.20"></audio>
+    <audio id="s-57-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="39.12" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-58-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="39.62" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-59-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="39.92" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-60-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="40.22" data-duration="0.28" data-volume="0.18"></audio>
+    <audio id="s-61-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="42.30" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-62-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="43.58" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-63-pop" src="assets/sfx/pop.wav" data-track-index="6" data-start="43.72" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-64-lock" src="assets/sfx/lock.wav" data-track-index="5" data-start="44.90" data-duration="0.28" data-volume="0.22"></audio>
+    <audio id="s-65-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="45.55" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-66-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="46.08" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-67-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="46.52" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-68-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="46.95" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-69-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="47.72" data-duration="0.14" data-volume="0.20"></audio>
+    <audio id="s-70-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="48.63" data-duration="0.14" data-volume="0.20"></audio>
+    <audio id="s-71-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="49.10" data-duration="0.14" data-volume="0.20"></audio>
+    <audio id="s-72-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="49.60" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-73-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="50.60" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-74-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="52.08" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-75-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="52.50" data-duration="0.45" data-volume="0.13"></audio>
+    <audio id="s-76-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="56.80" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-77-alarm" src="assets/sfx/alarm.wav" data-track-index="5" data-start="58.65" data-duration="1.35" data-volume="0.16"></audio>
+    <audio id="s-78-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="63.40" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-79-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="63.60" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-80-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="64.90" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-81-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="66.68" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-82-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="66.88" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-83-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="69.00" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-84-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="69.20" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-85-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="70.40" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-86-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="71.30" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-87-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="71.86" data-duration="0.20" data-volume="0.20"></audio>
+    <audio id="s-88-alarm" src="assets/sfx/alarm.wav" data-track-index="5" data-start="75.62" data-duration="1.35" data-volume="0.12"></audio>
+    <audio id="s-89-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="78.75" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-90-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="79.35" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-91-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="79.83" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-92-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="80.30" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-93-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="80.77" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-94-success" src="assets/sfx/success.wav" data-track-index="5" data-start="81.24" data-duration="0.70" data-volume="0.18"></audio>
+    <audio id="s-95-unlock" src="assets/sfx/unlock.wav" data-track-index="5" data-start="82.18" data-duration="0.42" data-volume="0.20"></audio>
+    <audio id="s-96-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="82.66" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-97-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="83.30" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-98-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="85.74" data-duration="0.45" data-volume="0.10"></audio>
+    <audio id="s-99-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="86.30" data-duration="0.14" data-volume="0.06"></audio>
+    <audio id="s-100-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="86.55" data-duration="0.14" data-volume="0.06"></audio>
+    <audio id="s-101-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="86.78" data-duration="0.14" data-volume="0.06"></audio>
+    <audio id="s-102-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="87.00" data-duration="0.14" data-volume="0.06"></audio>
+    <audio id="s-103-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="87.36" data-duration="0.20" data-volume="0.18"></audio>
+    <audio id="s-104-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="88.06" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-105-success" src="assets/sfx/success.wav" data-track-index="5" data-start="88.24" data-duration="0.70" data-volume="0.24"></audio>
+    <audio id="s-106-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="89.95" data-duration="0.45" data-volume="0.12"></audio>
+    <audio id="s-107-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="91.68" data-duration="0.14" data-volume="0.22"></audio>
+    <audio id="s-108-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="91.90" data-duration="0.20" data-volume="0.14"></audio>
+    <audio id="s-109-tap" src="assets/sfx/tap.wav" data-track-index="5" data-start="93.20" data-duration="0.14" data-volume="0.18"></audio>
+    <audio id="s-110-whoosh" src="assets/sfx/whoosh.wav" data-track-index="5" data-start="93.75" data-duration="0.45" data-volume="0.18"></audio>
+    <audio id="s-111-pop" src="assets/sfx/pop.wav" data-track-index="5" data-start="94.25" data-duration="0.20" data-volume="0.16"></audio>
+    <audio id="s-112-klakson" src="assets/sfx/klakson.wav" data-track-index="5" data-start="94.94" data-duration="0.34" data-volume="0.14"></audio>
+    <audio id="s-113-success" src="assets/sfx/success.wav" data-track-index="6" data-start="95.10" data-duration="0.70" data-volume="0.16"></audio>
+    <!-- /bunyi -->
   </div>
 
   <script src="vendor/gsap.min.js"></script>

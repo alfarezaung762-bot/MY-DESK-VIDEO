@@ -1,0 +1,384 @@
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1b22;
+  --font-head: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff9f0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#root {
+  position: relative;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+  background: #fff9f0;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+}
+
+/* ---------- Latar cerah edukatif ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 38%, rgba(255, 193, 90, 0.34) 0%, rgba(255, 193, 90, 0) 70%),
+    radial-gradient(60% 40% at 12% 92%, rgba(255, 224, 178, 0.55) 0%, rgba(255, 224, 178, 0) 70%),
+    linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+}
+
+/* ---------- Panggung (kamera menggerakkan elemen ini) ---------- */
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 1280px;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+.phone {
+  position: absolute;
+  left: 116px;
+  top: 66px;
+  width: 488px;
+  height: 1050px;
+  border-radius: 52px;
+  background: linear-gradient(145deg, #2d2f3b 0%, #15161d 100%);
+  box-shadow:
+    0 34px 64px rgba(130, 78, 14, 0.30),
+    0 8px 18px rgba(130, 78, 14, 0.16),
+    inset 0 0 0 2px #41434f;
+}
+#screen {
+  position: absolute;
+  left: 130px;
+  top: 80px;
+  width: 460px;
+  height: 1022px;
+  border-radius: 38px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene img.shot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 460px;
+  height: 1022px;
+  display: block;
+}
+
+/* ---------- Sorotan ---------- */
+.spot {
+  position: absolute;
+  border: 4px solid #ff8f00;
+  box-shadow: 0 0 0 1800px rgba(24, 19, 14, 0.40);
+  pointer-events: none;
+}
+.spot.green { border-color: #2e9e4f; }
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+}
+.spot .glow {
+  position: absolute;
+  inset: -9px;
+  border-radius: inherit;
+  border: 6px solid rgba(255, 143, 0, 0.55);
+  filter: blur(1.5px);
+}
+.spot.green .glow { border-color: rgba(46, 158, 79, 0.55); }
+.spot .lbl {
+  position: absolute;
+  padding: 5px 14px 6px;
+  border-radius: 999px;
+  background: #ff8f00;
+  color: #ffffff;
+  font: 700 15px var(--font-head);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
+}
+.spot.green .lbl { background: #2e9e4f; }
+
+/* ---------- Ketukan ---------- */
+.tap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tap .ring {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid #ff8f00;
+  background: rgba(255, 143, 0, 0.16);
+}
+.tap .dot {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #ff8f00;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Kicker langkah ---------- */
+#kickers { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.kicker {
+  position: absolute;
+  left: 36px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 600 18px var(--font-head);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 4px 0 #c96a00, 0 10px 18px rgba(245, 138, 7, 0.24);
+}
+
+/* ---------- Teks narasi ---------- */
+#captions { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.caption {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 48px;
+  padding: 12px 18px 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 167, 38, 0.30);
+  font: 800 26px/1.26 var(--font-body);
+  color: #2c2623;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 5px 0 rgba(226, 175, 108, 0.22), 0 14px 28px rgba(180, 115, 35, 0.14);
+}
+.caption b { color: #d96b00; font-weight: 900; white-space: nowrap; }
+
+/* ---------- Progres ---------- */
+.progress-track {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(210, 165, 110, 0.28);
+  box-shadow: inset 0 1px 3px rgba(140, 95, 45, 0.18);
+  overflow: hidden;
+  z-index: 10;
+}
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffa726, #f58a07 45%, #26a69a 80%, #66bb6a);
+  transform-origin: left center;
+}
+
+/* ---------- Intro ---------- */
+#intro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  text-align: center;
+}
+#intro .i-glow {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 183, 77, 0.45) 0%, rgba(255, 183, 77, 0) 68%);
+}
+#intro .i-logo {
+  position: absolute;
+  left: 50%;
+  top: 296px;
+  width: 250px;
+  height: 250px;
+  margin-left: -125px;
+  border-radius: 60px;
+  box-shadow: 0 30px 50px rgba(200, 110, 10, 0.34), 0 8px 0 #cc6c00;
+}
+#intro .i-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 612px;
+  font: 700 68px/1.06 var(--font-head);
+  color: var(--ink);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+}
+#intro .i-title span { color: var(--ink); }
+#intro .i-title b { color: #f57c00; font-weight: 700; }
+#intro .i-pill {
+  position: absolute;
+  left: 50%;
+  top: 816px;
+  transform: translateX(-50%);
+  padding: 11px 30px 12px;
+  border-radius: 999px;
+  font: 600 25px var(--font-head);
+  letter-spacing: 0.8px;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffb74d, #f58a07);
+  box-shadow: 0 5px 0 #c96a00, 0 12px 22px rgba(245, 138, 7, 0.26);
+}
+/* ---------- Penutup ---------- */
+#outro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff5e4 55%, #ffecd1 100%);
+  text-align: center;
+}
+#outro .o-logo2 {
+  position: absolute;
+  left: 50%;
+  top: 230px;
+  width: 250px;
+  height: 250px;
+  margin-left: -125px;
+  border-radius: 60px;
+  box-shadow: 0 30px 50px rgba(200, 110, 10, 0.34), 0 8px 0 #cc6c00;
+}
+#outro .o-big {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 616px;
+  font: 700 80px/1.05 var(--font-head);
+  color: var(--ink);
+}
+#outro .o-mid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 728px;
+  font: 800 34px var(--font-body);
+  color: #4a3728;
+}
+#outro .o-mid span { color: #f57c00; font-weight: 900; }
+#outro .o-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 806px;
+  font: 700 24px var(--font-body);
+  letter-spacing: 0.5px;
+  color: #6e5d52;
+}
+
+/* ---------- Halaman panjang yang digulir ---------- */
+.strip { position: absolute; left: 0; top: 190.4px; width: 460px; height: 831.6px; overflow: hidden; background: #181818; }
+.strip .long { position: absolute; left: 0; top: 0; width: 460px; height: auto; display: block; }
+.scene .head { position: absolute; left: 0; top: 0; width: 460px; height: 190.4px; display: block; }
+
+/* ---------- Bilah status yang bersih ---------- */
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; padding: 9px 26px 0 28px; display: flex; justify-content: space-between; font: 700 14px var(--font-body); }
+.bar svg { width: 54px; height: 17px; margin-top: 1px; fill: currentColor; }
+.bar.gelap { color: #3a3a3f; }
+.bar.terang { color: #f2f2f2; }
+.bar.redup { color: rgba(255, 255, 255, 0.55); }
+
+/* ---------- Nomor, notifikasi, maskot ---------- */
+.nomor { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffb74d, #f57c00); border: 3px solid #fff; color: #fff; font: 700 21px var(--font-head); box-shadow: 0 6px 14px rgba(150, 80, 0, 0.4); }
+.scene img.notif { position: absolute; left: 12px; top: 44px; width: 436px; height: 131.6px; border-radius: 26px; box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42), 0 0 0 3px #ff8f00; }
+.maskot { position: absolute; object-fit: cover; }
+.scene .foot { position: absolute; left: 0; top: 966px; width: 460px; height: 56.2px; display: block; }
+.redupkan { position: absolute; inset: 0; background: rgba(45, 48, 57, 0.6); }
+.hadangan { position: absolute; inset: 0; transform-origin: 230px 532px; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45)); }
+.hadangan img { position: absolute; left: 0; top: 0; width: 460px; height: 1022px; clip-path: path("M85.5 202 H375.5 A57.5 57.5 0 0 1 433 259.5 V803.5 A57.5 57.5 0 0 1 375.5 861 H85.5 A57.5 57.5 0 0 1 28 803.5 V259.5 A57.5 57.5 0 0 1 85.5 202 Z M157 201.5 A73 73 0 1 1 303 201.5 A73 73 0 1 1 157 201.5 Z"); }
+#outro .o-maskot { position: absolute; left: 50%; top: 210px; width: 340px; height: 340px; margin-left: -170px; border-radius: 72px; overflow: hidden; border: 6px solid #ffb74d; box-shadow: 0 30px 50px rgba(200, 110, 10, 0.3), 0 8px 0 #cc6c00; }
+#outro .o-maskot video { left: 0; top: 0; width: 100%; height: 100%; }
+
+.spot.red { border-color: #e53935; }
+.spot.red .glow { border-color: rgba(229, 57, 53, 0.55); }
+.spot.red .lbl { background: #e53935; }
+
+/* ---------- Lima penanda izin ---------- */
+#penanda { position: absolute; right: 36px; top: 20px; z-index: 9; display: flex; gap: 8px; pointer-events: none; }
+.titik { position: relative; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 2.5px solid #ffb74d; box-shadow: 0 3px 8px rgba(150, 90, 20, 0.26); }
+.titik span, .titik b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 14px var(--font-head); color: #d97706; }
+.titik b { inset: -2.5px; border-radius: 50%; background: #2e9e4f; color: #fff; font-size: 16px; }
+
+/* ---------- Nama menu di HP lain ---------- */
+#info { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.info { position: absolute; inset: 0; }
+.info .tirai { position: absolute; inset: 0; background: rgba(255, 244, 226, 0.86); }
+.info .kartu { position: absolute; left: 62px; right: 62px; top: 352px; padding: 34px 32px 36px; border-radius: 38px; background: #fff; text-align: center; border: 3px solid rgba(255, 167, 38, 0.45); box-shadow: 0 8px 0 rgba(226, 175, 108, 0.3), 0 28px 54px rgba(150, 90, 20, 0.2); }
+.info .ij { font: 700 40px/1.1 var(--font-head); color: var(--ink); }
+.info .ik { margin: 10px 0 24px; font: 800 22px/1.3 var(--font-body); color: #6e5d52; }
+.info .menu { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 19px 24px 20px; border-radius: 22px; background: #fff4e0; border: 2.5px solid #ffb74d; font: 700 28px var(--font-head); color: #b45309; text-align: left; }
+.info .menu span { flex: 1; }
+.info .menu em { font-style: normal; font-size: 32px; line-height: 1; color: #f58a07; }
+.info .larang { background: #fdecea; border-color: #ef9a9a; color: #3c3c43; margin-left: 34px; }
+.info .larang img { width: 44px; height: 44px; border-radius: 12px; }
+.info .larang em { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #e53935; color: #fff; font-size: 23px; }
+
+#confetti { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+#confetti i { position: absolute; top: 0; width: 11px; height: 18px; border-radius: 3px; }
+
+/* ---------- Tepi lembut: judul dan teks selalu di latar bersih ---------- */
+.tepi { position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; }
+.tepi.atas { top: 0; height: 104px; background: linear-gradient(180deg, #fffcf6 0%, #fffcf6 60%, rgba(255, 252, 246, 0) 100%); }
+.tepi.bawah { bottom: 0; height: 196px; background: linear-gradient(0deg, #ffeed6 0%, #ffeed6 74%, rgba(255, 238, 214, 0) 100%); }
