@@ -96,7 +96,7 @@ class Tokoh2D:
         self.akar.scale = (skala, skala, skala)
 
         mb = bahan_nyala(f"{nama}_bay", "#0B0E14", 0.0, 0.30)
-        self.bay = bola((0, 0, 0.004), 0.30, mb, (1.15, 0.48, 0.01), induk=self.akar, seg=18)
+        self.bay = bola((0, 0, 0.012), 0.30, mb, (1.15, 0.48, 0.01), induk=self.akar, seg=18)
 
         self.pinggul = kosong(f"{nama}_pinggul", self.akar, (0, 0, self.HIP_Z))
 
@@ -656,7 +656,7 @@ def bahan_tanah_serasah(nama="tanah-serasah-amz", skala_uv=0.22):
     tex = nt.nodes.new("ShaderNodeTexImage")
     img = bpy.data.images.load(os.path.join(SPR, "tanah_serasah.png"), check_existing=True)
     tex.image = img
-    tex.extension = "REPEAT"
+    tex.extension = "MIRROR"
 
     # Wet/Dry puddle mask (object space)
     nz_p = nt.nodes.new("ShaderNodeTexNoise")
@@ -1179,11 +1179,11 @@ def buat_labalaba_brasil(lok=(0, 0, 0), skala=1.0, rot_z=0.0):
         for y0, xm, ym, xf, yf in ((0.0, 0.26, 0.05, 0.44, 0.12), (0.06, 0.24, 0.26, 0.38, 0.48)):
             kapsul((side * 0.10, y0, 0.14), (side * xm, ym, 0.20), 0.022, 0.017, BULU, induk=g, seg=10)
             kapsul((side * xm, ym, 0.20), (side * xf, yf, 0.02), 0.017, 0.009, BULU, induk=g, seg=10)
-    return g, depan_pivs
+    return g, thor, depan_pivs
 
 
 def buat_kapibara(lok=(0, 0, 0), skala=1.0, rot_z=0.0):
-    """Hydrochoerus hydrochaeris: tubuh barel tanpa ekor, kepala kotak-bata (~27%), lubang hidung/mata zen/telinga SEJAJAR 1 garis atas."""
+    """Hydrochoerus hydrochaeris: tubuh barel tanpa ekor, kepala membulat, 4 kaki ber-pivot jalan nyata & telinga goyang."""
     BULU = bahan("kp-fur", "#7A5236", 0.84, "#9A5C32", 26.0, 0.28, ao=0.52, kasar_var=0.18)
     PIPI = bahan("kp-cheek", "#B88B5A", 0.82, "#9A6E40", 22.0, 0.22, ao=0.45)
     MONC = bahan("kp-snout", "#2E2825", 0.65, "#1E1917", 18.0, 0.14, ao=0.40)
@@ -1193,32 +1193,35 @@ def buat_kapibara(lok=(0, 0, 0), skala=1.0, rot_z=0.0):
     g = kosong("kapibara", None, lok)
     g.scale = (skala, skala, skala)
     g.rotation_euler = (0, 0, math.radians(rot_z))
-    # Tubuh barel gemuk tanpa ekor + pantat membulat
     bola((0.0, 0.08, 0.44), 0.31, BULU, (0.96, 1.88, 0.94), induk=g, seg=22)
     bola((0.0, 0.42, 0.43), 0.28, BULU, (0.95, 1.05, 0.92), induk=g, seg=18)
-    # Leher tebal
     bola((0.0, -0.34, 0.48), 0.21, BULU, (0.95, 0.95, 0.96), induk=g, seg=16)
-    # Kepala kotak membulat lembut (brick head khas kapibara tanpa sudut kotak kasar!)
     kep = kosong("kp_kepala", g, (0.0, -0.48, 0.56))
     bola((0.0, -0.14, 0.02), 0.165, BULU, (0.94, 1.38, 0.84), induk=kep, seg=20)
     bola((0.0, -0.16, -0.02), 0.155, PIPI, (0.98, 1.15, 0.66), induk=kep, seg=18)
-    # Moncong gelap membulat tumpul + 2 lubang hidung tinggi
     bola((0.0, -0.34, 0.008), 0.105, MONC, (1.02, 0.56, 0.92), induk=kep, seg=16)
     for sx in (-0.048, 0.048):
         bola((sx, -0.395, 0.052), 0.014, bahan("kp-nostril", "#0E0B0A", 0.3), (1.0, 0.6, 0.8), induk=kep, seg=8)
-    # Mata almond zen setengah terpejam & telinga kecil SEJAJAR di garis atas!
+    telinga_pivs = []
     for sx in (-0.132, 0.132):
         bola((sx, -0.08, 0.105), 0.028, MATA, (0.50, 1.35, 0.58), induk=kep, seg=12)
-        tl = bola((sx * 0.78, 0.06, 0.168), 0.048, TEL, (0.52, 0.88, 1.12), induk=kep, seg=12)
+        tp = kosong(f"kp_tl_{'l' if sx < 0 else 'r'}", kep, (sx * 0.78, 0.06, 0.145))
+        tl = bola((0.0, 0.0, 0.025), 0.048, TEL, (0.52, 0.88, 1.12), induk=tp, seg=12)
         tl.rotation_euler = (math.radians(-18), math.radians(sx * 95), 0.0)
-    # Kaki depan & belakang (belakang lebih panjang dengan sudut hock)
+        telinga_pivs.append((tp, -1 if sx < 0 else 1))
+    # 4 kaki ber-pivot bahu/pinggul agar bisa melangkah diagonal alami!
+    kaki_pivs = []
     for sx in (-0.17, 0.17):
-        tabung((sx, -0.26, 0.32), (sx, -0.28, 0.04), 0.072, BULU, g, 12, 0.02, r2=0.055)
-        bola((sx, -0.31, 0.035), 0.058, KAKI, (0.95, 1.35, 0.52), induk=g, seg=10)
-        tabung((sx, 0.34, 0.36), (sx, 0.42, 0.16), 0.095, BULU, g, 12, 0.02, r2=0.068)
-        tabung((sx, 0.42, 0.16), (sx, 0.36, 0.04), 0.065, KAKI, g, 12, 0.02, r2=0.052)
-        bola((sx, 0.31, 0.035), 0.062, KAKI, (0.98, 1.45, 0.54), induk=g, seg=10)
-    return g, kep
+        pf = kosong(f"kp_kf_{'l' if sx < 0 else 'r'}", g, (sx, -0.26, 0.32))
+        tabung((0.0, 0.0, 0.0), (0.0, -0.02, -0.28), 0.072, BULU, pf, 12, 0.02, r2=0.055)
+        bola((0.0, -0.05, -0.285), 0.058, KAKI, (0.95, 1.35, 0.52), induk=pf, seg=10)
+        kaki_pivs.append((pf, 0.0 if sx < 0 else math.pi))
+        pb = kosong(f"kp_kb_{'l' if sx < 0 else 'r'}", g, (sx, 0.34, 0.36))
+        tabung((0.0, 0.0, 0.0), (0.0, 0.08, -0.20), 0.095, BULU, pb, 12, 0.02, r2=0.068)
+        tabung((0.0, 0.08, -0.20), (0.0, 0.02, -0.32), 0.065, KAKI, pb, 12, 0.02, r2=0.052)
+        bola((0.0, -0.03, -0.325), 0.062, KAKI, (0.98, 1.45, 0.54), induk=pb, seg=10)
+        kaki_pivs.append((pb, math.pi if sx < 0 else 0.0))
+    return g, kep, kaki_pivs, telinga_pivs
 
 
 def buat_gubuk_daun(lok=(0, 0, 0), skala=1.0, rot_z=0.0, progres=1.0, selimut=False):
@@ -1292,3 +1295,302 @@ def anim_hujan(tetes, t, z_min=0.1, z_max=6.2, kec=9.5):
     for o, bx, by, bz, ph in tetes:
         z = z_min + ((bz - z_min - t * kec - ph * span) % span)
         o.location = (bx + (z - bz) * 0.16, by, z)
+
+
+# -------------------- RIG MEKANIK PROSES 3D (ANTI PROP SULAPAN!) --------------------
+_CORONG_NR = 14
+_CORONG_NS = 16
+
+
+def _bahan_daun_berurat(nama="dl-daun-urat"):
+    if nama in dasar._BAHAN:
+        return dasar._BAHAN[nama]
+    m = bpy.data.materials.new(nama)
+    nt = dasar._pohon(m)
+    b = dasar._utama(nt)
+    b.inputs["Roughness"].default_value = 0.34
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.45
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["UV"], sep.inputs[0])
+    # Tulang tengah terang di u = 0.5
+    sub = nt.nodes.new("ShaderNodeMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = 0.5
+    ab = nt.nodes.new("ShaderNodeMath")
+    ab.operation = "ABSOLUTE"
+    mr_mid = nt.nodes.new("ShaderNodeMapRange")
+    mr_mid.inputs["From Min"].default_value = 0.010
+    mr_mid.inputs["From Max"].default_value = 0.042
+    mr_mid.inputs["To Min"].default_value = 0.85
+    mr_mid.inputs["To Max"].default_value = 0.0
+    nt.links.new(sep.outputs["X"], sub.inputs[0])
+    nt.links.new(sub.outputs["Value"], ab.inputs[0])
+    nt.links.new(ab.outputs["Value"], mr_mid.inputs["Value"])
+    # Tulang daun menyamping halus alami (tanpa pola zebra moire!)
+    add_v = nt.nodes.new("ShaderNodeMath")
+    add_v.operation = "MULTIPLY_ADD"
+    add_v.inputs[1].default_value = -0.45
+    nt.links.new(ab.outputs["Value"], add_v.inputs[0])
+    nt.links.new(sep.outputs["Y"], add_v.inputs[2])
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "BANDS"
+    wv.bands_direction = "Z"
+    wv.inputs["Scale"].default_value = 4.2
+    wv.inputs["Distortion"].default_value = 0.6
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(add_v.outputs["Value"], comb.inputs["Z"])
+    nt.links.new(comb.outputs["Vector"], wv.inputs["Vector"])
+    rp_v = nt.nodes.new("ShaderNodeValToRGB")
+    rp_v.color_ramp.elements[0].position = 0.78
+    rp_v.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    rp_v.color_ramp.elements[1].position = 0.96
+    rp_v.color_ramp.elements[1].color = (0.24, 0.24, 0.24, 1.0)
+    nt.links.new(wv.outputs["Fac"], rp_v.inputs["Fac"])
+    mx_v = nt.nodes.new("ShaderNodeMath")
+    mx_v.operation = "MAXIMUM"
+    nt.links.new(mr_mid.outputs["Result"], mx_v.inputs[0])
+    nt.links.new(rp_v.outputs["Color"], mx_v.inputs[1])
+    mx_c = nt.nodes.new("ShaderNodeMix")
+    mx_c.data_type = "RGBA"
+    mx_c.inputs[6].default_value = (*hx("#2A8A2E"), 1.0)
+    mx_c.inputs[7].default_value = (*hx("#85D94A"), 1.0)
+    nt.links.new(mx_v.outputs["Value"], mx_c.inputs["Factor"])
+    nt.links.new(mx_c.outputs[2], b.inputs["Base Color"])
+    if "Emission Color" in b.inputs:
+        nt.links.new(mx_c.outputs[2], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 0.22
+    dasar._BAHAN[nama] = m
+    return m
+
+
+def buat_daun_corong_3d(lok=(0, 0, 0), skala=1.0):
+    """Grid bmesh parametrik daun lebar 3D yang MENGGULUNG menjadi corong kerucut berongga nyata + air naik di dalam."""
+    DAUN = _bahan_daun_berurat("dl-daun-urat")
+    AIR = bahan_nyala("dl-air", "#42D4FF", 2.8, 0.92)
+    RIM_A = bahan_nyala("dl-air-rim", "#B8F2FF", 3.6, 0.95)
+    g = kosong("daun-corong-3d", None, lok)
+    g.scale = (skala, skala, skala)
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    grid = []
+    for ir in range(_CORONG_NR + 1):
+        row = []
+        for is_ in range(_CORONG_NS + 1):
+            row.append((bm.verts.new((0.0, 0.0, 0.0)), is_ / _CORONG_NS, ir / _CORONG_NR))
+        grid.append(row)
+    for ir in range(_CORONG_NR):
+        for is_ in range(_CORONG_NS):
+            v00, u00, w00 = grid[ir][is_]
+            v10, u10, w10 = grid[ir][is_ + 1]
+            v11, u11, w11 = grid[ir + 1][is_ + 1]
+            v01, u01, w01 = grid[ir + 1][is_]
+            f = bm.faces.new((v00, v10, v11, v01))
+            f.smooth = True
+            for lp, uv in zip(f.loops, ((u00, w00), (u10, w10), (u11, w11), (u01, w01))):
+                lp[uv_layer].uv = uv
+    me_daun = bpy.data.meshes.new("me_daun_corong")
+    bm.to_mesh(me_daun)
+    bm.free()
+    me_daun.materials.append(DAUN)
+    o_daun = taut(bpy.data.objects.new("daun_corong_mesh", me_daun))
+    o_daun.parent = g
+    mod = o_daun.modifiers.new("Solidify", "SOLIDIFY")
+    mod.thickness = 0.010
+    mod.offset = 0.0
+
+    # Kerucut air + permukaan atas berkilau yang naik tepat di DALAM corong!
+    air_in = kosong("dl_air_piv", g, (0.0, 0.0, 0.09))
+    ak = tabung((0.0, 0.0, 0.0), (0.0, 0.0, 0.42), 0.015, AIR, air_in, 24, 0, r2=0.094)
+    ak.visible_shadow = False
+    rim = cincin((0.0, 0.0, 0.42), 0.091, 0.008, RIM_A, air_in, (0, 0, 1), 24)
+    rim.visible_shadow = False
+    air_in.scale = (0.001, 0.001, 0.001)
+    air_in.hide_render = True
+    update_daun_corong(me_daun, air_in, 0.0, 0.0)
+    return g, me_daun, air_in
+
+
+def update_daun_corong(me_daun, air_in, u_roll, u_isi):
+    """u_roll: 0.0 (daun datar lebar) -> 1.0 (corong kerucut bundar tertutup); u_isi: 0.0 -> 1.0 (air naik)."""
+    L = 0.56
+    phi_max = 0.06 + (math.pi * 1.14 - 0.06) * u_roll
+    idx = 0
+    for ir in range(_CORONG_NR + 1):
+        r = ir / _CORONG_NR
+        W = 0.016 + 0.36 * (r ** 0.86)
+        R = W / phi_max
+        for is_ in range(_CORONG_NS + 1):
+            s = -1.0 + 2.0 * (is_ / _CORONG_NS)
+            ang = s * phi_max
+            R_eff = R * (1.0 + 0.055 * s * u_roll)
+            x = R_eff * math.sin(ang)
+            y = -R_eff * (1.0 - math.cos(ang)) + R * u_roll
+            z = r * L - 0.048 * (s * s) * (1.0 - 0.68 * u_roll)
+            me_daun.vertices[idx].co = (x, y, z)
+            idx += 1
+    me_daun.update()
+    if u_isi < 0.04:
+        air_in.hide_render = True
+        for c in air_in.children:
+            c.hide_render = True
+    else:
+        air_in.hide_render = False
+        for c in air_in.children:
+            c.hide_render = False
+        sc = 0.94 * min(1.0, u_isi)
+        air_in.scale = (sc, sc, sc)
+
+
+def buat_lapis_kulit_kain(lok=(0, 0, 0), skala=1.0):
+    """L-SHAPED cutaway cross-section makro:
+    - Kiri (x in [-1.25, +0.06]): platform kain utuh untuk keenam kaki nyamuk berdiri kokoh!
+    - Kanan (x in [+0.06, +1.25], muka depan terbuka di local y=+0.01): irisan kain biru -> epidermis -> dermis + pembuluh darah!
+    """
+    KULIT = bahan("lk-kulit", "#EBB88C", 0.52, "#D49B6E", 16.0, 0.10, ao=0.35, kasar_var=0.14)
+    DARAH = bahan("lk-dermis", "#C85A52", 0.65, "#9E3B35", 14.0, 0.12, ao=0.45)
+    KAPIL = bahan_nyala("lk-kapiler", "#D9231E", 1.1, 1.0)
+    KAIN = bahan("lk-kain", "#1F7A8C", 0.86, "#155563", 48.0, 0.28, ao=0.50, kasar_var=0.18)
+    GARIS = bahan("lk-serat", "#F4EFE6", 0.82, ao=0.25)
+    RIAK = bahan_nyala("lk-riak", "#FF2E2A", 6.5, 0.90)
+    TITIK = bahan_nyala("lk-titik-sengat", "#FFD040", 9.0, 0.95)
+    g = kosong("cutaway-kulit-kain", None, lok)
+    g.scale = (skala, skala, skala)
+
+    # Kiri: platform utuh (x: -1.25 .. +0.06, y: -0.45 .. +0.55)
+    kotak((-0.595, 0.05, -0.18), (1.31, 1.00, 0.18), DARAH, induk=g, tumpul=0.015)
+    kotak((-0.595, 0.05, 0.00), (1.31, 1.00, 0.18), KULIT, induk=g, tumpul=0.015)
+    kotak((-0.595, 0.05, 0.125), (1.31, 1.00, 0.042), KAIN, induk=g, tumpul=0.010)
+    for gx in (-0.98, -0.60, -0.22):
+        kotak((gx, -0.455, 0.125), (0.042, 0.012, 0.044), GARIS, induk=g, tumpul=0)
+
+    # Kanan: dinding irisan terbuka tepat di belakang bidang belalai nyamuk (local y=+0.01 .. +0.55!)
+    kotak((0.655, 0.28, -0.18), (1.19, 0.54, 0.18), DARAH, induk=g, tumpul=0.008)
+    kotak((0.655, 0.28, 0.00), (1.19, 0.54, 0.18), KULIT, induk=g, tumpul=0.008)
+    kotak((0.655, 0.28, 0.125), (1.19, 0.54, 0.042), KAIN, induk=g, tumpul=0.006)
+    for gx in (0.28, 0.58, 0.88):
+        kotak((gx, 0.006, 0.125), (0.042, 0.012, 0.044), GARIS, induk=g, tumpul=0)
+    # 2 garis kapiler darah merah tipis pada irisan dermis depan
+    for cz in (-0.145, -0.215):
+        tabung((0.08, 0.006, cz), (1.22, 0.006, cz + (0.012 if cz > -0.18 else -0.010)), 0.010, KAPIL, g, 8, 0)
+
+    # Riak merah & titik sengat menghadap KAMERA (normal=(0,-1,0)) tepat di titik tusukan belalai!
+    riak = cincin((0.41, -0.005, -0.061), 0.066, 0.008, RIAK, g, (0, -1, 0), 28)
+    titik = bola((0.41, -0.008, -0.061), 0.018, TITIK, induk=g, seg=12)
+    for o in (riak, titik):
+        o.visible_shadow = False
+        o.hide_render = True
+    return g, riak, titik
+
+
+def _buat_lembar_kepompong(nama, lebar, mat_daun, mat_tul, induk):
+    """Satu lembar daun pisang lengkung bmesh yang terlipat dari belakang (+Y) menutupi tubuh berbaring (rot_x=0)."""
+    bm = bmesh.new()
+    n_arc = 14
+    n_w = 4
+    grid = []
+    for ia in range(n_arc + 1):
+        u = ia / n_arc
+        # theta dari -18° (selip depan) melewati puncak +90° (atas tubuh) ke +168° (belakang engsel)
+        th = math.radians(-18.0 + 186.0 * u)
+        cy = 0.22 + 0.24 * math.cos(th)
+        cz = 0.04 + 0.31 * math.sin(th)
+        # Ujung depan agak meruncing seperti daun pisang alami
+        w_eff = lebar * (0.86 + 0.14 * math.sin(u * math.pi))
+        row = []
+        for iw in range(n_w + 1):
+            sw = -0.5 + (iw / n_w)
+            px = sw * w_eff
+            py = -cy + 0.014 * (1.0 - 4.0 * sw * sw)
+            pz = cz + 0.012 * (1.0 - 4.0 * sw * sw)
+            row.append(bm.verts.new((px, py, pz)))
+        grid.append(row)
+    for ia in range(n_arc):
+        for iw in range(n_w):
+            f = bm.faces.new((grid[ia][iw], grid[ia][iw + 1], grid[ia + 1][iw + 1], grid[ia + 1][iw]))
+            f.smooth = True
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.012)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o_d = dari_bm(nama, bm, mat_daun, induk=induk, mulus=True)
+    # Tulang tengah hijau muda mengikuti lengkung daun
+    pts = [
+        (0.0, -(0.22 + 0.24 * math.cos(math.radians(-16 + 180 * (i / 10)))) - 0.018, 0.04 + 0.31 * math.sin(math.radians(-16 + 180 * (i / 10))) + 0.016)
+        for i in range(11)
+    ]
+    tali(pts, 0.006, mat_tul, kecil=0.65, induk=induk)
+    return o_d
+
+
+def buat_kepompong_daun_tidur(lok=(0, 0, 0), skala=1.0):
+    """Kepompong tidur horizontal dari 7 lembar daun pisang lengkung bmesh + alas daun + bantal daun untuk kepala."""
+    D1 = bahan("kp-d1", "#286C26", 0.38, "#4A9935", 12.0, 0.16, Coat_Weight=0.48, ao=0.38, Emission_Color="#35852E", Emission_Strength=0.14)
+    D2 = bahan("kp-d2", "#34802C", 0.40, "#59AD3E", 14.0, 0.14, Coat_Weight=0.45, ao=0.36, Emission_Color="#3F9635", Emission_Strength=0.14)
+    TUL = bahan("kp-tul", "#A4E660", 0.46, ao=0.20, Emission_Color="#8BD14B", Emission_Strength=0.12)
+    BANTAL = bahan("kp-bantal", "#446D28", 0.78, "#2F4E1B", 16.0, 0.22, ao=0.45)
+
+    g = kosong("kepompong-daun-tidur", None, lok)
+    g.scale = (skala, skala, skala)
+    # Alas daun tipis memanjang di bawah tubuh berbaring
+    kotak((0.20, 0.02, 0.012), (1.76, 0.56, 0.024), D1, induk=g, tumpul=0.01)
+    # Bantal daun-lumut empuk untuk kepala Hero (rendah agar pipi bawah & wajah 100% bebas!)
+    bola((-0.48, 0.05, 0.052), 0.18, BANTAL, (1.15, 0.92, 0.28), induk=g, seg=14)
+
+    # 7 lembar daun pisang lengkung ber-pivot engsel di tepi belakang (+Y) — melipat dari kaki (+0.76) ke bahu (-0.20), wajah 100% bebas!
+    daun_pivs = []
+    xs = (0.76, 0.60, 0.44, 0.28, 0.12, -0.04, -0.20)
+    for i, dx in enumerate(xs):
+        pv = kosong(f"kp_pv_{i}", g, (dx, 0.22, 0.08))
+        lf = _buat_lembar_kepompong(f"kp_leaf_{i}", 0.34, D1 if i % 2 == 0 else D2, TUL, pv)
+        lf.rotation_euler = (0.0, 0.0, math.radians(3.2 if i % 2 == 0 else -3.2))
+        daun_pivs.append(pv)
+    return g, daun_pivs
+
+
+def buat_lumpur_wajah(hero, lok_tumpuk=(-0.82, 0.72, 0.26)):
+    """Gundukan lumpur basah di dekat bahu/kepala + gumpalan di telapak + 3 olesan lumpur natural di pipi & dahi."""
+    MUD = bahan("mud-wet", "#5C3B1E", 0.24, "#3A220E", 16.0, 0.24, Coat_Weight=0.72, ao=0.45, kasar_var=0.14)
+    tumpuk = bola(lok_tumpuk, 0.20, MUD, (1.28, 0.92, 0.42), seg=14)
+    mud_tangan = bola((0.0, -0.035, 0.0), 0.040, MUD, (1.15, 0.65, 0.95), induk=hero.tangan_r, seg=10)
+    mud_tangan.visible_shadow = False
+    mud_tangan.hide_render = True
+    # 3 olesan lumpur lembut menempel rapi di pipi kiri, pipi kanan & dahi (tanpa keluar ke bantal!)
+    b_l = bola((-0.078, -0.042, 0.175), 0.036, MUD, (0.95, 0.16, 0.58), induk=hero.leher, seg=10)
+    b_r = bola((0.078, -0.042, 0.175), 0.036, MUD, (0.95, 0.16, 0.58), induk=hero.leher, seg=10)
+    b_d = bola((0.008, -0.042, 0.312), 0.044, MUD, (1.05, 0.16, 0.46), induk=hero.leher, seg=10)
+    for b in (b_l, b_r, b_d):
+        b.visible_shadow = False
+        b.hide_render = True
+    return tumpuk, mud_tangan, b_l, b_r, b_d
+
+
+def buat_daun_rontok(jumlah=14, pusat=(0.0, 0.72, 1.15), benih=91):
+    """Daun hijau lepas yang beterbangan keluar saat semak bergoyang keras."""
+    rng = random.Random(benih)
+    D = bahan("dr-daun", "#3B8232", 0.45, "#60B042", 12.0, 0.12, Coat_Weight=0.45, ao=0.35)
+    out = []
+    for i in range(jumlah):
+        o = bola(pusat, 0.055 * rng.uniform(0.7, 1.3), D, (1.9, 0.85, 0.14), seg=8)
+        o.visible_shadow = False
+        o.hide_render = True
+        vx = rng.uniform(-0.85, 0.85)
+        vy = rng.uniform(-0.65, 0.10)
+        vz = rng.uniform(0.45, 1.15)
+        out.append((o, V(pusat) + V((rng.uniform(-0.45, 0.45), rng.uniform(-0.18, 0.18), rng.uniform(-0.35, 0.45))), vx, vy, vz, rng.uniform(0, 6.28)))
+    return out
+
+
+def anim_daun_rontok(daun, t, mulai=0.35):
+    for o, p0, vx, vy, vz, ph in daun:
+        dt = t - mulai - (ph / 12.0)
+        if dt <= 0:
+            o.hide_render = True
+            continue
+        o.hide_render = False
+        o.location = (
+            p0.x + vx * dt + 0.12 * math.sin(dt * 7.0 + ph),
+            p0.y + vy * dt,
+            max(0.03, p0.z + vz * dt - 1.15 * dt * dt),
+        )
+        o.rotation_euler = (dt * 4.5 + ph, dt * 6.0, dt * 3.5 + ph)

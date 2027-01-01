@@ -1,4 +1,7 @@
-"""Babak 1 (a1..c4, 12 adegan, 1.644 frame = 54.80 dtk) — Terdampar 24 Jam di Hutan Amazon."""
+"""Babak 1 (a1..c4, 12 adegan, 1.644 frame = 54.80 dtk) — v3 Master Quality.
+- Panggung bebas Z-fighting + foreground crowd-POV (a1)
+- Close-up insert tangan menekan tombol remote + reaksi penonton cheer->kaget TEPAT saat kilat (a4)
+"""
 import math, random
 import dasar
 from dasar import *
@@ -6,38 +9,91 @@ from rig_2d import Tokoh2D, ayun_jalan, ayun_bahu, kedip_otomatis, taruh_inst, b
 from adegan_bersama import anim_debu, kapsul_waktu, panggung_terbuka, hutan_amazon
 
 
-# ---------------------------------------------------------------- a1 (0.00 - 5.60s, 168f)
+# ---------------------------------------------------------------- a1 (0.00 - 5.60s, 168f): DRAMATIC 3-SHOT VIRAL HOOK!
 def a1():
-    crowd, debu = panggung_terbuka("cheer")
+    crowd, debu = panggung_terbuka("cheer", fg_crowd=True)
     kapsul_waktu((0.0, 1.75, 0.0), layar_mode="siap")
+    ring_scan = cincin((0.0, 1.75, 0.50), 0.92, 0.022, bahan_nyala("scan-cyan", "#38F2FF", 12.0), None, (0, 0, 1), 36)
+    ring_scan.visible_shadow = False
     prof = Tokoh2D("prof", "profesor", prop_r=("remote", 1.0), nyala=0.14)
     hero = Tokoh2D("hero", "hero", alas="sepatu", nyala=0.14)
-    kam = Kamera(lensa=27, bukaan=2.4)
+    kam = Kamera(lensa=34, bukaan=2.6)
 
     def perbarui(t):
         anim_debu(debu, t)
         for o, bz, ph in crowd:
-            o.location[2] = bz + 0.04 * abs(math.sin(t * 2.8 + ph))
-        prof.atur(
-            lok=(-1.15, 0.42, 0.0), arah=8, ekspresi="licik" if t > 2.8 else "senang",
-            kedip=kedip_otomatis(t, 0.8),
-            bahu_r=ayun_bahu(t, 0.2, 5.4, 22, 118, 0.45, 0.45, 8.0, 2.0), siku_r=28,
-            bahu_l=ayun_bahu(t, 0.3, 5.4, -22, -136, 0.45, 0.45, 10.0, 2.1), siku_l=-22,
-            kepala=5 * math.sin(t * 2.2), napas=0.014 * math.sin(t * 2.4),
-        )
-        hero.atur(
-            lok=(1.15, 0.28, 0.0), arah=-8, ekspresi="senyum", kedip=kedip_otomatis(t, 1.4),
-            bahu_r=18, siku_r=16, bahu_l=-18, siku_l=-16, napas=0.012 * math.sin(t * 2.1),
-        )
-        u = halus(0.0, 5.60, t)
-        kam.lihat(V((0.0, -8.55, 2.18)).lerp(V((-0.10, -7.45, 1.90)), u), V((0.0, 1.55, 1.88)).lerp(V((0.0, 1.48, 1.82)), u), fokus=(0.0, 0.45, 1.5))
+            o.location[2] = bz + 0.060 * abs(math.sin(t * 3.5 + ph))
+            o.rotation_euler[1] = math.radians(3.8 * math.sin(t * 2.6 + ph))
+
+        # Cincin energi pemindai cyan menyapu naik-turun di kapsul waktu!
+        ring_scan.location[2] = 0.48 + 1.98 * (0.5 - 0.5 * math.cos(t * 2.2))
+        rs = 1.0 + 0.035 * math.sin(t * 8.0)
+        ring_scan.scale = (rs, rs, 1.0)
+
+        if t < 1.55:
+            # SHOT 1: Extreme Low-Angle Dutch-Tilt Push-In ke Profesor gila + remote penuh tanpa terpotong!
+            u1 = halus(0.0, 1.55, t)
+            prof.atur(
+                lok=(-1.15, 0.42, 0.0), arah=8, ekspresi="licik", kedip=kedip_otomatis(t, 0.9),
+                bahu_r=86 + 10 * math.sin(t * 6.0), siku_r=72,
+                bahu_l=-126, siku_l=-26,
+                kepala=6 * math.sin(t * 4.2), napas=0.016 * math.sin(t * 3.6),
+            )
+            hero.atur(lok=(1.15, 0.28, 0.0), arah=-8, ekspresi="senyum", bahu_r=18, siku_r=16, bahu_l=-18, siku_l=-16)
+            sh = V((0.014 * math.sin(t * 21.0), 0.0, 0.011 * math.cos(t * 17.0)))
+            kam.o.data.lens = 28.0 + 4.0 * u1
+            kam.o.data.dof.aperture_fstop = 3.8
+            kam.lihat(
+                V((-1.72, -3.15, 1.08)).lerp(V((-1.42, -2.55, 1.38)), u1) + sh,
+                V((-1.26, 0.44, 1.34)).lerp(V((-1.30, 0.44, 1.36)), u1),
+                fokus=(-1.22, 0.42, 1.36),
+                guling=-6.0 * (1.0 - 0.55 * u1),
+            )
+        elif t < 3.25:
+            # SHOT 2: Low-Angle Hero Orbit & Crane Sweep naik menyusuri kapsul waktu cyan!
+            u2 = halus(1.55, 3.25, t)
+            prof.atur(
+                lok=(-1.15, 0.42, 0.0), arah=8, ekspresi="licik",
+                bahu_r=36, siku_r=28, bahu_l=-118, siku_l=-24,
+            )
+            hero.atur(lok=(1.15, 0.28, 0.0), arah=-8, ekspresi="senyum", bahu_r=18, siku_r=16, bahu_l=-18, siku_l=-16)
+            kam.o.data.lens = 24.0 + 4.0 * u2
+            kam.o.data.dof.aperture_fstop = 2.8
+            kam.lihat(
+                V((1.55, -2.25, 0.78)).lerp(V((-0.95, -3.65, 1.92)), u2),
+                V((0.0, 1.75, 1.45)).lerp(V((0.0, 1.75, 2.08)), u2),
+                fokus=(0.0, 1.75, 1.65),
+                guling=4.5 * (1.0 - u2),
+            )
+        else:
+            # SHOT 3: Dynamic Crowd-POV Swoop & Push-In ke Hero yang antusias!
+            u3 = halus(3.25, 5.60, t)
+            prof.atur(
+                lok=(-1.15, 0.42, 0.0), arah=8, ekspresi="senang", kedip=kedip_otomatis(t, 0.8),
+                bahu_r=ayun_bahu(t, 3.25, 5.5, 34, 88, 0.35, 0.35, 6.0, 2.2), siku_r=28,
+                bahu_l=-142, siku_l=-22, kepala=5 * math.sin(t * 2.5),
+            )
+            hero.atur(
+                lok=(1.15, 0.28, 0.0), arah=-8, ekspresi="senang" if t > 4.1 else "senyum",
+                kedip=kedip_otomatis(t, 1.4),
+                bahu_r=22 + 26 * halus(4.0, 5.4, t), siku_r=16,
+                bahu_l=-18, siku_l=-16, napas=0.022 * abs(math.sin(t * 4.0)),
+            )
+            kam.o.data.lens = 26.0 + 9.0 * u3
+            kam.o.data.dof.aperture_fstop = 3.0
+            kam.lihat(
+                V((-2.10, -6.35, 1.78)).lerp(V((0.82, -3.55, 1.52)), u3),
+                V((-0.35, 1.25, 1.62)).lerp(V((0.92, 0.35, 1.34)), u3),
+                fokus=V((0.0, 0.85, 1.45)).lerp(V((1.15, 0.28, 1.38)), u3),
+                guling=0.0,
+            )
 
     return perbarui, 168 / 30
 
 
-# ---------------------------------------------------------------- a2 (5.60 - 9.50s, 117f)
+# ---------------------------------------------------------------- a2 (5.60 - 9.50s, 117f): LATERAL 3/4 + EXCITED CROWD
 def a2():
-    crowd, debu = panggung_terbuka("cheer")
+    crowd, debu = panggung_terbuka("cheer", fg_crowd=True)
     _, pintu, _, _, _, _ = kapsul_waktu((0.0, 1.75, 0.0), layar_mode="siap")
     prof = Tokoh2D("prof", "profesor", prop_r=("remote", 1.0), nyala=0.14)
     hero = Tokoh2D("hero", "hero", alas="sepatu", nyala=0.14)
@@ -46,7 +102,8 @@ def a2():
     def perbarui(t):
         anim_debu(debu, t)
         for o, bz, ph in crowd:
-            o.location[2] = bz + 0.03 * abs(math.sin(t * 2.6 + ph))
+            o.location[2] = bz + 0.065 * abs(math.sin(t * 3.6 + ph))
+            o.rotation_euler[1] = math.radians(4.2 * math.sin(t * 2.8 + ph))
         buka = halus(0.95, 1.95, t)
         pintu.location[0] = -1.08 * buka
         prof.atur(lok=(-1.18, 0.55, 0.0), arah=8, ekspresi="senang", kedip=kedip_otomatis(t, 0.5),
@@ -60,15 +117,14 @@ def a2():
         else:
             uw = halus(1.80, 3.65, t)
             gw = ayun_jalan(t - 1.80, freq=2.8, amp=22.0)
-            hero.atur(lok=(1.05 - 1.05 * uw, 0.28 + 1.24 * uw, 0.0), arah=0, hadapan="belakang", **gw)
+            hero.atur(lok=(1.05 - 1.05 * uw, 0.28 + 1.24 * uw, 0.362 * halus(3.0, 3.65, t)), arah=0, hadapan="belakang", **gw)
         u = halus(0.0, 3.90, t)
-        # Sudut rendah kanan 3/4 agar ruang berongga kapsul terlihat jelas!
-        kam.lihat(V((1.25, -6.95, 1.48)).lerp(V((0.65, -6.05, 1.56)), u), V((0.05, 1.55, 1.65)).lerp(V((0.0, 1.72, 1.68)), u), fokus=(0.0, 0.95, 1.48))
+        kam.lihat(V((1.45, -6.95, 1.48)).lerp(V((0.65, -6.05, 1.56)), u), V((0.05, 1.55, 1.65)).lerp(V((0.0, 1.72, 1.68)), u), fokus=(0.0, 0.95, 1.48))
 
     return perbarui, 117 / 30
 
 
-# ---------------------------------------------------------------- a3 (9.50 - 14.00s, 135f): HERO TERLIHAT DI DALAM KAPSUL BERONGGA!
+# ---------------------------------------------------------------- a3 (9.50 - 14.00s, 135f): HERO INSIDE HOLLOW POD & CLOSES EYES
 def a3():
     _, debu = panggung_terbuka("cheer")
     _, pintu, _, _, _, _ = kapsul_waktu((0.0, 1.75, 0.0), layar_mode="siap")
@@ -80,7 +136,6 @@ def a3():
 
     def perbarui(t):
         anim_debu(debu, t)
-        # Pintu terbuka sebagian -> menutup di akhir agar tampak interior berongga + kaca bening!
         tutup = halus(2.2, 3.6, t)
         pintu.location[0] = -1.08 * (1.0 - tutup)
         uh = halus(0.45, 0.95, t)
@@ -91,10 +146,11 @@ def a3():
             bahu_r=28, siku_r=30, bahu_l=ayun_bahu(t, 0.2, 4.3, -24, -108, 0.4, 0.4, 6.0, 1.8), siku_l=-32,
             kepala=-5, napas=0.012 * math.sin(t * 2.2),
         )
-        # Hero berdiri tepat di dalam kapsul berongga (z lantai pod = 0.35 -> sol sepatu tepat menapak!)
+        tutup_mata = t >= 3.25 or kedip_otomatis(t, 0.6)
         hero.atur(
-            lok=(0.0, 1.62, 0.35), arah=0, ekspresi="senyum", kedip=kedip_otomatis(t, 0.6),
-            bahu_r=14, siku_r=14, bahu_l=-14, siku_l=-14, napas=0.010 * math.sin(t * 2.1),
+            lok=(0.0, 1.62, 0.362), arah=0, ekspresi="senyum", kedip=tutup_mata,
+            bahu_r=14, siku_r=14, bahu_l=-14, siku_l=-14,
+            kepala=5 * math.sin(t * 2.2) if t < 3.25 else -3, napas=0.010 * math.sin(t * 2.1),
         )
         u = halus(0.0, 4.50, t)
         kam.lihat(V((-0.38, -5.85, 1.78)).lerp(V((-0.24, -5.15, 1.74)), u), V((-0.22, 1.38, 1.78)).lerp(V((-0.14, 1.48, 1.78)), u), fokus=(0.0, 1.55, 1.58))
@@ -102,29 +158,38 @@ def a3():
     return perbarui, 135 / 30
 
 
-# ---------------------------------------------------------------- a4 (14.00 - 19.00s, 150f)
+# ---------------------------------------------------------------- a4 (14.00 - 19.00s, 150f): INSERT TOMBOL + REAKSI PENONTON CHEER->KAGET!
 def a4():
-    crowd, debu = panggung_terbuka("kaget")
+    c_cheer, c_kaget, debu = panggung_terbuka(dua_crowd=True, fg_crowd=True)
     pod, pintu, l_siap, l_merah, l_hijau, _ = kapsul_waktu((0.0, 1.75, 0.0), layar_mode="siap")
     prof = Tokoh2D("prof", "profesor", prop_r=("remote", 1.0), nyala=0.14)
     hero = Tokoh2D("hero", "hero", alas="sepatu", nyala=0.22)
     MF = bahan_nyala("flash-portal", "#B8F8FF", 16.0)
     flash = bola((0.0, 1.65, 1.55), 0.1, MF, seg=18)
     flash.visible_shadow = False
-    kam = Kamera(lensa=26, bukaan=2.4)
+    MB = bahan_nyala("btn-glow", "#FF3B30", 14.0)
+    btn_glow = bola((0.0, -0.025, 0.026), 0.052, MB, induk=prof.prop_r, seg=12)
+    btn_glow.visible_shadow = False
+    kam = Kamera(lensa=32, bukaan=2.6)
 
     def perbarui(t):
         anim_debu(debu, t)
         pintu.location[0] = 0.0
         hilang = t >= 2.25
+        # Swap reaksi penonton TEPAT saat kapsul menghilang!
+        for o, bz, ph in c_cheer:
+            o.hide_render = hilang
+            o.location[2] = bz + 0.05 * abs(math.sin(t * 3.4 + ph))
+        for o, bz, ph in c_kaget:
+            o.hide_render = not hilang
+            loncat = 0.24 * math.sin(math.pi * min(1.0, max(0.0, (t - 2.25) / 0.52))) if hilang else 0.0
+            o.location[2] = bz + loncat + 0.04 * abs(math.sin(t * 5.0 + ph))
+
         pod.hide_render = hilang
         for c in pod.children_recursive:
             c.hide_render = hilang
         l_merah.hide_render = True
         l_hijau.hide_render = True
-        hero.akar.hide_render = hilang
-        for c in hero.akar.children_recursive:
-            c.hide_render = hilang
 
         if 1.45 <= t <= 2.65:
             uf = math.sin(math.pi * (t - 1.45) / 1.20)
@@ -134,20 +199,33 @@ def a4():
         else:
             flash.hide_render = True
 
-        sh = 0.03 * math.sin(t * 42.0) * math.exp(-max(0, t - 2.15) * 4.5) if t > 1.8 else 0.0
+        # Kilau tombol remote tepat saat ditekan (t=1.05-1.60s)
+        btn_glow.hide_render = not (1.05 <= t <= 1.60)
+
+        sh = 0.032 * math.sin(t * 42.0) * math.exp(-max(0, t - 2.15) * 4.5) if t > 1.8 else 0.0
         prof.atur(
             lok=(-1.12, 0.45, 0.0), arah=8, ekspresi="kaget" if t > 2.4 else "licik",
-            bahu_r=ayun_bahu(t, 1.1, 1.8, 28, 108, 0.25, 0.25, 4.0, 2.0), siku_r=30,
-            bahu_l=-24, siku_l=-22,
+            bahu_r=ayun_bahu(t, 0.20, 1.68, 36, 88, 0.30, 0.25, 4.0, 2.2),
+            siku_r=ayun_bahu(t, 0.20, 1.68, 22, 76, 0.30, 0.25, 2.0, 2.0),
+            bahu_l=-24 if t < 2.25 else -128, siku_l=-22 if t < 2.25 else -32,
         )
-        hero.atur(lok=(0.0, 1.62, 0.35), arah=0, ekspresi="senyum", kedip=True,
+        hero.atur(lok=(0.0, 1.62, 0.362), arah=0, ekspresi="senyum", kedip=True,
                   bahu_r=14, siku_r=12, bahu_l=-14, siku_l=-12)
         if hilang:
             hero.akar.hide_render = True
             for c in hero.akar.children_recursive:
                 c.hide_render = True
-        u = halus(0.0, 5.00, t)
-        kam.lihat(V((0.0, -6.95, 1.82)).lerp(V((0.0, -8.85, 2.25)), u) + V((sh, 0, sh * 0.7)), V((0.0, 1.55, 1.78)), fokus=(0.0, 0.85, 1.5))
+
+        if t < 1.55:
+            # Close-up insert: wajah Profesor + tangan mengangkat remote & tombol merah menyala!
+            kam.o.data.lens = 34
+            ui = halus(0.0, 1.55, t)
+            kam.lihat(V((-1.38, -2.55, 1.38)).lerp(V((-1.34, -2.20, 1.32)), ui), V((-1.32, 0.43, 1.28)), fokus=(-1.35, 0.43, 1.26))
+        else:
+            # Whip pullback ke panggung lebar untuk ledakan teleportasi & reaksi penonton!
+            kam.o.data.lens = 26
+            u = halus(1.55, 5.00, t)
+            kam.lihat(V((0.0, -6.95, 1.82)).lerp(V((0.0, -9.05, 2.22)), u) + V((sh, 0, sh * 0.7)), V((0.0, 1.55, 1.78)), fokus=(0.0, 0.85, 1.5))
 
     return perbarui, 150 / 30
 
@@ -166,7 +244,7 @@ def b1():
         if t < 2.2:
             uw = halus(0.65, 2.2, t)
             gw = ayun_jalan(t - 0.65, freq=2.4, amp=20.0)
-            z_h = 0.35 * (1.0 - halus(0.65, 1.45, t))
+            z_h = 0.362 * (1.0 - halus(0.65, 1.45, t))
             hero.atur(lok=(-0.25 + 0.65 * uw, 1.68 - 1.38 * uw, z_h), arah=0, hadapan="depan", ekspresi="senyum" if t < 1.35 else "kaget", **gw)
         else:
             hero.atur(
@@ -182,7 +260,7 @@ def b1():
     return perbarui, 135 / 30
 
 
-# ---------------------------------------------------------------- b1b (23.50 - 26.20s, 81f): SWEEP CRANE HUTAN RAKSASA
+# ---------------------------------------------------------------- b1b (23.50 - 26.20s, 81f)
 def b1b():
     debu = hutan_amazon("pagi")
     kapsul_waktu((-0.45, 1.95, 0.0), layar_mode="siap")
@@ -199,7 +277,7 @@ def b1b():
     return perbarui, 81 / 30
 
 
-# ---------------------------------------------------------------- b2 (26.20 - 30.00s, 114f): PANIK MENEKAN TOMBOL
+# ---------------------------------------------------------------- b2 (26.20 - 30.00s, 114f)
 def b2():
     debu = hutan_amazon("pagi")
     _, pintu, l_siap, l_merah, _, _ = kapsul_waktu((-0.55, 1.75, 0.0), layar_mode="siap")
@@ -226,7 +304,7 @@ def b2():
     return perbarui, 114 / 30
 
 
-# ---------------------------------------------------------------- b2b (30.00 - 34.80s, 144f): LAYAR MERAH 24 JAM & PINTU MEMBANTING
+# ---------------------------------------------------------------- b2b (30.00 - 34.80s, 144f)
 def b2b():
     debu = hutan_amazon("pagi")
     _, pintu, _, _, _, _ = kapsul_waktu((-0.55, 1.75, 0.0), layar_mode="merah")

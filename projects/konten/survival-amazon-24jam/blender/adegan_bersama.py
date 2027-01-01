@@ -1,6 +1,7 @@
-"""Aset bersama Blender 5.2 EEVEE untuk Terdampar 24 Jam di Hutan Amazon (Full 175s).
+"""Aset bersama Blender 5.2 EEVEE untuk Terdampar 24 Jam di Hutan Amazon (v3 Master Quality).
+- Anti Z-fighting ketat (selisih >= 2-4 cm pada setiap lapisan lantai sejajar!)
 - Kapsul mesin waktu BERONGGA 220° via bmesh (interior terlihat jelas di balik pintu kaca bening!)
-- Panggung terbuka luar ruangan pagi (+ mode sepi tanpa penonton untuk ending)
+- Panggung terbuka luar ruangan pagi (+ foreground crowd-POV, mode dua_crowd untuk reaksi real-time, mode sepi untuk ending)
 - Hutan Amazon PBR 5-lapis (mode: pagi, mendung, malam, fajar)
 """
 import os, sys, math, random
@@ -39,7 +40,6 @@ def buat_kaca(nama="kaca-kapsul", warna=(0.68, 0.92, 1.0, 1.0), alfa=0.07):
 
 
 def _buat_cangkang_berongga(nama, r_in, r_out, z0, z1, deg_mulai, deg_akhir, seg, mat, induk=None):
-    """Dinding tabung melengkung BERONGGA tertutup rapi (220° belakang, terbuka depan -Y)."""
     bm = bmesh.new()
     rings_in_b, rings_in_t, rings_out_b, rings_out_t = [], [], [], []
     for i in range(seg + 1):
@@ -54,7 +54,6 @@ def _buat_cangkang_berongga(nama, r_in, r_out, z0, z1, deg_mulai, deg_akhir, seg
         bm.faces.new((rings_in_b[i + 1], rings_in_b[i], rings_in_t[i], rings_in_t[i + 1]))
         bm.faces.new((rings_out_t[i], rings_out_t[i + 1], rings_in_t[i + 1], rings_in_t[i]))
         bm.faces.new((rings_in_b[i], rings_in_b[i + 1], rings_out_b[i + 1], rings_out_b[i]))
-    # Tutup ujung kiri & kanan agar solid dan bebas bocor cahaya
     bm.faces.new((rings_in_b[0], rings_out_b[0], rings_out_t[0], rings_in_t[0]))
     bm.faces.new((rings_out_b[-1], rings_in_b[-1], rings_in_t[-1], rings_out_t[-1]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
@@ -62,7 +61,7 @@ def _buat_cangkang_berongga(nama, r_in, r_out, z0, z1, deg_mulai, deg_akhir, seg
 
 
 def kapsul_waktu(lok=(0.0, 1.75, 0.0), layar_mode="siap"):
-    """Kapsul mesin waktu BERONGGA 220°: tidak ada silinder padat di tengah! Hero tampak utuh berdiri di dalam."""
+    """Kapsul mesin waktu BERONGGA 220° (anti Z-fighting: setiap lapisan lantai berselisih >= 1,5 cm)."""
     PERAK = bahan("pod-perak", "#D4DEE8", 0.22, "#B0BECE", 10.0, 0.07, Metallic=0.76, Coat_Weight=0.80, ao=0.45, kasar_var=0.11, fresnel=0.28)
     DALAM = bahan("pod-dalam", "#18283B", 0.36, "#101B29", 12.0, 0.08, Metallic=0.68, ao=0.52, kasar_var=0.14)
     GUN = bahan("pod-gun", "#1F2A36", 0.34, "#141C24", 10.0, 0.12, Metallic=0.82, ao=0.52, kasar_var=0.14, fresnel=0.22)
@@ -75,45 +74,37 @@ def kapsul_waktu(lok=(0.0, 1.75, 0.0), layar_mode="siap"):
     aksen = RED if layar_mode == "merah" else (GREEN if layar_mode == "hijau" else CYAN)
 
     g = kosong("kapsul-waktu", None, lok)
-    # Dasar pijakan + cincin LED lantai dalam & luar
-    tabung((0, 0, 0.0), (0, 0, 0.18), 1.02, GUN, g, 32, 0.02)
-    cincin((0, 0, 0.19), 0.96, 0.042, aksen, g, (0, 0, 1), 32)
-    tabung((0, 0, 0.18), (0, 0, 0.34), 0.86, PERAK, g, 32, 0.02)
-    # Lantai dalam berongga bercahaya tipis
-    cincin((0, 0.02, 0.352), 0.56, 0.022, aksen, g, (0, 0, 1), 28)
-    tabung((0, 0.02, 0.34), (0, 0.02, 0.35), 0.58, DALAM, g, 28, 0.0)
+    # Dasar pijakan terpisah bersih: base z=0.01..0.17 | pod step z=0.18..0.335 | lantai dalam z=0.348..0.362 | ring z=0.368
+    tabung((0, 0, 0.01), (0, 0, 0.17), 1.02, GUN, g, 32, 0.02)
+    cincin((0, 0, 0.188), 0.96, 0.040, aksen, g, (0, 0, 1), 32)
+    tabung((0, 0, 0.18), (0, 0, 0.335), 0.86, PERAK, g, 32, 0.02)
+    tabung((0, 0.02, 0.348), (0, 0.02, 0.362), 0.58, DALAM, g, 28, 0.0)
+    cincin((0, 0.02, 0.368), 0.56, 0.020, aksen, g, (0, 0, 1), 28)
 
-    # Cangkang lengkung BERONGGA 220° di belakang (+Y), terbuka lebar 140° ke depan (-Y)
-    _buat_cangkang_berongga("pod-shell-luar", 0.64, 0.78, 0.34, 2.52, -20.0, 200.0, 28, PERAK, induk=g)
-    _buat_cangkang_berongga("pod-shell-dalam", 0.61, 0.645, 0.38, 2.46, -14.0, 194.0, 24, DALAM, induk=g)
+    _buat_cangkang_berongga("pod-shell-luar", 0.64, 0.78, 0.345, 2.52, -20.0, 200.0, 28, PERAK, induk=g)
+    _buat_cangkang_berongga("pod-shell-dalam", 0.61, 0.642, 0.38, 2.46, -14.0, 194.0, 24, DALAM, induk=g)
 
-    # Rusuk LED vertikal interior (memberi kedalaman ruang di belakang Hero!)
     for deg in (25, 65, 115, 155):
         ar = math.radians(deg)
-        rx, ry = 0.595 * math.cos(ar), 0.595 * math.sin(ar)
+        rx, ry = 0.592 * math.cos(ar), 0.592 * math.sin(ar)
         tabung((rx, ry, 0.42), (rx, ry, 2.38), 0.018, WARM_INT if layar_mode == "siap" else aksen, g, 8, 0)
-    # Cincin horizontal dalam belakang
     for rz in (0.95, 1.55, 2.15):
         pts = [(0.602 * math.cos(math.radians(d)), 0.602 * math.sin(math.radians(d)), rz) for d in range(-12, 193, 12)]
         tali(pts, 0.016, GUN, induk=g)
-    # Panel konsol kontrol kecil di dinding dalam kanan (tidak menghalangi Hero di tengah)
     kons = kotak((0.46, 0.24, 1.24), (0.14, 0.28, 0.34), GUN, induk=g, tumpul=0.01)
     kons.rotation_euler = (0.0, 0.0, math.radians(-28))
     btn = bola((0.42, 0.16, 1.28), 0.032, aksen, (0.8, 0.8, 0.8), induk=g, seg=10)
     btn.visible_shadow = False
 
-    # Kubah atas datar di z=2.52 ke atas (tidak menjorok turun menutupi kepala Hero!)
-    tabung((0, 0.04, 2.50), (0, 0.04, 2.58), 0.82, GUN, g, 32, 0.01)
-    bola((0, 0.04, 2.64), 0.80, PERAK, (1.0, 0.98, 0.34), induk=g, seg=24)
-    cincin((0, 0.04, 2.60), 0.79, 0.042, aksen, g, (0, 0, 1), 32)
+    tabung((0, 0.04, 2.53), (0, 0.04, 2.60), 0.82, GUN, g, 32, 0.01)
+    bola((0, 0.04, 2.66), 0.80, PERAK, (1.0, 0.98, 0.34), induk=g, seg=24)
+    cincin((0, 0.04, 2.62), 0.79, 0.042, aksen, g, (0, 0, 1), 32)
 
-    # Bingkai pintu depan + strip LED vertikal
     for sx in (-0.64, 0.64):
-        kotak((sx, -0.46, 1.42), (0.12, 0.26, 2.18), GUN, induk=g, tumpul=0.02)
-        kotak((sx, -0.60, 1.42), (0.042, 0.04, 1.98), aksen, induk=g, tumpul=0)
+        kotak((sx, -0.46, 1.44), (0.12, 0.26, 2.14), GUN, induk=g, tumpul=0.02)
+        kotak((sx, -0.60, 1.44), (0.042, 0.04, 1.96), aksen, induk=g, tumpul=0)
     kotak((0, -0.46, 2.48), (1.42, 0.26, 0.16), GUN, induk=g, tumpul=0.02)
 
-    # Pintu kaca geser super-bening (alfa=0.07)
     pintu = kosong("pintu-kapsul", g, (0.0, -0.58, 1.40))
     pk = kotak((0, 0, 0), (1.14, 0.025, 2.04), KACA, induk=pintu, tumpul=0)
     pk.visible_shadow = False
@@ -122,7 +113,6 @@ def kapsul_waktu(lok=(0.0, 1.75, 0.0), layar_mode="siap"):
     kotak((0, 0, 1.02), (1.18, 0.065, 0.065), GUN, induk=pintu, tumpul=0)
     kotak((0, 0, -1.02), (1.18, 0.065, 0.065), GUN, induk=pintu, tumpul=0)
 
-    # Tiang & 3 layar tajam di atas kapsul (dinaikkan agar tidak terpotong kubah!)
     kotak((0, -0.46, 2.76), (0.44, 0.12, 0.32), GUN, induk=g, tumpul=0.01)
     l_siap = bidang_cetak("ly-siap", "layar_siap.png", 1.42, 0.71, p=(0.0, -0.60, 3.22), nyala=1.08, murni=True, induk=g)
     l_merah = bidang_cetak("ly-merah", "layar_merah_24jam.png", 1.42, 0.71, p=(0.0, -0.60, 3.22), nyala=1.22, murni=True, induk=g)
@@ -171,8 +161,8 @@ def _tiang_lampu_plaza(p_list):
         tali([(x1, y1, 4.28), (xm, ym, 3.72), (x2, y2, 4.28)], 0.015, BESI)
 
 
-def panggung_terbuka(crowd_mode="cheer", sepi=False):
-    """Panggung terbuka luar ruangan pagi cerah keemasan bertekstur PBR, gedung modern detail, langit fisik & bokeh 3-bidang."""
+def panggung_terbuka(crowd_mode="cheer", sepi=False, dua_crowd=False, fg_crowd=False):
+    """Panggung terbuka luar ruangan pagi (ZERO Z-fighting: RUMPUT top -0.58 | PLAZA top -0.55 | SKIRT top -0.04 | DECK top 0.00)."""
     dasar._BAHAN.clear()
     langit_fisik(elevasi_deg=15.0, putar_deg=52.0, kuat=0.11, udara=1.25, ozon=2.1, awan=(0.52, 0.76))
 
@@ -184,16 +174,17 @@ def panggung_terbuka(crowd_mode="cheer", sepi=False):
     STEEL = bahan("stage-truss", "#C4CFD9", 0.28, Metallic=0.86, ao=0.42, kasar_var=0.12)
     AWAN = bahan_nyala("awan-siang", "#FFFFFF", 1.15, 0.82)
 
-    kotak((0, 12.0, -0.62), (96, 86, 0.14), RUMPUT, tumpul=0)
-    kotak((0, 4.0, -0.58), (30, 20, 0.06), PLAZA, tumpul=0)
+    # Anti Z-fighting ketat >= 3 cm antar semua lapisan sejajar!
+    kotak((0, 12.0, -0.65), (96, 86, 0.14), RUMPUT, tumpul=0)      # top = -0.58
+    kotak((0, 4.0, -0.565), (30, 20, 0.03), PLAZA, tumpul=0)       # bot = -0.58? No, bot=-0.58 top=-0.55 (offset 3 cm dari rumput!)
 
-    kotak((0, 1.35, -0.275), (6.8, 4.4, 0.55), SKIRT, tumpul=0.03)
-    kotak((0, 1.35, -0.02), (6.95, 4.55, 0.04), DECK, tumpul=0.015)
-    kotak((0, -0.88, -0.06), (6.95, 0.08, 0.08), GOLD, tumpul=0)
-    kotak((0, -0.88, -0.51), (6.95, 0.08, 0.08), GOLD, tumpul=0)
+    kotak((0, 1.35, -0.295), (6.8, 4.4, 0.51), SKIRT, tumpul=0.03) # bot = -0.55, top = -0.04 (4 cm di bawah DECK!)
+    kotak((0, 1.35, -0.02), (6.95, 4.55, 0.04), DECK, tumpul=0.015) # bot = -0.04, top = 0.00!
+    kotak((0, -0.90, -0.06), (6.95, 0.06, 0.08), GOLD, tumpul=0)
+    kotak((0, -0.90, -0.50), (6.95, 0.06, 0.08), GOLD, tumpul=0)
     for sx in (-2.6, 2.6):
-        kotak((sx, -1.08, -0.22), (1.1, 0.42, 0.18), DECK, tumpul=0.01)
-        kotak((sx, -1.36, -0.40), (1.1, 0.42, 0.18), DECK, tumpul=0.01)
+        kotak((sx, -1.14, -0.22), (1.1, 0.42, 0.18), DECK, tumpul=0.01)
+        kotak((sx, -1.46, -0.40), (1.1, 0.42, 0.18), DECK, tumpul=0.01)
 
     for sx in (-3.1, 3.1):
         tabung((sx, 2.85, -0.55), (sx, 2.85, 5.15), 0.11, STEEL, None, 12, 0)
@@ -241,10 +232,9 @@ def panggung_terbuka(crowd_mode="cheer", sepi=False):
 
     matahari(9.2, "#FFD88E", (66, 0, 52), 1.4)
 
-    crowd = []
+    cr_xy = []
     if not sepi:
         rng = random.Random(210)
-        cr_xy = []
         for row_y, n_row, x_span in ((3.95, 12, 7.6), (5.55, 14, 9.2)):
             for i in range(n_row):
                 x = -x_span + (2 * x_span / max(1, n_row - 1)) * i + rng.uniform(-0.18, 0.18)
@@ -253,8 +243,10 @@ def panggung_terbuka(crowd_mode="cheer", sepi=False):
                 if row_y < 4.5 and abs(x) < 0.9:
                     continue
                 cr_xy.append((x, row_y + rng.uniform(-0.15, 0.15), -0.55, rng.uniform(-8, 8)))
-        pref = "crowd_kaget" if crowd_mode == "kaget" else "crowd_cheer"
-        crowd = sebar_kerumunan(cr_xy, pref, benih=21, nyala=0.08)
+        if fg_crowd:
+            # Baris penonton foreground (kiri & kanan, koridor tengah bersih untuk POV acara!)
+            for fx, fy, fz in ((-2.85, -4.15, -0.55), (-2.15, -4.65, -0.55), (2.20, -4.55, -0.55), (2.92, -4.05, -0.55)):
+                cr_xy.append((fx, fy, fz, rng.uniform(-10, 10)))
 
     debu = partikel_debu(35, ((-4.0, 4.0), (-3.0, 6.0), (0.4, 3.1)), "#FFF4CC", 3.5, 0.015, benih=11)
     pasang_atmosfer(
@@ -262,23 +254,76 @@ def panggung_terbuka(crowd_mode="cheer", sepi=False):
         lift=(0.95, 0.98, 1.04, 1.0), gamma=(1.01, 1.00, 0.99, 1.0), gain=(1.08, 1.02, 0.92, 1.0),
         mist_mulai=20.0, mist_dalam=48.0, mist_warna="#FFE4BE", mist_kuat=0.22,
     )
+
+    if dua_crowd:
+        c_cheer = sebar_kerumunan(cr_xy, "crowd_cheer", benih=21, nyala=0.08) if cr_xy else []
+        c_kaget = sebar_kerumunan(cr_xy, "crowd_kaget", benih=21, nyala=0.08) if cr_xy else []
+        for o, _, _ in c_kaget:
+            o.hide_render = True
+        return c_cheer, c_kaget, debu
+
+    crowd = []
+    if cr_xy:
+        pref = "crowd_kaget" if crowd_mode == "kaget" else "crowd_cheer"
+        crowd = sebar_kerumunan(cr_xy, pref, benih=21, nyala=0.08)
     return crowd, debu
 
 
-def pohon_banir(lok, skala=1.0, benih=1, me_mahkota=None, me_sulur=None):
+def pohon_banir(lok, skala=1.0, benih=1, me_mahkota=None, me_sulur=None, rot_z=0.0):
+    """Pohon banir bmesh utuh: batang melengkung halus + sirip banir cekung menyatu ke tanah (tanpa kaki tripod!)."""
     rng = random.Random(benih)
-    BARK = bahan("bark-amz", "#4B3624", 0.90, "#2E2015", 16.0, 0.40, ao=0.68, kasar_var=0.22, lumut_atas="#3F6122")
+    BARK = bahan("bark-amz", "#4B3624", 0.90, "#2E2015", 16.0, 0.42, ao=0.68, kasar_var=0.22, lumut_atas="#3F6122")
     MOSS = bahan("moss-amz", "#3E5D22", 0.88, "#283E14", 14.0, 0.30, ao=0.58, kasar_var=0.18)
     g = kosong("pohon-banir", None, lok)
     g.scale = (skala, skala, skala)
-    tabung((0, 0, 0.0), (0.10, 0.06, 11.2), 0.56, BARK, g, 14, 0.08, r2=0.34)
-    for i in range(5):
-        ang = math.radians(i * 72 + rng.uniform(-14, 14))
-        cx, cy = math.cos(ang), math.sin(ang)
-        kapsul((cx * 0.22, cy * 0.22, 2.35 + rng.uniform(-0.25, 0.35)), (cx * 1.48, cy * 1.48, 0.08), 0.28, 0.14, BARK, pipih=0.55, induk=g, seg=14)
-        bola((cx * 1.05, cy * 1.05, 0.28), 0.34, MOSS, (1.4, 1.0, 0.52), induk=g, seg=10)
-    for dx, dy in ((-1.8, -0.4), (1.9, 0.3)):
-        tabung((0.0, 0.0, 5.2 + rng.uniform(-0.3, 0.8)), (dx, dy, 7.6), 0.22, BARK, g, 10, 0, r2=0.10)
+    g.rotation_euler = (0.0, 0.0, math.radians(rot_z))
+
+    # Multi-ring loft batang + 5 sirip banir cekung menyatu (tertanam -0.06 m ke tanah!)
+    alphas = [math.radians(i * 72 + rng.uniform(-12, 12)) for i in range(5)]
+    zs = [-0.06, 0.0, 0.14, 0.30, 0.48, 0.70, 0.95, 1.25, 1.58, 1.95, 2.35, 2.75, 3.3, 4.0, 4.8, 5.7, 6.7, 7.8, 8.9, 9.9, 10.6, 11.2]
+    nseg = 36
+    bm = bmesh.new()
+    rings = []
+    for z in zs:
+        zp = max(0.0, z)
+        cx_t = 0.12 * math.sin(zp * 0.22 + benih)
+        cy_t = 0.07 * math.cos(zp * 0.20 + benih)
+        r_base = 0.48 - 0.14 * (zp / 11.2)
+        flare = (max(0.0, 2.75 - zp) / 2.75) ** 2.35
+        ring = []
+        for s in range(nseg):
+            theta = (2.0 * math.pi * s) / nseg
+            rib = max((max(0.0, math.cos((theta - a) * 0.5)) ** 10) for a in alphas)
+            bark_flute = 0.026 * math.sin(7.0 * theta + zp * 0.65)
+            r = r_base + flare * (0.10 + 0.64 * rib) + bark_flute
+            ring.append(bm.verts.new((cx_t + r * math.cos(theta), cy_t + r * math.sin(theta), z)))
+        rings.append(ring)
+    for iz in range(len(rings) - 1):
+        r0, r1 = rings[iz], rings[iz + 1]
+        for s in range(nseg):
+            sn = (s + 1) % nseg
+            bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    dari_bm(f"banir_trunk_{benih}", bm, BARK, induk=g, mulus=True)
+
+    # Akar rambat rendah menyusuri tanah dari ujung tiap sirip banir + lumut di lembah akar (ujung masuk ke tanah!)
+    for i, a in enumerate(alphas):
+        cx, cy = math.cos(a), math.sin(a)
+        r_pts = [
+            (cx * 0.80, cy * 0.80, 0.12),
+            (cx * 1.12 + cy * 0.07 * (1 if i % 2 == 0 else -1), cy * 1.12 - cx * 0.07 * (1 if i % 2 == 0 else -1), 0.05),
+            (cx * 1.46 + cy * 0.12 * (1 if i % 2 == 0 else -1), cy * 1.46 - cx * 0.12 * (1 if i % 2 == 0 else -1), -0.06),
+        ]
+        tali(r_pts, 0.11, BARK, kecil=0.18, induk=g)
+        ang_mid = a + math.radians(36)
+        mx, my = math.cos(ang_mid) * 0.88, math.sin(ang_mid) * 0.88
+        bola((mx, my, 0.06), 0.22, MOSS, (1.25, 0.95, 0.32), induk=g, seg=10)
+
+    # Cabang atas melengkung alami
+    for dx, dy, hz in ((-1.85, -0.45, 5.2), (1.92, 0.35, 5.8)):
+        tali([(0.06, 0.04, hz), (dx * 0.52, dy * 0.52, hz + 1.15), (dx, dy, hz + 2.35)], 0.20, BARK, kecil=0.45, induk=g)
     if me_mahkota is not None:
         taruh_inst(f"mk_a_{benih}", me_mahkota, (0.0, 0.0, 7.8), rng.uniform(0, 360), (1.18, 1.18, 1.05), induk=g)
         taruh_inst(f"mk_b_{benih}", me_mahkota, (-1.6, -0.3, 6.8), rng.uniform(0, 360), (0.96, 0.96, 0.88), induk=g)
@@ -312,7 +357,7 @@ def hutan_amazon(mode="pagi", nyala_matahari=None):
         vol_c, vol_d = "#5C85C8", 0.011
         lift, gamma, gain = (0.94, 0.98, 1.06, 1.0), (1.03, 1.04, 1.06, 1.0), (0.95, 1.02, 1.12, 1.0)
         mist_c, mist_k = "#3A5F99", 0.24
-        debu_c, debu_k = "#C8FF9E", 6.2  # kunang-kunang malam
+        debu_c, debu_k = "#C8FF9E", 6.2
     elif mode == "fajar":
         langit_fisik(elevasi_deg=8.0, putar_deg=56.0, kuat=0.14, udara=1.55, ozon=2.6, awan=(0.50, 0.78))
         e_sun = nyala_matahari if nyala_matahari is not None else 10.6
@@ -322,7 +367,7 @@ def hutan_amazon(mode="pagi", nyala_matahari=None):
         lift, gamma, gain = (0.97, 0.98, 1.02, 1.0), (1.03, 1.01, 0.98, 1.0), (1.11, 1.01, 0.88, 1.0)
         mist_c, mist_k = "#EBD1B5", 0.30
         debu_c, debu_k = "#FFE0A0", 4.5
-    else:  # pagi cerah (+1 stop lebih segar)
+    else:
         langit_fisik(elevasi_deg=18.0, putar_deg=68.0, kuat=0.18, udara=1.22, ozon=1.8, awan=(0.55, 0.80))
         e_sun = nyala_matahari if nyala_matahari is not None else 12.0
         c_sun, ang_sun = "#FFD888", (56, 0, 68)
@@ -336,8 +381,8 @@ def hutan_amazon(mode="pagi", nyala_matahari=None):
     BATU = bahan("batu-lumut", "#4F5A46", 0.84, "#3A4435", 10.0, 0.32, ao=0.60, kasar_var=0.22, lumut_atas="#3F6122")
     LOG = bahan("kayu-tumbang", "#44301E", 0.88, "#2C1E12", 12.0, 0.38, ao=0.64, kasar_var=0.22, lumut_atas="#3F6122")
 
-    kotak((0, 9.0, -0.05), (60, 52, 0.1), TANAH, tumpul=0)
-    probe_pantul_planar("refl-amz", (0.0, 2.0, 0.012), (10.0, 12.0, 1.0), 0.40)
+    kotak((0, 9.0, -0.05), (60, 52, 0.1), TANAH, tumpul=0)  # top = 0.00
+    probe_pantul_planar("refl-amz", (0.0, 2.0, 0.018), (10.0, 12.0, 1.0), 0.40)
 
     for bx, by, br, sc in ((-2.4, 2.2, 0.28, (1.3, 1.0, 0.62)), (2.5, 2.0, 0.32, (1.4, 1.05, 0.65)),
                            (-3.1, 4.8, 0.42, (1.5, 1.1, 0.7)), (3.3, 4.4, 0.36, (1.3, 1.0, 0.62)),

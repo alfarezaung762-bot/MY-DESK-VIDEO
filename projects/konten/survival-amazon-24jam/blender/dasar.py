@@ -661,9 +661,19 @@ def jalankan(ADEGAN):
         n = i + 1
     else:
         n = 0
+        raw_perf = os.environ.get("PERFORMA")
+        if raw_perf is not None:
+            performa = max(50, min(100, int(raw_perf)))
+        else:
+            performa = 50 if os.environ.get("SANTAI") == "1" else 80
         for f in range(round(durasi * FPS)):
             berkas = os.path.join(keluar, f"{f + 1:04d}.png")
             if not os.path.exists(berkas):
+                tf0 = time.time()
                 gambar(f / FPS, berkas)
+                dt_f = time.time() - tf0
                 n += 1
+                if performa < 100:
+                    jeda_f = dt_f * ((100.0 / performa) - 1.0)
+                    time.sleep(min(jeda_f, 12.0))
     print(f"HASIL {nama} {cara} {n} gambar, durasi {durasi:.2f}, waktu {time.time() - t0:.1f} detik", flush=True)
