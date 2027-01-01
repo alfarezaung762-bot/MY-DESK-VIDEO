@@ -1,6 +1,6 @@
 # Gaya: Hybrid 2D-in-3D (Blender EEVEE)
 
-Gaya **opsional, tergantung naskah**: karakter sprite 2D bergaris tepi tebal (*bold-outline*) hidup di dalam dunia 3D PBR yang kaya cahaya, bayangan, pantulan, dan properti mikro.
+Gaya **3D Real Setup 2** (gaya video mesin waktu) di [katalog-gaya.md](katalog-gaya.md) (**opsional, tergantung naskah**): karakter sprite stikman 2D kustom bergaris tepi tebal (*bold-outline*) hidup di dalam dunia 3D PBR yang kaya cahaya, bayangan, pantulan, dan properti mikro. Wajib dipadukan dengan [resep-realisme-3d.md](resep-realisme-3d.md) dan [mekanik-animasi.md](mekanik-animasi.md).
 
 - **Patokan demo singkat:** `explore/video/uji-hybrid-3dtk-v3-1080p30.mp4` (`1080×1920`, `30 fps`, `~1,9 dtk/frame` di RTX 2060 SUPER `16 spp`).
 - **Patokan produksi penuh:** `projects/konten/habiskan-23-triliun/` → `explore/video/habiskan-23-triliun-full-v2-1080p30.mp4` (`1080×1920`, `30 fps`, `177 dtk`, `28` adegan, `5.310` frame, rata-rata `~1,17 dtk/frame` di RTX 2060 SUPER `16 spp` dengan *shared-mesh instancing*).
@@ -17,20 +17,22 @@ Selalu sesuaikan pilihan gaya dengan kebutuhan naskah — jangan memaksakan satu
 
 ## Empat pilar teknis
 
-### 1. Dunia 3D PBR yang hidup (Blender 5.2 EEVEE)
-- **Wajib baca & terapkan [resep-realisme-3d.md](resep-realisme-3d.md)** — jangan membuat gedung latar dari kotak polos tanpa jendela/lis/atap, dan **dilarang** memakai garis tepi hitam kartun (`stroke`) pada tekstur daun/rumput/tanah 3D (garis tebal 2D hanya untuk karakter & papan UI).
-- Warna: **AgX (`AgX - Punchy`)** + Compositor `ColorBalance` (bayangan biru sejuk vs sorot emas hangat) untuk suasana sinematik semi-realistis (`16–20 sampel`, `1080×1920`).
-- Material berlapis: **`ao >= 0.45`** dan **`kasar_var >= 0.14`** aktif bawaan di `bahan()`, *wet/dry puddle mask* pada lantai basah, *slope moss splatting* (`lumut_atas`) pada batu/akar, `LightProbe (PLANE)` untuk refleksi planar, dan **`ShaderNodeBsdfTranslucent`** agar daun/terpal ditembus sinar matahari.
-- Cahaya & atmosfer: langit fisik `MULTIPLE_SCATTERING` + kontras hangat–dingin (tanpa lampu isi depan berlebih), **`kabut_volumetrik()`** (`VolumeScatter`, `use_volumetric_shadows=True`) + **Mist Pass** + DOF 3-bidang (`f/2.0–2.6` + rumput *foreground* buram dekat lensa), *Compositor Glare* **Fog Glow**, dan partikel debu cahaya melayang.
+### 1. Dunia 3D PBR yang hidup (Blender 5.2 EEVEE — Standar v5 Opsi 2)
+- **Wajib baca & terapkan [resep-realisme-3d.md](resep-realisme-3d.md)** (16 teknik master) — jangan membuat gedung latar dari kotak polos tanpa jendela/lis/atap (pakai `kit/blender/properti_hd.py`), dan **dilarang** memakai garis tepi hitam kartun (`stroke`) pada tekstur daun/rumput/tanah 3D (garis tebal 2D hanya untuk karakter & papan UI).
+- Warna (**bawaan v5 — Opsi 2 High-Key**): **`Khronos PBR Neutral`** tanpa kabut (`alam.terapkan_view(scene)`, wajib dipanggil **setelah** `dasar.siapkan(...)` karena `dasar.siapkan` mereset ke `AgX`). Preset terang natural: `rimba_pagi` (`exp=0.20`), `siang_cerah` (`exp=0.08`), `aerial_cerah` (`exp=0.12`). *(Untuk adegan malam/gelap moody, `AgX - Punchy` + `ColorBalance` & `kabut_volumetrik()` tetap boleh dipakai sesuai naskah.)*
+- Material & botani HD `1024×1024`: gunakan **`kit/blender/buat_tekstur_botani.py`** (cutout edge-bled RGB, kulit kayu & tanah hutan seamless periodik FFT, bump, roughness genangan, hazard strip) bersama **`kit/blender/alam.py`** (`bahan_sprig_botani` anti-bug `DITHERED`, `bahan_kulit_kayu_hd`, `bahan_tanah_hutan_hd`, `bahan_paving_plaza_hd`, `paket_botani_opsi2`, `sebar_detail_lantai_hutan`, `buat_daun_terbang`). Tetap gunakan `ao >= 0.45`, `kasar_var >= 0.14`, *wet/dry puddle mask*, *slope moss splatting*, `LightProbe (PLANE)`, dan `ShaderNodeBsdfTranslucent`.
+- Cahaya & atmosfer: langit fisik `MULTIPLE_SCATTERING` terang natural tanpa dominan kuning, *Compositor Glare* **Fog Glow** tipis, partikel debu/daun melayang tertiup `SistemAngin`, dan DOF 3-bidang (`f/2.0–2.6` + rumput *foreground* buram dekat lensa).
 
-### 2. Karakter 2D *bold-outline* bertinggi dewasa seragam
-- Gunakan panduan [laki-muda.md](../karakter/laki-muda.md) atau buat variasi tokoh dewasa dengan **skala meter-per-piksel identik** (`0,001875 m/px`) dan ukuran kepala setara agar tidak ada tokoh dewasa yang terlihat seperti anak kecil.
-- Selalu beri **bayangan kontak lembut** tepat di bawah alas kaki, dan kunci titik bawah telapak kaki saat animasi bernapas (`z_tengah = z_lantai + skala_tinggi × aktif_m`) supaya sol sepatu tidak tenggelam maupun melayang.
+### 2. Karakter 2D *bold-outline* 2× HD & bertinggi dewasa seragam
+- Gunakan panduan [laki-muda.md](../karakter/laki-muda.md) dengan **standar upgrade v5**: generator **`kit/blender/buat_sprite_hd.py`** (`2× HD`, skala **`SKALA_PX_HD = 0.0009375 m/px`**) dan ukuran kepala setara antar tokoh dewasa agar tidak ada yang terlihat seperti anak kecil.
+- Untuk proyek lama berbasis `Tokoh2D` (`1×`), skala tetap `0,001875 m/px` — **jangan** mencampur `1×` dan `2×` tanpa menyesuaikan skala meter-per-piksel.
+- Selalu beri **bayangan kontak lembut** tepat di bawah alas kaki, dan kunci titik bawah telapak kaki saat animasi bernapas/jalan/lari (`tanam_kaki=True`) supaya sol sepatu tidak tenggelam maupun melayang.
 - Saat memutar bidang karakter sedikit ke arah kamera, cek tepi kiri/kanannya tidak menembus bangku, meja, atau tiang di dekatnya.
 
-### 3. Gerak halus berbasis pivot sendi (*smooth*)
-- **Wajib pisahkan bagian bergerak** menjadi beberapa bidang anak ber-pivot tepat di sendinya (`bahu`, `siku`, `leher`, `pinggul`) dengan offset kedalaman tipis (`±0,004–0,008 m`):
-  - Ayunan tangan, lambaian, mengangkat barang, dan anggukan kepala digerakkan **kontinu tiap frame** memakai kurva *easing* (`halus()`, ancang-ancang + redaman lembut).
+### 3. Gerak halus berbasis pivot sendi & badan 2.5D berisi (`TokohBerisi`)
+- **Standar v5:** gunakan **`kit/blender/gerak_badan.py`** (`TokohBerisi` + `bidang_berisi` single-sheet cembung `8×8` **tanpa `SOLIDIFY`**) agar dada, bahu, dan kepala tampak berisi alami tanpa pinggiran hitam ganda. Pastikan sambungan siku rapat (`p_siku = 186 * SKALA_PX_HD`, `bahu_r/l = ±0.150`).
+- Pisahkan bagian bergerak menjadi beberapa bidang anak ber-pivot tepat di sendinya (`bahu`, `siku`, `leher`, `pinggul`) dengan offset kedalaman tipis (`±0,004–0,008 m`):
+  - Ayunan tangan, lambaian, mengangkat barang, squash-stretch dada, *shoulder shrug*, *head lag*, *waddle*, dan lari samping (`siklus_lari_samping`) digerakkan **kontinu tiap frame** memakai kurva *easing* (`halus()`, ancang-ancang + redaman lembut).
   - *Frame swap* 1 frame **hanya** untuk kedip mata (`0,12–0,14 dtk`) atau perubahan ekspresi wajah singkat.
 - Jangan menukar 1 PNG badan utuh untuk menggerakkan tangan karena hasilnya terlihat patah/melompat.
 
@@ -39,6 +41,20 @@ Selalu sesuaikan pilihan gaya dengan kebutuhan naskah — jangan memaksakan satu
 - Sebelum memodelkan objek 3D kompleks (kendaraan, kipas, gerobak, bangunan), **periksa foto referensi dunia nyata** agar siluet dan proporsinya tidak kaku seperti kotak.
 - **Pisahkan mesh dan titik pivot** untuk setiap bagian benda yang bergerak (setang, roda, baling-baling, pintu) sebagai objek anak terpisah supaya benda bisa bergerak mengikuti hukum fisika nyata.
 - Ikuti aturan sudut kamera, **Formula Skala Massal 3-Lapis** (instancing palet uang, kerumunan warga, armada kapal sampai cakrawala), dan **Latar Belakang Hidup 5-Lapis** di [kamera/sinematografi.md](../kamera/sinematografi.md).
+
+## Kit Aset HD v5 (`kit/blender/`)
+
+Seluruh peningkatan kualitas v5 (Opsi 2 High-Key, botani/PBR `1024px`, sprite `2× HD`, karakter 2.5D berisi, & properti/gedung HD) sudah dipromosikan menjadi **6 modul daur ulang** di `kit/blender/` — pakai langsung untuk video baru:
+
+| Modul | Peran utama |
+|---|---|
+| `kit/blender/kamera.py` | Rig kamera sinematik (`tembak`, `crane`, `orbit_aman`, `dolly_zoom`, `getar_bermotivasi`, `potong_shot`) |
+| `kit/blender/alam.py` | `SistemAngin`, `terapkan_view` (`Khronos PBR Neutral` Opsi 2, nol kabut), `bahan_sprig_botani`, `bahan_kulit_kayu_hd`, `bahan_tanah_hutan_hd`, `bahan_paving_plaza_hd`, `paket_botani_opsi2`, `sebar_detail_lantai_hutan`, `buat_daun_terbang` |
+| `kit/blender/buat_tekstur_botani.py` | Generator 17 tekstur PBR `1024×1024` (botani edge-bled, bark/soil FFT seamless, hazard strip) |
+| `kit/blender/buat_sprite_hd.py` | Generator sprite `2× HD` (`buat_paket_hero_hd`, `buat_paket_profesor_hd`, `make_spanduk_sunburst_hd`, `make_layar_hud_hd`, CLI `--out`) |
+| `kit/blender/gerak_badan.py` | Karakter 2.5D berisi (`TokohBerisi`, `bidang_berisi` tanpa `SOLIDIFY`, `napas_berisi`, `ekspresi_bicara`, `siklus_jalan_berisi`, `siklus_lari_samping`, `reaksi_berisi`, `tanam_kaki=True`) |
+| `kit/blender/properti_hd.py` | Properti & arsitektur HD (`gedung_hd`, `truss_panggung_x`, `panel_generator_hd`, `pot_tanaman_terakota`, `stanchion_pembatas`, `bendera_segitiga_berangin`, `bahan_hazard_silinder`, `bahan_emisi_hd`) |
+| `kit/blender/koreografi.py` | Koreografi prosedural `perbarui(t)`: *sky-drop* + efek darat, susun puzzle pohon/properti bertahap (`daftar_susun_stagger`), garis ukur 1-titik (`GarisUkurTitik`), `pop_overshoot`, & `kurva_tumbuh` ([koreografi-susun.md](koreografi-susun.md)) |
 
 ## Arsitektur & Aturan Teknis Produksi Penuh (template `habiskan-23-triliun`)
 
@@ -77,6 +93,7 @@ Saat membuat video Hybrid 2D-in-3D baru, **salin kerangka dari `projects/konten/
 4. Naskah yang menyebut jumlah besar (*ratusan/ribuan/jutaan/triliunan*) memakai **zoom-out/crane + instancing skala massal** dan latar belakang terisi **4–5 lapis hidup** (bukan dinding polos/2 orang).
 5. Tidak ada tangan/prop menembus bangku, meja, atau tiang; tidak ada mobil/benda depan menutupi tokoh; teks surat/HP tidak memudar terkena lampu warna; `prop.hide_render` diatur **setelah** `atur()`.
 6. Sol sepatu/sandal menapak utuh di bayangan lantai dan margin tepi layar aman sampai akhir gerakan kamera.
-7. Untuk video panjang (`15–30` adegan), buat **contact sheet pre-check** (2 frame per adegan `270×480 8 spp` lewat `ffmpeg xstack`) + 2 frame uji `1080×1920`, periksa semuanya sebelum render penuh.
-8. Pastikan seluruh elemen HUD/saldo (`#saldo`, `#s-angka`, `#s-hari`, `.dlt`, `.lbl`, `.kata`) masuk ke selector snapshot `rakit.mjs` agar perubahan angka dan warna status ikut terekam.
-9. Jika render sempat terhenti/restart, periksa integritas decode tiap PNG yang sudah tersimpan sebelum digabung dengan `ffmpeg` (`-frames` wajib pas `durasi × fps`, `SCENE_JUMPS` sesuai pergantian adegan).
+7. Untuk video panjang (`15–37` adegan), buat **contact sheet pre-check** + **strip gerak 4 frame (`awal`, `1/3`, `2/3`, `akhir`)** pada setiap adegan aksi fisika, arah gerak hewan, interaksi penonton, dan lantai panggung rawan *Z-fighting* + minimal 4 gambar uji `1080×1920`, periksa semuanya sebelum render penuh.
+8. Pastikan seluruh bidang datar sejajar punya jarak bersih **`>= 0,02 m`** (anti *Z-fighting* lantai berkedip hitam), ruang yang dimasuki tokoh memakai **cangkang berongga `bmesh` 220°** (bukan silinder padat), dan arah gerak hewan/ikan lolos cek *forward dot product* (`rot_z = +90°` untuk gerak `+X` bila mesh menghadap `-Y`).
+9. Pastikan seluruh elemen HUD/saldo (`#saldo`, `#hud`, `#h-angka`, `#h-lokasi`, `.dlt`, `.lbl`, `.kata`) masuk ke selector snapshot `rakit.mjs` agar perubahan angka dan warna status ikut terekam.
+10. Jika render sempat terhenti/restart, periksa integritas decode tiap PNG yang sudah tersimpan sebelum digabung dengan `ffmpeg` (`-frames` wajib pas `durasi × fps`, `SCENE_JUMPS` sesuai pergantian adegan).

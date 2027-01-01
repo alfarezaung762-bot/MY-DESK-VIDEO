@@ -14,7 +14,9 @@ Urutan berkas yang wajib dibaca sebelum mulai:
 6. `.agents/skills/buat-video/render/mesin.md`
 7. `naskah-final/README.md` dan isi `naskah-final/001-mancing-tiga-tempat/`
 8. `projects/konten/mancing-tiga-tempat/blender/adegan.py`
-9. `.agents/skills/buat-video/gaya/resep-realisme-3d.md` **(wajib: 12 teknik master realisme 3D & daftar larangan anti-plastik/anti-kotak polos)**
+9. `.agents/skills/buat-video/gaya/resep-realisme-3d.md` **(wajib: 16 teknik master realisme 3D & daftar larangan anti-plastik/anti-kotak polos)**
+10. `.agents/skills/buat-video/qa-otomatis.md` **(wajib: gerbang `kit/blender/gerbang.mjs` lolos untuk setiap adegan sebelum render penuh)**
+11. `.agents/skills/buat-video/gaya/gambar-mengajar.md` **(wajib: papan cerita, kamera, dan latar hidup)**
 
 Ambil 20 gambar dari video patokan `explore/video/mancing-tiga-tempat-v4-1080p60.mp4`, lihat semuanya, lalu samakan kualitas cahaya, warna, komposisi, caption, dan labelnya.
 
@@ -41,6 +43,7 @@ Aturan bertanya ke pemilik (rinciannya di [pertanyaan.md](pertanyaan.md)):
 - **Tinggi karakter konsisten**: semua tokoh dewasa dalam satu adegan wajib memakai tinggi yang tidak terlalu berbeda (sekitar 1,65–1,75 m; selisih antar tokoh dewasa maksimal ~5–10 cm, kecuali anak-anak atau kebutuhan cerita). Untuk karakter sprite 2D dalam dunia 3D, samakan skala meter-per-piksel dan ukuran kepala antar tokoh agar tidak ada yang tampak seperti anak kecil.
 - Sandal jepit putih-biru untuk awal cerita, sepatu merah bersol putih setelah tokoh "naik level". Ganti hanya saat pindah adegan.
 - Wajah mengikuti isi kalimat: kaget, sedih, marah, senyum, atau tertawa (pakai `mulut`, `alis`, `kedip`).
+- **Gaya karakter 2.5D berisi (standar baru v5):** pakai `TokohBerisi` di `kit/blender/gerak_badan.py` (sprite 2× HD anggota tubuh berisi, outline espresso hangat `#2A1F1A`, jala bantal cembung *single-sheet* `8×8` tanpa `SOLIDIFY`, *micro fabric bump*, dan `nyala=0.045` agar cahaya 3D memahat volume badan).
 - Tokoh baru harus ditunjukkan dulu sebagai gambar dan disetujui pemilik.
 
 ## 3. Cara menentukan angle
@@ -74,7 +77,7 @@ Angka pastinya ada di `adegan.py`:
 - **Bawah air**: 36–38 mm, setinggi ikannya, dari 3,2 m maju sampai 1,6 m saat menyerang.
 - Kamera selalu bergerak pelan: maju 5–15% dari jaraknya selama satu adegan.
 - Saat ada sambaran, beri guncangan 0,02 m yang cepat hilang.
-- Layar dihitung `720x1280`: label di `y` 120–340, caption di `y` 905–1030, wajah dan benda utama di antaranya.
+- Layar dihitung `720x1280`: label di `y` 142–340 (di atas itu tertutup bilah pencarian TikTok/Reels), caption di `y` 905–1030, wajah dan benda utama di antaranya.
 
 ## 5. Gerak
 
@@ -82,16 +85,16 @@ Angka pastinya ada di `adegan.py`:
 - Kejadian utama tepat di kata kuncinya. Ambil detiknya dari `waktu-kata.json`, jangan dikira-kira.
 - Pindah ke adegan baru 0–0,7 detik sebelum kata kuncinya.
 - Pola gerakan: ancang-ancang 0,2 detik, gerakan cepat 0,2–0,3 detik, lalu akibatnya (air muncrat, ikan lain kabur, kamera bergoyang).
-- Selalu ada gerakan kecil: riak air, gelembung, kedip mata 0,12 detik.
+- Selalu ada gerakan kecil: riak air, gelembung, kedip mata 0,12 detik, serta **angin lembut pada pepohonan, semak, sulur, rumput foreground, bendera, dan bayangan *dappled* daun** lewat `SistemAngin` di `kit/blender/alam.py`.
 - Kalau naskah menyebut sifat, perlihatkan sifat itu sedang terjadi. Contoh: "ikan pemburu" harus terlihat memangsa.
 - Semua gerakan dihitung dari waktu `t` saja, supaya render bisa dilanjutkan kalau terhenti.
-- Untuk karakter **Hybrid 2D-in-3D** ([gaya/hybrid-2d-3d.md](gaya/hybrid-2d-3d.md)), pisahkan lengan/tangan/kepala sebagai objek anak ber-pivot di sendi (`bahu`/`siku`/`leher`) dan putar halus tiap frame dengan kurva *easing* — jangan menukar PNG badan utuh untuk mengayunkan tangan (*frame swap* 1 frame hanya untuk kedip mata atau ganti ekspresi).
+- Untuk karakter **Hybrid 2D-in-3D / 2.5D berisi** ([gaya/hybrid-2d-3d.md](gaya/hybrid-2d-3d.md)), pisahkan lengan/tangan/kepala sebagai objek anak ber-pivot di sendi (`bahu`/`siku`/`leher`) dan putar halus tiap frame dengan kurva *easing* — jangan menukar PNG badan utuh untuk mengayunkan tangan (*frame swap* 1 frame hanya untuk kedip mata atau ganti ekspresi). Gunakan helper `kit/blender/gerak_badan.py` (`napas_berisi`, `ekspresi_bicara`, `siklus_jalan_berisi`, `siklus_lari_samping`, `reaksi_berisi`, `tanam_kaki=True`) agar torso ikut bernapas, miring, *squash-and-stretch*, bahu terangkat, dan kepala memiliki *follow-through lag*.
 
 ## 6. Cahaya, warna, dan peningkatan shader
 
-- **EEVEE**, warna **AgX (`AgX - Punchy`)** untuk adegan PBR/Hybrid 3D sinematik (atau **Khronos PBR Neutral** untuk warna cerah kartun penuh), 16–20 sampel, `1080x1920`, bawaan **30 fps** (atau 60 fps kalau dipilih pemilik di `brief.json`; butuh waktu render sekitar dua kali lipat).
+- **EEVEE**, warna default siang/pagi **Opsi 2 — Pagi Segar High-Key (`Khronos PBR Neutral`, `look="None"`, nol kabut/mist)** — plaza terbuka `exposure=0.08`, rimba Amazon `0.20`, aerial `0.12`. **Wajib panggil `alam.terapkan_view(bpy.context.scene)` tepat setelah `dasar.siapkan(...)`** karena `dasar.siapkan(...)` selalu mereset `view_transform` ke `AgX`. (`AgX - Punchy` + kabut volumetrik khusus `mendung`/`malam`/`fajar`.) 12–20 sampel, `1080x1920`, bawaan **30 fps** (atau 60 fps kalau dipilih pemilik di `brief.json`; butuh waktu render sekitar dua kali lipat).
 - **Wajib ikuti [gaya/resep-realisme-3d.md](gaya/resep-realisme-3d.md):** `kasar_var >= 0.14`, `ao >= 0.45`, langit fisik `MULTIPLE_SCATTERING`, `LightProbe (PLANE)` untuk air/genangan, *translucent backlit* pada daun tanpa garis hitam kartun, gedung berdetail jendela/lis/atap, `VolumeScatter` + Mist Pass, DOF 3-bidang (`f/2.0–2.6`), dan `ColorBalance` hangat–dingin di Compositor.
-- **Siang cerah**: matahari `#FFF1DA` kekuatan 5,2 dari samping atas, langit `#2F8FDB` ke `#CFEAF7`.
+- **Siang / pagi cerah (bawaan anti-kekuningan):** gunakan `pasang_cahaya_natural()` di `kit/blender/alam.py` (matahari `#FFF9F0` 5500K netral, *ambient fill* biru sejuk `#CBE4FF`/`#D4ECFF`, bayangan biru-slate terangkat, *sun bloom* lembut, kabut biru-putih tipis — warna putih wajib tetap putih bersih). Warna amber hangat hanya untuk adegan `fajar`/`senja`.
 - **Bawah air**: `kabut_air`, berkas sinar, dan gelembung. Jangan pakai kabut di World karena gambarnya jadi gelap.
 - **Atur cahaya dulu sebelum merinci objek** — menghemat banyak putaran revisi.
 - Warna tokoh harus kontras dengan latarnya.
@@ -134,12 +137,22 @@ Saat merancang adegan di **Blender** maupun **Three.js**, tulis efek yang diingi
 - Caption 1–3 kata, huruf **Fredoka** 58 px, putih bergaris tepi gelap, kata penting kuning `#FFD23F`, muncul 0,12 detik.
 - Label muncul tepat saat katanya diucapkan, sedikit miring. Angka penting dibuat besar.
 - **Batas lebar & posisi label di layar `720×1280`:** `.lbl.besar` maksimal **`48 px`** (teks `<= 20` karakter) dan `.lbl` normal `40 px` (`<= 24` karakter) supaya tidak pernah terpotong tepi layar. Saat ada jam/papan 3D di sepertiga atas layar dan tidak ada `.dlt`, naikkan `top` label ke **`138 px`**.
-- **HUD / papan penghitung hidup (mis. `#saldo`):** tempatkan di `top: 56px` (dukung kelas status `.alert` merah untuk twist panik dan `.hijau` untuk sukses/selesai), dengan delta `.dlt` di `top: 132px`. Pastikan semua selector HUD (`#saldo`, `#s-angka`, `#s-hari`, `.dlt`, `.lbl`, `.kata`) ikut tercantum di fungsi snapshot `rakit.mjs` agar perubahan angka dan warna kelas ikut direkam.
+- **Zona aman Header TikTok & IG Reels (WAJIB, hasil ukur screenshot HP asli):**
+  - **Area mati atas (`0–140 px` pada kanvas `720×1280`, atau `0–210 px` pada `1080×1920`, `~11%` tinggi layar, sekitar `~1,8–2,0 cm` dari tepi atas layar HP):** tertutup status bar & kotak pencarian (*search bar*) TikTok/IG Reels. **DILARANG** menaruh HUD, label, atau tulisan penting di area ini!
+  - **HUD / papan penghitung hidup (mis. `#hud` / `#saldo`):** wajib mulai di **`top: 142px`** (`720×1280`, bukan `56px`!), gaya ramping (`padding: 8px 20px 9px`), dukung kelas status `.alert` merah dan `.hijau` sukses.
+  - **Watermark samar saluran (`#wm`, contoh `@ztxalfa`):** letakkan di **`top: 202px`**, putih transparan `rgba(255, 255, 255, 0.36)`, `Nunito 700 18px`, `letter-spacing: 0.14em`, bayangan tipis halus.
+  - **HUD bersifat opsional:** bila pemilik meminta tanpa `#hud` (contoh `survival-amazon-24jam` v5), naikkan `#wm` ke **`top: 146px`** dan `.dlt`/`.lbl` atas ke **`top: 176px`** (tetap aman di bawah area mati `0–140 px`).
+  - **Delta `.dlt` & label `.lbl` atas:** mulai di **`top: 228px`** (rapi di bawah `#hud` dan watermark).
+  - **Sisi kanan (`right: 0–105px`, `y = 520–1080px`):** area ikon Like/Komen/Share TikTok — hindari teks penting terlalu mepet kanan.
+  - **Caption vs papan 3D bawah:** bila ada papan 3D besar di sepertiga bawah (mis. `f2`), naikkan `.kata` khusus rentang detik itu ke `top: 805px` agar tidak bertabrakan.
+  - Pastikan semua selector HUD (`#hud`, `#h-angka`, `#h-lokasi`, `.dlt`, `.lbl`, `.kata`) ikut tercantum di fungsi snapshot `rakit.mjs`.
 - Suara akhir `-14` sampai `-15 LUFS` dan tidak pecah.
 - Daftar suara standar pemilik untuk sisi lokal maupun Gemini Web (Google TTS: `Puck` kasual-informatif, `Orus`, `Charon`) dan cara mendapatkannya ada di [suara/google-tts.md](suara/google-tts.md).
-- Efek suara buatan sendiri lewat `efek.py`. Tanpa musik berhak cipta.
+- Efek suara standar baru: ikuti **[suara/desain-sfx.md](suara/desain-sfx.md)** memakai rekaman **CC0 nyata** lewat `kit/audio/cari_sfx.py` (`Robj1925/free-sfx-library`, 7.863 file) dan mixer 4-lapis stereo + *VO sidechain ducking* di `kit/audio/mixer_sfx.py`. Tanpa musik berhak cipta.
 
 ## 8. Cara teknis
+
+> **3D Real Setup 1 tidak memakai langkah 1–7 di bawah.** Cukup `node kit/studio.mjs new-setup1 <id> "<judul>" naskah-final/<folder>`; caption, jadwal, dan papan ceritanya langsung terisi. Lihat [PROTOKOL-SETUP-1.md](PROTOKOL-SETUP-1.md#membuat-proyek-baru).
 
 1. `node kit/studio.mjs new konten <id> "<judul>"`
 2. Salin kerangka dari proyek acuan yang sesuai gaya naskah:
@@ -189,7 +202,7 @@ Jangan bilang "lolos" kalau belum benar-benar melihat gambarnya.
 3. **Melayang?** Kaki menapak, tangan benar-benar memegang, tali tersambung dari ujung pancing sampai kail.
 4. **Wajah** terlihat saat kata kuncinya diucapkan, tidak tertutup benda.
 5. **Benda utama** utuh, tidak terpotong tepi layar.
-6. **Label dan caption** tidak menutupi wajah atau benda utama, dan tidak saling menumpuk.
+6. **Label dan caption** tidak menutupi wajah atau benda utama, dan tidak saling menumpuk. **Potret semua label sekaligus sebelum merakit:** `node rakit.mjs uji <detik tengah tiap label, dipisah koma>`, sekitar 27 detik untuk 66 gambar. Kalau wajahnya di sepertiga atas layar, turunkan label ke `y` 720 atau di bawah caption (1050), atau geser ke samping. Tiga label video gunung dan satu di pembuka video salju baru ketahuan menutupi wajah setelah videonya jadi.
 7. **Wajahnya cocok** dengan kalimatnya. Tertawa tidak terlihat seperti kaget.
 8. **Bentuknya langsung dikenali** orang awam. Kalau perlu dijelaskan, bentuknya salah.
 9. **Pakaian dan alas kaki** sesuai urutan cerita.
@@ -240,6 +253,29 @@ Kalau ada satu saja yang gagal: perbaiki kodenya, buat gambar kecil adegan itu l
 - Close-up wajah tokoh 2D buram karena bukaan `f/1.8`: gunakan `f/3.4–3.6` agar wajah tajam dan properti di samping tidak terpotong tepi layar.
 - Lampu bohlam terlalu dekat wajah ditambah bloom tinggi membuat wajah *overexposed*: turunkan `bloom <= 0,42` dan daya/jarak lampu praktis seimbang.
 - Label overlay `.lbl.besar` `62 px` terpotong tepi layar pada teks panjang atau menutupi jam 3D di atas: batasi `.lbl.besar` ke `48 px` (`<= 20` karakter) dan naikkan `top` ke `138 px` bila tidak ada `.dlt`.
+- **Lantai panggung/plaza berkedip hitam (*Z-fighting*)** akibat dua bidang datar berujung di `z` sama (mis. `RUMPUT` & `PLAZA` di `-0.55`, `SKIRT` & `DECK` di `0.00`, terlihat di `0:00–0:18` dan `2:37` `survival-amazon-24jam` v2): wajib beri jarak bersih **`>= 0,02 m` (2 cm)** di setiap pasangan bidang sejajar ([mekanik-animasi.md](gaya/mekanik-animasi.md)).
+- **Ikan/piranha atau hewan berenang mundur** karena keliru tanda `rot_z` (mesh menghadap `-Y` diputar `-90°` malah menghadap `-X` saat bergerak ke `+X`): wajib verifikasi rumus $\vec{f}(\theta)=(\sin\theta,-\cos\theta,0)$ sehingga $\vec{f}\cdot\vec{v} > 0$ dan cek lewat strip 4 frame.
+- **Prop langsung jadi (*miss animasi* / prop sulapan)** tanpa memperlihatkan proses fisika (memegang corong jadi tanpa melipat daun, menggoyang kayu tanpa pohon yang disandar, wajah langsung kotor tanpa menyendok & mengoles lumpur, selimut daun tidak membungkus badan, nyamuk melayang tanpa menusuk kain→kulit, kapibara sudah terlihat sebelum semak bergoyang): wajib pecah jadi 3–4 fase fisik sebab-akibat ([mekanik-animasi.md](gaya/mekanik-animasi.md)).
+- **Penonton statis / sudah kaget sebelum kejadian** (tidak ada perubahan ekspresi atau reaksi tepat di detik kilat/kejutan): pakai dua set kerumunan (`cheer` → `kaget`) atau rig dinamis yang berganti tepat pada detik kejadian, plus baris *foreground crowd-POV*.
+- **Papan teks 3D bertabrakan dengan `#hud` atas** (terlihat di `113s` `survival-amazon-24jam` v2 pada `BELALAI ± 4 MM!`): jangan taruh papan 3D di zona `top < 190 px` (`720×1280`) dan jangan menumpuk `.lbl` overlay di atas teks papan 3D yang sudah terbaca.
+- **Akar banir pohon berupa kapsul miring terpisah seperti kaki roket/tripod** (menghalangi tokoh & tampak tidak alami): wajib pakai **loft `bmesh` cekung menyatu (*concave flared buttress*)** yang tertanam `-0.06 m` ke tanah dengan akar rambat rendah di sela siripnya.
+- **Daun lipat 2 bidang datar seperti buku** (tidak tampak seperti corong 3D berongga): wajib pakai **grid `bmesh` parametrik yang menggulung halus** menjadi corong kerucut bermulut bundar dengan kerucut air naik di tengahnya.
+- **Tokoh tidur berdiri tegak di balik bola-bola daun seperti ulat**: wajib rebah **telentang horizontal (`rot_y ≈ -84°`, bayangan berdiri disembunyikan)** di atas bantal daun, lalu bungkus dengan **7 lembar daun pisang lengkung `bmesh`** membentuk kepompong tidur.
+- **Belalai nyamuk tertutup dinding depan blok *cutaway***: wajib pakai ***L-shaped cutaway*** (platform utuh di kiri untuk kaki nyamuk, irisan vertikal terbuka tepat di belakang bidang belalai di kanan) agar jarum terlihat utuh menembus kain biru → kulit → dermis dengan riak merah menghadap kamera.
+- **Lengan kanan `Tokoh2D` mengayun keluar bingkai saat menyentuh dada/wajah atau menekan tombol**: ikuti aturan tanda `+Y` pada `mekanik-animasi.md` Aturan 7 (`bahu_r < 0, siku_r < 0` ke dalam dada; `+135°..+158°` + siku `+45°..+98°` ke wajah).
+- **Kaki melayang/tenggelam 1–4 cm di plaza, dalam kapsul, atau alas ranting gubuk**: wajib kunci tepat `z = z_top_permukaan` (plaza `-0.55`, kapsul `0.362`, alas ranting `0.216 * skala`).
+- **Standar wajib ulang frame demi frame (*zero-tolerance*)**: bila satu frame saja cacat (terbalik, kaki melayang/tenggelam, pohon aneh, atau proses tak terbaca), wajib perbaiki dan pra-uji ulang sebelum render penuh.
+- **HUD terlalu tinggi (`top: 56px`) sehingga tertutup search bar TikTok (~`1,8–2,0 cm` atas HP)**: wajib turunkan `#hud`/`#saldo` ke **`top: 142px`** (`720×1280` / `213px` di `1080×1920`), watermark samar `@ztxalfa` di **`top: 202px`**, serta `.dlt`/`.lbl` atas di **`top: 228px`**.
+- **Hook `0–5 detik` memakai 1 kamera statis monoton**: wajib pecah menjadi minimal **2–3 shot dinamis** (Dutch-tilt push-in → low-angle hero sweep → crowd-POV swoop) dengan cut setiap `1,5–2,2 detik`.
+- **Kamera bergoyang tanpa alasan pada shot umum / baca layar**: bawaan semua shot harus **stabil (`getar=None`)** lewat `kit/blender/kamera.py`. Getaran hanya boleh dipakai untuk 4 momen bermotivasi (`impact`, `panic`, `dizzy`, `rumble`).
+- **Sudut papan hologram / prop *foreground* mengintip saat *tight close-up*** (terlihat pada `0:12` uji kamera Babak 1 v1): sembunyikan/skalakan ke 0 papan hologram sebelum memotong ke *close-up* dalam ruangan atau wajah.
+- **SFX *sine-wave* tipis terkubur di bawah narator (tanpa *ducking*)**: wajib pakai rekaman CC0 nyata lewat `kit/audio/cari_sfx.py` + arsitektur 4-lapis stereo dan *VO sidechain ducking* lewat `kit/audio/mixer_sfx.py` ([suara/desain-sfx.md](suara/desain-sfx.md)).
+- **Siang/pagi tampak kekuningan-sepia**: akibat matahari `#FFD888`, `Gain` biru diturunkan (`0.92`), dan kabut peach/olive — wajib pakai `pasang_cahaya_natural()` di `kit/blender/alam.py` agar terang, segar, dan putih tetap putih.
+- **Pepohonan, semak, bendera, dan bayangan daun luar ruangan membeku kaku**: wajib pisahkan pivot tajuk dari batang dan gerakkan lewat `SistemAngin` (`kit/blender/alam.py`) agar daun dan bayangan *dappled* ikut beriak lembut.
+- **`dasar.siapkan(...)` diam-diam menimpa `Khronos PBR Neutral` kembali ke `AgX` (`exposure=0.22`)**: wajib panggil `alam.terapkan_view(bpy.context.scene)` tepat sesudah `dasar.siapkan(...)`.
+- **Exposure rimba (`0.20`) dipakai di plaza terbuka membuat jas lab putih & panggung *blowout***: kalibrasi plaza `siang_cerah` (`exp=0.08`, `sun=6.2`, jas lab `#E5ECF2` lembut).
+- **Sepatu lari samping menunjuk ke belakang (*moonwalking*) / badan tipis seperti kertas kaku**: pakai sprite 2× HD `hero_hd_kaki_samping_kanan.png` (sepatu menunjuk `+X` sesuai arah lari) + `TokohBerisi` (`kit/blender/gerak_badan.py`, anggota berisi + `tanam_kaki=True`).
+- **Tanah hutan bercorak cermin (*MIRROR* seam) & daun berbentuk poligon segitiga besar**: wajib pakai tekstur `1024px` *seamless* periodik (`extension="REPEAT"`) dari `kit/blender/buat_tekstur_botani.py` dan *sprig* lengkung `paket_botani_opsi2()`.
 
 ## 10. Larangan
 

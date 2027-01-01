@@ -1,0 +1,15 @@
+{
+  "id": "{{ID}}",
+  "ide": "{{JUDUL}}",
+  "tujuan": null,
+  "format": { "rasio": "9:16", "detik": {{DURASI}}, "fps": 60 },
+  "nada": null,
+  "naskah": "{{NASKAH}}",
+  "suara": { "sumber": null, "nama": null },
+  "gaya": "3D Real Setup 1",
+  "mesin": "Blender",
+  "tokoh": [{ "nama": "hero", "ciri": null, "peran": "utama" }],
+  "wajib": ["watermark @ztxalfa"],
+  "dilarang": [],
+  "asumsi": []
+}

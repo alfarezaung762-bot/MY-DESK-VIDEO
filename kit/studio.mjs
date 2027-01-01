@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KIT = path.join(ROOT, "kit");
 const PROJECTS = path.join(ROOT, "projects");
-const OUTPUT = "explore"; // satu-satunya tempat hasil render final
+const OUTPUT = "explore/video"; // satu-satunya tempat hasil render final
 const KATEGORI = ["promo", "tutorial", "konten"];
 const STATUS = ["draf", "review", "selesai", "rilis", "arsip"];
 const KIT_PARTS = ["three", "dom"];
@@ -18,9 +18,13 @@ const HYPERFRAMES = path.join(ROOT, "runtimes/hyperframes/node_modules/hyperfram
 const HELP = `Pemakaian: node kit/studio.mjs <perintah>   (atau: pnpm video <perintah>)
 
   list [kategori] [--status x]   daftar proyek
-  check                          periksa metadata, file render, dan salinan kit
+  check                          periksa semuanya: proyek, kode kit, tautan panduan, pustaka, dan bahan belajar
   index                          tulis ulang projects/INDEX.md
   new <kategori> <id> "<judul>"  proyek baru dari kit/template
+  new-setup1 <id> "<judul>" [naskah-final/<folder>]
+                                 proyek 3D Real Setup 1 (Blender); caption, jadwal, dan papan cerita terisi dari naskahnya
+  uji [nama ...] [simpan]        apakah perubahan kit mengubah tampilan? Belasan gambar dibandingkan dengan acuan
+  pelajari <id ...|semua>        jadikan video jadi sebagai bahan belajar (rakit.mjs menjalankannya sendiri)
   status <id> <status>           ubah status (${STATUS.join(", ")})
   render <id>                    render versi berikutnya ke ${OUTPUT}/ (tidak pernah menimpa)
   sync <id> [--force]            perbarui salinan kit/ di proyek
@@ -114,9 +118,9 @@ function kitState(dir) {
   return { behind, edited };
 }
 
-function check() {
-  const problems = [];
-  const notes = [];
+async function check() {
+  const { cekKit } = await import("./cek.mjs");
+  const { masalah: problems, catatan: notes } = cekKit();
   const all = findProjects();
   const seen = new Set();
   for (const p of all) {
@@ -186,6 +190,55 @@ function create([kategori, id, judul]) {
   console.log(`Proyek dibuat: projects/${kategori}/${id}`);
 }
 
+/** Kalimat demi kalimat dari waktu-kata.json menjadi jadwal awal: satu adegan minimal 3 detik, tanpa sela, dan pas di frame. */
+function jadwalAwal({ durasi, kata }, fps = 60) {
+  const kelompok = [];
+  let isi = [];
+  for (const [i, k] of kata.entries()) {
+    isi.push(k);
+    if (i === kata.length - 1 || (/[.?!]["”]?$/.test(k.kata) && k.selesai - isi[0].mulai >= 3)) { kelompok.push(isi); isi = []; }
+  }
+  const sisa = kelompok.at(-1);
+  if (kelompok.length > 1 && durasi - sisa[0].mulai < 3) kelompok.splice(-2, 2, [...kelompok.at(-2), ...sisa]); // kalimat terakhir yang terlalu pendek
+  const awal = kelompok.map((q, i) => (i ? Math.round((q[0].mulai - 0.05) * fps) : 0)), akhir = Math.round(durasi * fps);
+  return kelompok.map((q, i) => ({ id: `a${String(i + 1).padStart(2, "0")}`, mulai: +(awal[i] / fps).toFixed(3), frame: (awal[i + 1] ?? akhir) - awal[i], kalimat: q.map((k) => k.kata).join(" ") }));
+}
+
+/** Proyek 3D Real Setup 1. Modulnya dipakai langsung dari kit/blender/, jadi tidak ada yang disalin selain kerangkanya. */
+function createSetup1([id, judul, naskah]) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id || "") || !judul) {
+    fail('Contoh: node kit/studio.mjs new-setup1 hujan-es "Hujan Es di Jakarta" naskah-final/009-hujan-es\nID huruf kecil dipisah "-". Folder naskahnya berisi waktu-kata.json dan suara-final.mp3.');
+  }
+  if (findProjects().some((p) => p.id === id)) fail(`ID "${id}" sudah dipakai.`);
+  const folder = (naskah || "naskah-final/ISI-FOLDERNYA").replaceAll("\\", "/").replace(/\/+$/, "");
+  let data = { durasi: 4, kata: [] };
+  let adegan = [{ id: "contoh", mulai: 0, frame: 240, kalimat: "" }];
+  if (naskah) {
+    const file = path.join(ROOT, folder, "waktu-kata.json");
+    if (!fs.existsSync(file)) fail(`Tidak ada ${folder}/waktu-kata.json. Buat dulu dengan scripts/waktu-kata.py, lalu ulangi.`);
+    data = readJson(file);
+    adegan = jadwalAwal(data);
+  }
+  const detik = (x) => String(+x.toFixed(2)).replace(".", ",");
+  const isi = {
+    ID: id, JUDUL: judul, DURASI: data.durasi, NASKAH: `${folder}/naskah.md`, NARASI: `${folder}/suara-final.mp3`,
+    KATA: JSON.stringify(data.kata.map((k) => ({ k: k.kata, a: k.mulai, z: k.selesai }))),
+    JADWAL: JSON.stringify({ fps: 60, durasi: data.durasi, adegan: adegan.map(({ id: i, mulai, frame }) => ({ id: i, mulai, frame })) }, null, 2),
+    PAPAN: adegan.map((a) => `| ${a.id} | ${detik(a.mulai)}-${detik(a.mulai + a.frame / 60)} | ${a.kalimat.replaceAll("|", "/")} | | | | | |`).join("\n"),
+  };
+  const dir = path.join(PROJECTS, "konten", id);
+  fs.cpSync(path.join(KIT, "template-setup1"), dir, { recursive: true, errorOnExist: true });
+  for (const name of files(dir)) {
+    const file = path.join(dir, name);
+    const aman = (k, v) => (k !== "JUDUL" ? String(v) : name.endsWith(".json") ? JSON.stringify(v).slice(1, -1) : name.endsWith(".html") ? v.replaceAll("<", "&lt;") : v);
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/\{\{([A-Z]+)\}\}/g, (x, k) => (k in isi ? aman(k, isi[k]) : x)));
+  }
+  writeIndex();
+  console.log(`Proyek dibuat: projects/konten/${id} (${adegan.length} adegan, ${data.durasi} detik)`);
+  console.log(`Berikutnya: isi brief.json dan papan-cerita.md, lalu ikuti .agents/skills/buat-video/PROTOKOL-SETUP-1.md mulai langkah 5.`);
+  if (naskah) console.log("Jadwalnya baru dibagi per kalimat. Gabung, pecah, dan beri nama adegannya sesuai papan cerita; jumlah framenya harus tetap sama.");
+}
+
 function render(id) {
   const project = getProject(id);
   if (!fs.existsSync(HYPERFRAMES)) fail("HyperFrames belum terpasang: cd runtimes/hyperframes && npm ci");
@@ -204,11 +257,18 @@ function render(id) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "list") list(args);
-else if (command === "check") check();
+else if (command === "check") await check();
 else if (command === "index") {
   writeIndex();
   console.log("projects/INDEX.md diperbarui.");
 } else if (command === "new") create(args);
+else if (command === "new-setup1") createSetup1(args);
+else if (command === "uji") await (await import("./uji.mjs")).uji(args);
+else if (command === "pelajari") {
+  if (!args.length) fail("Contoh: node kit/studio.mjs pelajari hujan-es   (atau: pelajari semua)");
+  const { pelajari } = await import("./pelajari.mjs");
+  await pelajari(args).catch((e) => fail(e.message));
+}
 else if (command === "status") {
   const [id, status] = args;
   if (!STATUS.includes(status)) fail(`Status harus salah satu: ${STATUS.join(", ")}`);

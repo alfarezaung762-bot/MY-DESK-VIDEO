@@ -2,6 +2,8 @@
 
 Disarikan dari 18 video pendek bernarasi Indonesia yang ramai pada Desember 2026. Polanya membantu, tetapi tidak menjamin viral.
 
+Pilihan gaya naskah modular (termasuk **Gaya Naskah 2 — Simulasi Linimasa "Apa Jadinya Jika..."**) tersedia di [katalog-naskah.md](katalog-naskah.md) dan [linimasa.md](linimasa.md).
+
 ## Panjang
 
 Jumlah kata = detik × kecepatan suara. Suara ElevenLabs yang dipakai di sini rata-rata **2,1 kata per detik**, jadi 60 detik sekitar **126 kata**.
@@ -57,6 +59,10 @@ Dicatat dari koreksi pemilik. Aturan ini lebih kuat daripada kerangka di atas.
 20. **Jangan menyinggung nama daerah, instansi, atau proyek sensitif secara negatif** agar aman bagi channel. Sumber asli tetap disimpan di bagian pemeriksaan kebenaran, tetapi di naskah dan layar pakai sebutan netral (misalnya *"satu kabupaten"*, *"berstandar internasional"*). Bila beberapa benda memakai label yang sama, gabungkan di akhir daftar agar mengalir saat diucapkan. Jika temanya cocok, boleh selipkan satu pertanyaan reflektif singkat sebelum ajakan komentar.
 21. **Hindari satuan teknis atau alasan ilmiah yang abstrak dan muter-muter.** Jangan menulis metrik yang susah dibayangkan penonton dalam 1 detik (seperti *"curah hujan dua meter setahun"* atau *"kelembapan 80% menghambat penguapan keringat"*) bila ada sebab-akibat langsung yang jelas (seperti *"kalau jalan tanpa arah, bisa tersesat dan kehilangan kapsul"* atau *"sepertinya akan hujan deras, lupakan api unggun"*).
 22. **Tindakan bertahan hidup atau pemakaian alat harus spesifik dan langsung kebayang visualnya.** Jangan menulis umum (*"pakai daun lebar untuk menadah hujan"*); sebutkan **benda dan cara pakainya secara konkret** (*"ambil daun hutan lebar bersih, lipat jadi corong untuk menadah tetesan hujan"*, atau *"susun atap miring dari daun palem atau daun pisang hutan yang lebar"*).
+23. **Gunakan nada bingung & menemukan bersama penonton (*Discovery POV*).** Pada cerita pengandaian/*"what-if"*, jangan langsung membocorkan penjelasan di kalimat pertama — biarkan tokoh ikut bingung dan melontarkan pertanyaan pendek (*"Kok bisa?"*, *"Siapa ini?"*) tepat sebelum fakta dijelaskan, agar rasa penasaran menyala sampai akhir. Untuk alur mengalir, hindari stempel waktu kaku (*"Menit pertama"*, *"Hari pertama"*) kecuali diminta pemilik.
+24. **Selipkan humor ringan khas Indonesia & akhir lucu atau hangat.** Candaan keseharian yang akrab dan ramah (seperti gerobak bakso, jemuran baju, candaan ringan *"Di Bekasi pula?"*, atau *"jadi ini dunia yang dirasakan orang introvert"*) serta penutup *happy ending* atau *punchline* kocak menjaga retensi tanpa menyinggung daerah atau instansi secara negatif.
+25. **Jadikan sains sebagai alat petualangan, bukan ceramah papan tulis.** Ubah fakta fisika atau sains menjadi petunjuk aksi tokoh yang menggerakkan alur — contohnya jeda cahaya dan suara (`±3 detik ≈ 1 km`) dipakai melacak lokasi kembang api dari `3 → 2 → 1 → 0 detik` — alih-alih mendaftar rumus atau unsur kimia yang kaku.
+26. **Pakai *double callback* visual & eskalasi 4 tingkat.** Tanam 1–2 detail visual khas di awal cerita (contoh: jagung di panggangan dan kucing berpita merah di pagar), naikkan skala kejadian bertahap (**kecil → sedang → besar → spektakuler + twist akhir** seperti ratusan drone membentuk angka tahun), lalu munculkan ulang kedua detail awal tersebut sebagai *punchline* lucu sebelum CTA hangat.
 
 Asal tiap aturan dan hasilnya setelah tayang dicatat di [catatan-tuning.md](catatan-tuning.md).
 
@@ -71,6 +77,7 @@ Asal tiap aturan dan hasilnya setelah tayang dicatat di [catatan-tuning.md](cata
 
 Simpan di `explore/umum/naskah-<id>.md` dengan urutan ini:
 
+0. **Ringkasan pola referensi `> 1 Jt views`**: minimal 2–3 video nyata sesuai gaya naskah yang dipilih (kanal/topik, kisaran views, dan pola *hook*/alur/penutup — **tanpa** menyalin kalimat atau menyimpan transkrip).
 1. **Naskah suara** dalam blok `text` pertama. Pemeriksa membaca blok ini.
 2. **Versi dengan tag suara** untuk ElevenLabs.
 3. **Rancangan adegan**: detik, yang terlihat, dan kamera.

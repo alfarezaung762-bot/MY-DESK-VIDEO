@@ -43,7 +43,14 @@ Tukar sprite 1 frame (*frame swap*) **hanya** untuk:
 - **Kedip mata** (`0,12–0,14 dtk`), pastikan kilap putih mata ikut hilang.
 - **Ganti ekspresi wajah singkat** (mis. senyum → kaget → lega).
 
-## Berkas produksi yang siap dipakai ulang
+## Standar Upgrade v5 — 2× HD & Badan 2.5D Berisi
+
+Untuk video baru, utamakan modul daur ulang di `kit/blender/` daripada menyalin rig `1×` lama:
+- **`kit/blender/buat_sprite_hd.py`** (`uv run kit/blender/buat_sprite_hd.py --out <folder>`): menghasilkan paket sprite **2× HD** Hero 3 sudut (`depan`, `samping`, `belakang`), Profesor depan, spanduk sunburst, layar HUD, dan `_qa_sprites_sheet.png`.
+- **`kit/blender/gerak_badan.py`**: kelas **`TokohBerisi`** dengan skala **`SKALA_PX_HD = 0.0009375 m/px`** (setara tinggi dewasa `~1,65–1,75 m` seperti `1×`), bidang cembung `8×8` single-sheet (`bidang_berisi`, **tanpa `SOLIDIFY`** agar tidak ada pinggiran hitam ganda), sambungan siku rapat (`p_siku = 186 * SKALA_PX_HD`, `bahu_r/l = ±0.150`), dan `tanam_kaki=True`.
+- Helper gerak bawaan: `napas_berisi`, `ekspresi_bicara`, `siklus_jalan_berisi`, `siklus_lari_samping`, dan `reaksi_berisi` (squash-stretch dada, *shoulder shrug*, *hip shift*, *head lag*).
+
+## Berkas produksi lama yang tetap bisa dirujuk
 
 Gunakan modul produksi penuh dari proyek `habiskan-23-triliun` (`explore/video/habiskan-23-triliun-full-v2-1080p30.mp4`):
 - `projects/konten/habiskan-23-triliun/blender/buat_rig_sprites.mjs` — generator **70 sprite modular** PNG lewat headless Chrome (Hero 3 sudut `depan`/`samping`/`belakang`, warga bermotif `warga1..3`, `kakek`, *crowd billboard*, prop tangan `surat`/`hp`/`bakso`/`uang20k`/`kopi`/`surat_robek`, papan & jam digital lokal).

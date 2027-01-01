@@ -1,5 +1,9 @@
 # Tools
 
+Sudah terpasang di komputer pemilik, tidak masuk Git:
+
+- `blender/` — Blender 5.2.6 LTS portable. Cara memasang dan memakainya: [render/mesin.md](../.agents/skills/buat-video/render/mesin.md).
+
 Utilitas lokal yang direncanakan (belum diimplementasikan pada v0.1):
 
 - `audio-align/` — word/kalimat timestamps lokal (faster-whisper/whisper.cpp) di fase audio.

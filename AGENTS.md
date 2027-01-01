@@ -8,6 +8,8 @@ Repo ini tempat membuat video animasi berbahasa Indonesia, terutama untuk YouTub
 
 Urutannya: tanya → naskah → suara dari pemilik → tanya lagi → gambar uji → render. Tiap tahap menunggu persetujuan pemilik.
 
+**Video bergaya 3D Real Setup 1 (gaya bawaan) wajib mengikuti [PROTOKOL-SETUP-1.md](.agents/skills/buat-video/PROTOKOL-SETUP-1.md).** Baca sampai habis sebelum menyentuh satu baris kode pun.
+
 Pertanyaan yang harus diajukan ada di [pertanyaan.md](.agents/skills/buat-video/pertanyaan.md). Yang sudah disebut pemilik jangan ditanyakan lagi.
 
 ## Peta folder
@@ -27,7 +29,7 @@ Pertanyaan yang harus diajukan ada di [pertanyaan.md](.agents/skills/buat-video/
 
 | Mesin | Pakai untuk |
 |---|---|
-| Blender | Adegan 3D terang dengan rumput, air, dan pepohonan |
+| Blender | Adegan 3D. Bisa dirender di PC ini atau di [Google Colab](.agents/skills/buat-video/render/colab.md) |
 | three.js lewat HyperFrames | 3D ringan, tampilan aplikasi, dan HP |
 | Motion 2D lewat HyperFrames | Tulisan, grafik, kartun datar |
 

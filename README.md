@@ -12,12 +12,14 @@ Workspace video **local-first** untuk membuat video pendek bergaya motion graphi
 | Apa saja yang bisa dibuat | [docs/katalog-video.md](docs/katalog-video.md) |
 | Sumber tiap video | `projects/<promo\|tutorial\|konten>/<id>/` |
 | Komponen daur ulang (kamar, karakter, tangan, HP, judul, caption) | `kit/` |
-| Hasil render final | `explore/` (tidak masuk Git) |
+| Hasil render final | `explore/video/` (tidak masuk Git) |
+| Lembar kontak dan gambar pembanding | `explore/foto/` |
+| Naskah, suara, dan catatan lain | `explore/umum/` |
 
 ```powershell
 node kit/studio.mjs list                     # semua proyek; bisa: list promo, list --status review
 node kit/studio.mjs new konten tips-fokus "Tips fokus 30 detik"
-node kit/studio.mjs render tips-fokus        # versi berikutnya ke explore/, tidak pernah menimpa
+node kit/studio.mjs render tips-fokus        # versi berikutnya ke explore/video/, tidak pernah menimpa
 node kit/studio.mjs status tips-fokus rilis  # draf, review, selesai, rilis, arsip
 node kit/studio.mjs check                    # metadata, file render, salinan kit
 ```

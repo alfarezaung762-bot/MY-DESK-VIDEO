@@ -74,7 +74,13 @@ projects/**/.waveform-cache/
 
 # Screenshot panduan instal memuat akun pribadi - repo ini publik
 projects/tutorial/truehabit-instal-penguji/assets/images/shots/
+# Foto layar dari HP pemilik (sudah dibersihkan, tetap tidak perlu dipublikasikan)
+projects/tutorial/truehabit-izin/assets/images/shots/
 
 # Skill pihak ketiga dipasang oleh scripts/update-skills.ps1 (versi di skills/skills.lock.json)
 .agents/skills/*
 !.agents/skills/hyperframes-sfx/
+!.agents/skills/buat-video/
+
+# Blender portable (sekitar 1 GB). Cara memasang: .agents/skills/buat-video/render/mesin.md
+tools/blender/

@@ -34,3 +34,15 @@ Naskah uji: 6 kalimat Bahasa Indonesia (dipecah menjadi 7 chunk), diukur langsun
 - **Hanya clone suaramu sendiri** (atau suara dengan izin tertulis pemiliknya) pada `CLONE_WAV`. **Dilarang** memakai audio ElevenLabs atau layanan komersial lain sebagai bahan kloning.
 - Setelah selesai mengunduh `.mp3`, **putuskan dan hapus runtime Colab** agar tidak terus memakai Compute Units.
 - Setelah file suara diterima dari pemilik, lanjutkan langkah standar: simpan ke `projects/<kategori>/<id>/assets/voiceover.mp3`, cek durasi/LUFS, lalu jalankan `uv run scripts/waktu-kata.py` (lihat [elevenlabs.md](elevenlabs.md#setelah-berkas-diterima)).
+
+## VoxCPM2 (30 Des 2026, DITOLAK pemilik untuk suara rancangan)
+
+Notebook: [tools/colab/tts-voxcpm2.ipynb](../../../../tools/colab/tts-voxcpm2.ipynb). Model `openbmb/VoxCPM2`, Apache-2.0, bahasa Indonesia resmi didukung, keluaran 48 kHz.
+
+- **Suara dirancang lewat kalimat** (umur, sifat, logat), jadi tidak perlu meniru suara orang. Hasil rancangan yang disukai pemilik dipakai sebagai acuan supaya semua bagian bersuara sama.
+- Tag ElevenLabs seperti `[excited]` diubah notebook menjadi arahan nada per potongan dan tidak ikut dibaca.
+- Satu bagian yang kurang pas bisa dibuat ulang sendiri lewat `ULANG`.
+- Butuh sekitar 8 GB VRAM. Jangan dijalankan di PC pemilik selagi Blender merender.
+- **Hasil dengar pemilik:** "seperti robot, tidak natural, terlalu bocah". Tiga rancangan suara dicoba lewat demo resmi; nadanya 172, 205, dan 208 Hz (Juan 167 Hz) dan intonasinya lebih datar. Jangan tawarkan lagi suara rancangan VoxCPM2.
+- Yang belum dicoba: memakai rekaman suara pemilik sendiri sebagai acuan. Notebook **belum pernah dijalankan** di Colab.
+- `k2-fsa/OmniVoice` juga tidak bisa dipakai untuk video berpenghasilan: bobot modelnya CC-BY-NC.

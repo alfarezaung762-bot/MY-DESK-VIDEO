@@ -67,6 +67,23 @@ Folder `portable` membuat setelan Blender tersimpan di sini, bukan di AppData.
 EEVEE sudah cukup bagus, jadi pakai itu dulu. Pemakaian pertama kali lebih lama sekitar 30 detik.
 Untuk menilai gerakan, render 2–3 detik saja. Render panjang dijalankan di latar belakang, satu per satu.
 
+### Prinsip Kualitas & 3 Mode Performa Render
+
+- **Jangan memotong kualitas demi mempercepat waktu render.** Resolusi (`1080×1920`), jumlah sampel (`16–32 spp`), cahaya, dan efek 3D **selalu 100% identik** di ketiga mode di bawah — yang berubah hanya jeda napas antar-frame, batas thread CPU, prioritas proses OS, dan jeda pendinginan antar-adegan.
+- Semua mode tetap mendukung *auto-resume* penuh (aman dihentikan dan dilanjutkan kapan saja):
+
+| Mode | Flag `buat.mjs` | Target Beban | Jeda Antar-Frame (`PERFORMA`) | Thread CPU Blender | Prioritas OS | Jeda Antar-Adegan |
+|---|---|---|---|---|---|---|
+| **Standar (bawaan / saran)** | `--mode=standar` | **~80%** | `0,25 × waktu_frame` (duty cycle 80%) | `~80%` thread | `BelowNormal` | `20 detik` |
+| **Irit** | `--mode=irit` (atau `--santai`) | **~50%** | `1,00 × waktu_frame` (duty cycle 50%) | `~50%` thread | `Low` | `45 detik` |
+| **Performa Penuh** | `--mode=penuh` | **100%** | Tanpa jeda (`0 dtk`) | Semua (`-t 0`) | `Normal` | `10 detik` |
+
+```powershell
+node projects/konten/<id>/buat.mjs --mode=standar   # ~80% performa (bawaan)
+node projects/konten/<id>/buat.mjs --mode=irit      # ~50% performa (paling adem)
+node projects/konten/<id>/buat.mjs --mode=penuh     # 100% performa (paling cepat)
+```
+
 ### Yang perlu diingat di Blender 5.2
 
 - Nama mesinnya `BLENDER_EEVEE`, bukan `BLENDER_EEVEE_NEXT`.
@@ -74,6 +91,8 @@ Untuk menilai gerakan, render 2–3 detik saja. Render panjang dijalankan di lat
 - Pakai `random.seed(...)` supaya hasil tiap render sama.
 - Adegan siang tampak kusam dengan exposure 0. Contoh ini memakai 0,6.
 - Rumput dan daun disebar dengan Geometry Nodes, bukan dibuat satu per satu.
+- **Cari benda yang diam-diam berat sebelum render penuh.** Pohon `polyhaven:tree_small_02` berisi 1,78 juta titik, lebih dari separuh isi adegan `halaman()`. Setelah daunnya dikurangi dengan `ringankan()` di `malam-tahun-baru/blender/pembuka.py`, waktu tiap gambar turun dari 2,3 menjadi 1,15 detik (diukur di 270×480) dan bedanya tidak terlihat di malam hari. Hitung dengan `len(o.data.vertices)`.
+- Satu proses Blender untuk adegan besar memakai sekitar 3 GB RAM. Di komputer 12 GB ini jalankan **paling banyak dua**, dan satu saja saat render penuh.
 
 ### Contoh video Blender yang lengkap
 
@@ -86,6 +105,7 @@ Untuk menilai gerakan, render 2–3 detik saja. Render panjang dijalankan di lat
 | `blender/alam.py` | Rumput, pohon, sungai, pantai, laut, karang, perahu |
 | `blender/adegan.py` | Isi tiap adegan. Waktunya ada di `jadwal.json` |
 | `efek.py` | Efek suara buatan sendiri, jadi bebas hak cipta |
+| `kit/setup1/` | Untuk 3D Real Setup 1, isi `buat.mjs` dan `rakit.mjs` di bawah ini ada di sini. Berkas di proyeknya hanya memanggil |
 | `buat.mjs` | Render semua adegan, lalu menjalankan `rakit.mjs`. Kalau terhenti, jalankan lagi; ia melanjutkan |
 | `rakit.mjs` | Menggabung klip, suara, dan caption menjadi video (sekitar 5 menit). `node rakit.mjs uji 5.9,14.7` membuat gambar uji di detik itu |
 
@@ -112,13 +132,15 @@ Komponen siap pakai dijelaskan di `kit/README.md`, pilihan gayanya di `docs/kata
 
 ## Produksi paralel: PC lokal + Gemini Web Task
 
+> **Jangan tertukar:** Gemini Web `Task` di bagian ini tidak punya GPU dan Blender. **Google Colab lain lagi: Blender bisa dirender di sana**, dan video `tertinggal-di-gunung` seluruhnya dibuat di Colab. Caranya di [colab.md](colab.md).
+
 Supaya dua video atau lebih bisa berjalan bersamaan tanpa membebani RAM 12 GB di PC lokal, bagi tugas per mesin:
 
 | Mesin | Tugas terbaik | Beban PC lokal | Biaya CU |
 |---|---|---|---|
 | **PC Lokal (RTX 2060 SUPER, 12 GB RAM)** | Blender 3D EEVEE (alam, air, tokoh 3D), Whisper `waktu-kata.py`, `rakit.mjs` / `ffmpeg` remux suara, `git commit/push` (tetap maks. 1 proses Blender sekaligus) | Penuh | 0 |
 | **Gemini Web `Task` (paralel)** | Three.js 3D ringan (jalanan, diorama, kota, UI) dan Motion 2D/2.5D hingga **60 detik `1080×1920` `30 fps`** dalam 1 sesi | 0 | 0 |
-| **Google Colab Pro (opsional)** | Audisi/pembuatan suara TTS open-source (`tools/colab/tts-indonesia.ipynb`) atau worker cadangan Blender T4 (`~3,47 dtk/frame`, perlu ICD `/tmp/10_nvidia.json`) | 0 | Memakai CU |
+| **Google Colab (AI Pro)** | **Render Blender 3D Real Setup 1**, gambar uji, dan suara TTS open-source. Caranya di [colab.md](colab.md), notebooknya `tools/colab/render-setup1.ipynb` | 0 | Sekitar 1,32 unit per jam (T4) dari 200 per bulan |
 
 ### Hasil uji ketahanan nyata (27 Desember 2026)
 
@@ -175,6 +197,17 @@ Aturan wajib:
 2. Ambil gambar tiap 2–3 detik, lalu lihat: caption tidak menutupi wajah, tidak ada benda terpotong atau menembus.
 3. Detik pertama langsung menarik, tidak hitam dan tidak kosong.
 4. Suara dan gambar cocok di awal, tengah, dan akhir.
+
+## Kalau satu frame terlalu lama
+
+Ukur dulu, jangan langsung menunggu semalaman. Dari video salju (31 Desember 2026):
+
+- Lapisan bening selebar lantai (embun, kaca, es dengan `surface_render_method = "BLENDED"`) ikut dihitung bayangannya oleh semua lampu area. Satu adegan butuh **11,7 detik per frame**; setelah `visible_shadow = False` pada benda bening, jadi **3 detik** dengan gambar yang sama.
+- Blur gerak, pantulan, dan kedalaman fokus hampir tidak berpengaruh di adegan itu. Jangan mematikannya tanpa mengukur.
+- Pemeriksaan semua frame untuk 25 adegan makan waktu lama. Periksa dulu setiap 8 frame dengan `periksa_frame.py ... 8 --tanpa-gambar`, betulkan semuanya, baru jalankan `gerbang.mjs periksa`.
+- Tokoh yang disembunyikan di luar gambar jangan ditaruh di satu titik yang sama, karena dihitung saling menembus.
+- Pose yang berganti di tengah bidikan harus dihaluskan dengan `halus()`. Pergantian pada `if v > ...` harus sama persis dengan detik potongan kamera; selisih 0,02 detik saja membuat tokoh melompat satu frame.
+- Blender kadang berhenti sendiri di tengah render. `buat.mjs` proyek salju mencoba lagi sampai 15 kali dan melanjutkan dari frame terakhir.
 
 ## Belum diuji
 
